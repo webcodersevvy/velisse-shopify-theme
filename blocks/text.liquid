@@ -1,0 +1,58 @@
+{% doc %}
+  Renders a Switzer editorial body copy block.
+  @example
+  {% content_for 'block', type: 'text', id: 'text-1' %}
+{% enddoc %}
+<div
+  class="{{ block.settings.style }}"
+  style="text-align: {{ block.settings.alignment }};{% if block.settings.max_width > 0 %} max-width: {{ block.settings.max_width }}px;{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {{ block.settings.text }}
+</div>
+
+{% schema %}
+{
+  "name": "Editorial text",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>An expression of softness, sensuality, and everyday elegance crafted from 22-momme mulberry silk.</p>"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Text style",
+      "options": [
+        { "value": "v-lead", "label": "Lead (15px)" },
+        { "value": "v-body", "label": "Body (14px)" },
+        { "value": "v-caption", "label": "Caption (12px)" }
+      ],
+      "default": "v-lead"
+    },
+    {
+      "type": "text_alignment",
+      "id": "alignment",
+      "label": "Alignment",
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width (px)",
+      "min": 0,
+      "max": 1200,
+      "step": 40,
+      "default": 680,
+      "info": "Set to 0 for full container width."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+{% doc %}
+  Renders a VÉLISSÉ Mazius Display editorial heading. Wrap words in <em>...</em> for Extra Italic styling.
+  @example
+  {% content_for 'block', type: 'heading', id: 'heading-1' %}
+{% enddoc %}
+{%- assign tag = block.settings.tag | default: 'h2' -%}
+<{{ tag }}
+  class="v-heading {{ block.settings.size }}"
+  style="text-align: {{ block.settings.alignment }};"
+  {{ block.shopify_attributes }}
+>
+  {{ block.settings.heading }}
+</{{ tag }}>
+
+{% schema %}
+{
+  "name": "Editorial heading",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Intimate <em>Edit</em>",
+      "info": "Italicize words in the editor to render Mazius Display Extra Italic."
+    },
+    {
+      "type": "select",
+      "id": "tag",
+      "label": "HTML tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Typographic scale",
+      "options": [
+        { "value": "v-page-title", "label": "Page title (64px)" },
+        { "value": "v-section-title", "label": "Section title (48px)" },
+        { "value": "v-sub-title", "label": "Subheading (32px)" }
+      ],
+      "default": "v-section-title"
+    },
+    {
+      "type": "text_alignment",
+      "id": "alignment",
+      "label": "Alignment",
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial heading"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,184 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container v-philosophy-band">
+    <div class="v-philosophy-band__top" data-reveal>
+      <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+      <blockquote class="v-philosophy-band__quote">
+        {{ section.settings.quote }}
+      </blockquote>
+
+      <div class="v-philosophy-band__pillars">
+        {%- for block in section.blocks -%}
+          <div class="v-philosophy-band__pillar" {{ block.shopify_attributes }}>
+            <p class="v-eyebrow">{{ block.settings.eyebrow }}</p>
+            <h3 class="v-philosophy-band__pillar-title">{{ block.settings.title }}</h3>
+            <p class="v-body">{{ block.settings.copy }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="v-philosophy-band__cta" data-reveal style="--reveal-delay: 120ms;">
+      <a href="{{ section.settings.button_link | default: '/pages/philosophy' }}" class="v-btn v-btn--porcelain">
+        {{ section.settings.button_label }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-philosophy-band {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .v-philosophy-band__top {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .v-philosophy-band__quote {
+    margin: 0;
+    max-width: 820px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.2;
+    color: var(--color-text);
+  }
+
+  .v-philosophy-band__pillars {
+    width: 100%;
+    padding-top: 40px;
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 80px;
+  }
+
+  .v-philosophy-band__pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .v-philosophy-band__pillar-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-text);
+  }
+
+  @media (max-width: 1023.98px) {
+    .v-philosophy-band {
+      gap: 48px;
+    }
+
+    .v-philosophy-band__pillars {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Brand philosophy band",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "deep-espresso"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "OUR PHILOSOPHY"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Manifesto quote",
+      "default": "“Intimacy is not performance.\nIt is quiet elegance worn for yourself.”"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "READ OUR PHILOSOPHY"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Philosophy pillar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "01 · INTIMACY"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Personal Expression"
+        },
+        {
+          "type": "textarea",
+          "id": "copy",
+          "label": "Description",
+          "default": "Designed to honour natural movement and quiet self-possession rather than spectacle."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand philosophy band",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "01 · INTIMACY",
+            "title": "Personal Expression",
+            "copy": "Designed to honour natural movement and quiet self-possession rather than spectacle."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "02 · CRAFTSMANSHIP",
+            "title": "Considered Construction",
+            "copy": "Enclosed French seams, bias-cut Grade-6A silk, and brushed-brass micro hardware."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "03 · TIMELESSNESS",
+            "title": "Beyond Seasons",
+            "copy": "A disciplined six-piece edit crafted to live in your wardrobe for years to come."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

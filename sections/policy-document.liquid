@@ -1,0 +1,145 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container" style="display:flex; flex-direction:column; gap:48px;">
+    <div style="display:flex; flex-direction:column; gap:20px; padding-bottom:20px; border-bottom:1px solid var(--color-border);" data-reveal>
+      <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="v-page-title">{{ section.settings.heading | default: page.title }}</h1>
+      {%- if section.settings.intro != blank -%}
+        <p class="v-lead">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- assign highlight_count = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'highlight' -%}
+        {%- assign highlight_count = highlight_count | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if highlight_count > 0 -%}
+      <div class="v-grid-3" style="gap:20px;" data-reveal>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'highlight' -%}
+            <div
+              class="v-policy-highlight color-{{ block.settings.surface }}"
+              {{ block.shopify_attributes }}
+            >
+              <p class="v-eyebrow" style="font-weight:600;">{{ block.settings.label }}</p>
+              <p class="v-sub-title" style="font-size:20px;">{{ block.settings.value }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- assign clause_count = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'clause' -%}
+        {%- assign clause_count = clause_count | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if clause_count > 0 -%}
+      <div class="v-policy-clauses" data-reveal>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'clause' -%}
+            <div class="v-policy-clause" {{ block.shopify_attributes }}>
+              <h2 class="v-sub-title" style="font-size:28px;">{{ block.settings.title }}</h2>
+              <div class="v-body">{{ block.settings.body }}</div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- elsif page.content != blank -%}
+      <div class="v-essay__body" data-reveal>
+        {{ page.content }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-policy-highlight {
+    background-color: var(--color-bg);
+    border: 1px solid var(--v-hairline);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .v-policy-clauses {
+    border-top: 1px solid var(--v-hairline);
+  }
+
+  .v-policy-clause {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--v-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Editorial policy document",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CLIENT CARE  ·  ATELIER POLICY"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shipping &amp; <em>Delivery.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction paragraph"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Summary highlight card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "surface",
+          "label": "Surface",
+          "options": [
+            { "value": "champagne", "label": "Champagne" },
+            { "value": "soft-blush", "label": "Soft Blush" }
+          ],
+          "default": "champagne"
+        },
+        { "type": "text", "id": "label", "label": "Label", "default": "COMPLIMENTARY THRESHOLD" },
+        { "type": "text", "id": "value", "label": "Value", "default": "Orders over €150" }
+      ]
+    },
+    {
+      "type": "clause",
+      "name": "Policy clause",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Clause title", "default": "01. Dispatch & Preparation" },
+        { "type": "richtext", "id": "body", "label": "Clause body", "default": "<p>Orders placed before 14:00 CET Monday through Friday are carefully inspected and dispatched the same afternoon.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial policy document"
+    }
+  ]
+}
+{% endschema %}

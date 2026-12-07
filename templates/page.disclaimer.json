@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-document",
+      "blocks": {
+        "h1": { "type": "highlight", "settings": { "surface": "champagne", "label": "BRAND STATUS", "value": "Fictional Concept — Non-Commercial" } },
+        "h2": { "type": "highlight", "settings": { "surface": "soft-blush", "label": "CONTENT & MEDIA", "value": "Curated Editorial & Concept Assets" } },
+        "h3": { "type": "highlight", "settings": { "surface": "champagne", "label": "INTENDED USAGE", "value": "Design Portfolio & Showcase Only" } },
+        "c1": {
+          "type": "clause",
+          "settings": {
+            "title": "01. Fictional Brand & Non-Commercial Status",
+            "body": "<p>VÉLISSÉ—including Collection 01 (The Intimate Edit), Collection 02 (Nuit de Calais), all ten featured silhouettes, indicative EUR pricing, and order dispatches—was created as a concept brand showcase.</p>"
+          }
+        },
+        "c2": {
+          "type": "clause",
+          "settings": {
+            "title": "02. Portfolio & Showcase Usage Only",
+            "body": "<p>This theme build and its accompanying Brand Toolkit 1.0 demonstrate luxury e-commerce art direction, responsive design systems, editorial typography (Mazius Display &amp; Switzer), and custom Shopify Online Store 2.0 theme architecture.</p>"
+          }
+        },
+        "c3": {
+          "type": "clause",
+          "settings": {
+            "title": "03. Imagery, Copy & AI-Assisted Ideation",
+            "body": "<p>Brand strategy, placeholder editorial copy, and curated photography references were developed using modern creative direction and AI-assisted design workflows. Any resemblance to existing fashion houses, trademarks, or commercial entities is purely coincidental.</p>"
+          }
+        },
+        "c4": {
+          "type": "clause",
+          "settings": {
+            "title": "04. Studio Attribution",
+            "body": "<p>Conceptualised, art-directed, and engineered by Sewak Singh (Sevvy) at Millé Studio. For custom Shopify, Framer, or luxury e-commerce collaborations, please reach out via mille-studio@outlook.com.</p>"
+          }
+        }
+      },
+      "block_order": ["h1", "h2", "h3", "c1", "c2", "c3", "c4"],
+      "settings": {
+        "color_scheme": "porcelain",
+        "eyebrow": "CONCEPT PROJECT  ·  PORTFOLIO & AI CONTENT NOTICE",
+        "heading": "Project &amp; AI <em>Disclaimer.</em>",
+        "intro": "VÉLISSÉ is a fictional, non-commercial luxury lingerie concept brand created strictly for UI/UX design, brand identity, and Shopify e-commerce portfolio demonstration as Project 11 of the Women-Oriented Luxury Concept Brand Series by Millé Studio."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

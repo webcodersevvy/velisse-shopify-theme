@@ -1,0 +1,12 @@
+{% doc %}
+  Renders the VÉLISSÉ 3-step Checkout Stepper (01 Shopping Bag, 02 Shipping & Checkout, 03 Payment & Billing).
+  @param {number} [active_step] - Active step index (1, 2, or 3). Defaults to 1.
+  @example
+  {% render 'velisse-checkout-stepper', active_step: 1 %}
+{% enddoc %}
+{%- assign step = active_step | default: 1 -%}
+<nav class="v-stepper" aria-label="Checkout progress">
+  <a href="{{ routes.cart_url }}" class="v-stepper__item{% if step == 1 %} is-active{% endif %}">01 / SHOPPING BAG</a>
+  <a href="/checkout" class="v-stepper__item{% if step == 2 %} is-active{% endif %}">02 / SHIPPING &amp; CHECKOUT</a>
+  <span class="v-stepper__item{% if step == 3 %} is-active{% endif %}">03 / PAYMENT &amp; BILLING</span>
+</nav>

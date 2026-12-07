@@ -1,0 +1,432 @@
+{%- liquid
+  assign has_live = false
+  if product != blank
+    assign has_live = true
+  endif
+
+  assign pdp_title = product.title | default: 'The Élise Bra'
+  assign pdp_type = product.metafields.velisse.product_type.value | default: product.type | default: 'Silk Bralette'
+  assign pdp_tagline = product.metafields.velisse.tagline.value | default: 'Weightless contour in luminous mulberry silk.'
+  assign pdp_fit = product.metafields.velisse.fit_construction.value | default: 'Darted triangle architecture for natural shaping, adjustable 8mm silk-wrapped straps, three-column velvet-backed hook closure.'
+  assign pdp_composition = product.metafields.velisse.composition.value | default: '92% Grade-6A Mulberry Silk (22-Momme), 8% Elastane. Brushed brass micro-hardware.'
+  assign pdp_care = product.metafields.velisse.care_instructions.value | default: 'Hand wash in cool water (30°C) using pH-neutral silk detergent. Press gently in a cotton towel and dry flat away from direct sunlight.'
+  assign pdp_collection = product.collections.first
+  assign pdp_col_title = pdp_collection.title | default: 'THE INTIMATE EDIT'
+  assign pdp_col_url = pdp_collection.url | default: routes.all_products_collection_url
+-%}
+
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container">
+    <velisse-product-form class="v-pdp" {% unless has_live %}data-static-demo{% endunless %}>
+      <!-- Left: Stacked Studio + Editorial Images -->
+      <div class="v-pdp__gallery">
+        {%- if has_live and product.images.size > 0 -%}
+          {%- for image in product.images limit: 4 -%}
+            {%- liquid
+              assign pdp_img_alt = image.alt | default: pdp_title
+              assign pdp_img_loading = 'lazy'
+              if forloop.first
+                assign pdp_img_loading = 'eager'
+              endif
+            -%}
+            <div class="v-pdp__media" data-reveal>
+              {% render 'velisse-image',
+                image: image,
+                alt: pdp_img_alt,
+                class: 'v-pdp__img',
+                width: 1254,
+                height: 1402,
+                loading: pdp_img_loading
+              %}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="v-pdp__media" data-reveal>
+            {% render 'velisse-image', fallback_asset: 'velisse-prod-01-elise-bra.png', alt: pdp_title, class: 'v-pdp__img', width: 1254, height: 1254, loading: 'eager', fetchpriority: 'high' %}
+          </div>
+          <div class="v-pdp__media" data-reveal style="--reveal-delay: 80ms;">
+            {% render 'velisse-image', fallback_asset: 'velisse-ed-01-elise-bra.png', alt: pdp_title, class: 'v-pdp__img', width: 1122, height: 1402 %}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Right: Product Details & Purchase Form -->
+      <div class="v-pdp__info" data-reveal style="--reveal-delay: 60ms;">
+        <div class="v-pdp__breadcrumb">
+          <a href="{{ pdp_col_url }}" class="v-eyebrow" style="color:var(--v-espresso);">← {{ pdp_col_title }}</a>
+          <span class="v-eyebrow">{{ pdp_type }}</span>
+        </div>
+
+        <div class="v-pdp__title-row">
+          <h1 class="v-sub-title">{{ pdp_title }}</h1>
+          <span class="v-pdp__price" data-pdp-price>
+            {%- if has_live -%}
+              {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}
+            {%- else -%}
+              €95
+            {%- endif -%}
+          </span>
+        </div>
+
+        <p class="v-editorial-italic" style="font-size:18px; color:var(--v-cocoa); margin:0;">
+          {{ pdp_tagline }}
+        </p>
+
+        <div class="v-body">
+          {%- if has_live and product.description != blank -%}
+            {{ product.description }}
+          {%- else -%}
+            Cut on the true bias from Grade-6A mulberry silk charmeuse, The Élise Bra offers gentle, wire-free lift with enclosed French seams that disappear against the skin.
+          {%- endif -%}
+        </div>
+
+        {%- if has_live -%}
+          {% form 'product', product, id: 'velisse-product-form', class: 'v-pdp__form' %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+            {%- unless product.has_only_default_variant -%}
+              {%- for option in product.options_with_values -%}
+                {%- assign opt_name_down = option.name | downcase -%}
+                {%- assign opt_idx = forloop.index0 -%}
+                <div class="v-pdp__option-group">
+                  <div class="v-pdp__option-head">
+                    <span class="v-label">
+                      {%- if opt_name_down contains 'col' -%}
+                        {{ 'products.product.select_colour' | t }}
+                      {%- else -%}
+                        {{ option.name | upcase }}
+                      {%- endif -%}
+                    </span>
+                    {%- if opt_name_down contains 'size' -%}
+                      <a href="{{ section.settings.size_guide_url | default: '/pages/size-guide' }}" class="v-label" style="color:var(--v-espresso);">
+                        {{ 'products.product.size_guide' | t }}
+                      </a>
+                    {%- endif -%}
+                  </div>
+
+                  {%- if opt_name_down contains 'col' -%}
+                    <div class="v-pdp__swatches">
+                      {%- for value in option.values -%}
+                        {%- liquid
+                          assign v_down = value | downcase
+                          assign hex = '#E9DFD2'
+                          if v_down contains 'noir' or v_down contains 'espresso' or v_down contains 'black'
+                            assign hex = '#302522'
+                          elsif v_down contains 'ivory' or v_down contains 'white' or v_down contains 'porcelain'
+                            assign hex = '#FAF8F5'
+                          elsif v_down contains 'rose' or v_down contains 'blush'
+                            assign hex = '#C9A6A1'
+                          endif
+                        -%}
+                        <button
+                          type="button"
+                          class="v-swatch-chip{% if option.selected_value == value %} is-active{% endif %}"
+                          aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}"
+                          data-option-index="{{ opt_idx }}"
+                          data-option-value="{{ value | escape }}"
+                        >
+                          <span class="v-swatch-chip__dot" style="background-color: {{ hex }};"></span>
+                          <span>{{ value }}</span>
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  {%- else -%}
+                    <div class="v-pdp__sizes">
+                      {%- for value in option.values -%}
+                        <button
+                          type="button"
+                          class="v-size-chip{% if option.selected_value == value %} is-active{% endif %}"
+                          aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}"
+                          data-option-index="{{ opt_idx }}"
+                          data-option-value="{{ value | escape }}"
+                        >
+                          {{ value }}
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            {%- endunless -%}
+
+            <button
+              type="submit"
+              name="add"
+              class="v-btn v-btn--espresso v-btn--full v-pdp__atc"
+              data-add-to-bag
+              {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+            >
+              <span data-btn-label>
+                {%- if product.selected_or_first_available_variant.available -%}
+                  {{ 'products.product.add_to_bag' | t }}  —
+                {%- else -%}
+                  {{ 'products.product.sold_out' | t }}  —
+                {%- endif -%}
+              </span>
+              <span data-btn-price>{{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</span>
+            </button>
+
+            {%- if section.settings.show_dynamic_checkout -%}
+              {{ form | payment_button }}
+            {%- endif -%}
+
+            <div class="v-form-status" data-pdp-status hidden role="status"></div>
+          {% endform %}
+
+          <script type="application/json" data-variants-json>
+            {{ product.variants | json }}
+          </script>
+        {%- else -%}
+          <!-- Interactive Static Backup Selector -->
+          <div class="v-pdp__form">
+            <div class="v-pdp__option-group">
+              <div class="v-pdp__option-head">
+                <span class="v-label">{{ 'products.product.select_colour' | t }}</span>
+              </div>
+              <div class="v-pdp__swatches">
+                <button type="button" class="v-swatch-chip is-active" aria-pressed="true" data-option-index="0" data-option-value="Champagne">
+                  <span class="v-swatch-chip__dot" style="background-color:#E9DFD2;"></span>
+                  <span>CHAMPAGNE</span>
+                </button>
+                <button type="button" class="v-swatch-chip" aria-pressed="false" data-option-index="0" data-option-value="Noir">
+                  <span class="v-swatch-chip__dot" style="background-color:#302522;"></span>
+                  <span>NOIR</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="v-pdp__option-group">
+              <div class="v-pdp__option-head">
+                <span class="v-label">30B – 36DD</span>
+                <a href="/pages/size-guide" class="v-label" style="color:var(--v-espresso);">{{ 'products.product.size_guide' | t }}</a>
+              </div>
+              <div class="v-pdp__sizes">
+                <button type="button" class="v-size-chip" aria-pressed="false" data-option-index="1" data-option-value="30B">30B</button>
+                <button type="button" class="v-size-chip" aria-pressed="false" data-option-index="1" data-option-value="32B">32B</button>
+                <button type="button" class="v-size-chip is-active" aria-pressed="true" data-option-index="1" data-option-value="32C">32C</button>
+                <button type="button" class="v-size-chip" aria-pressed="false" data-option-index="1" data-option-value="34C">34C</button>
+                <button type="button" class="v-size-chip" aria-pressed="false" data-option-index="1" data-option-value="34D">34D</button>
+                <button type="button" class="v-size-chip" aria-pressed="false" data-option-index="1" data-option-value="36DD">36DD</button>
+              </div>
+            </div>
+
+            <button type="button" class="v-btn v-btn--espresso v-btn--full v-pdp__atc" data-add-to-bag>
+              ADD TO BAG  —  €95
+            </button>
+            <div class="v-form-status" data-pdp-status hidden role="status"></div>
+          </div>
+        {%- endif -%}
+
+        <p class="v-caption">{{ settings.keepsake_note }}</p>
+
+        <!-- Product Details Accordions -->
+        <div class="v-accordion">
+          <details class="v-accordion-item" open>
+            <summary class="v-accordion-item__trigger">
+              <span>FIT &amp; CONSTRUCTION</span>
+              <span class="v-accordion-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="v-accordion-item__body">{{ pdp_fit }}</div>
+          </details>
+
+          <details class="v-accordion-item">
+            <summary class="v-accordion-item__trigger">
+              <span>FABRIC COMPOSITION</span>
+              <span class="v-accordion-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="v-accordion-item__body">{{ pdp_composition }}</div>
+          </details>
+
+          <details class="v-accordion-item">
+            <summary class="v-accordion-item__trigger">
+              <span>SILK &amp; LACE CARE</span>
+              <span class="v-accordion-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="v-accordion-item__body">{{ pdp_care }}</div>
+          </details>
+
+          <details class="v-accordion-item">
+            <summary class="v-accordion-item__trigger">
+              <span>SHIPPING &amp; COMPLIMENTARY RETURNS</span>
+              <span class="v-accordion-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="v-accordion-item__body">
+              {{ section.settings.shipping_returns_note }}
+            </div>
+          </details>
+        </div>
+      </div>
+    </velisse-product-form>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-pdp {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .v-pdp__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .v-pdp__media {
+    width: 100%;
+    overflow: hidden;
+    background-color: #ffffff;
+  }
+
+  .v-pdp__img {
+    width: 100%;
+    height: 540px;
+    object-fit: cover;
+  }
+
+  .v-pdp__info {
+    position: sticky;
+    top: 104px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .v-pdp__breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .v-pdp__title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .v-pdp__price {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+  }
+
+  .v-pdp__form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .v-pdp__option-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .v-pdp__option-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .v-pdp__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .v-pdp__sizes {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .v-size-chip {
+    padding: 12px 8px;
+    text-align: center;
+    background-color: var(--v-porcelain);
+    border: 1px solid var(--v-hairline);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--v-cocoa);
+    transition: all 0.2s ease;
+  }
+
+  .v-size-chip:hover {
+    border-color: var(--v-espresso);
+    color: var(--v-espresso);
+  }
+
+  .v-size-chip.is-active,
+  .v-size-chip[aria-pressed="true"] {
+    background-color: var(--v-espresso);
+    border-color: var(--v-espresso);
+    color: var(--v-porcelain);
+  }
+
+  .v-pdp__atc {
+    height: 54px;
+  }
+
+  @media (max-width: 1023.98px) {
+    .v-pdp {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .v-pdp__info {
+      position: static;
+    }
+
+    .v-pdp__img {
+      height: 440px;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .v-pdp__sizes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout button",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "size_guide_url",
+      "label": "Size guide URL"
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_returns_note",
+      "label": "Shipping & returns accordion copy",
+      "default": "Complimentary tracked shipping across Europe and North America on orders over €150. Unworn intimates with original hygiene seals and woven tags may be returned within 21 days."
+    }
+  ]
+}
+{% endschema %}

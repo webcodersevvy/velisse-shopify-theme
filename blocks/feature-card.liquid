@@ -1,0 +1,83 @@
+{% doc %}
+  Renders a VÉLISSÉ / Atelier Feature Card in Champagne, Soft Blush, or Deep Espresso surface variants.
+  @example
+  {% content_for 'block', type: 'feature-card', id: 'card-1' %}
+{% enddoc %}
+<div
+  class="v-feature-card color-{{ block.settings.surface }}"
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.eyebrow != blank -%}
+    <p class="v-eyebrow">{{ block.settings.eyebrow }}</p>
+  {%- endif -%}
+  {%- if block.settings.title != blank -%}
+    <h3 class="v-feature-card__title">{{ block.settings.title }}</h3>
+  {%- endif -%}
+  {%- if block.settings.copy != blank -%}
+    <p class="v-body">{{ block.settings.copy }}</p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .v-feature-card {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+  }
+
+  .v-feature-card__title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Atelier feature card",
+  "settings": [
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Card surface",
+      "options": [
+        { "value": "champagne", "label": "Champagne" },
+        { "value": "soft-blush", "label": "Soft Blush" },
+        { "value": "deep-espresso", "label": "Deep Espresso" },
+        { "value": "porcelain", "label": "Porcelain" }
+      ],
+      "default": "champagne"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "01 · SAVOIR-FAIRE"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "22-Momme Silk"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Description",
+      "default": "Grade-6A long-strand mulberry silk woven for liquid lustre and breathability."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Atelier feature card"
+    }
+  ]
+}
+{% endschema %}

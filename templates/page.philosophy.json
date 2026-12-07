@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "philosophy-page",
+      "blocks": {
+        "p1": { "type": "pillar", "settings": { "number": "01", "title": "Intimacy", "description": "Celebrating personal expression, private ritual, and quiet individuality." } },
+        "p2": { "type": "pillar", "settings": { "number": "02", "title": "Craftsmanship", "description": "Prioritising thoughtful construction, enclosed French seams, and luminous fabric quality." } },
+        "p3": { "type": "pillar", "settings": { "number": "03", "title": "Confidence", "description": "Creating balanced silhouettes that make women feel genuinely comfortable and poised." } },
+        "p4": { "type": "pillar", "settings": { "number": "04", "title": "Timelessness", "description": "Moving deliberately beyond short-lived fashion trends toward lasting essentials." } },
+        "p5": { "type": "pillar", "settings": { "number": "05", "title": "Elegance", "description": "Finding enduring beauty in subtle proportions, natural drape, and restraint." } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5"],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

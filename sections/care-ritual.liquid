@@ -1,0 +1,192 @@
+<!-- Deep Espresso Header -->
+<section class="v-section color-deep-espresso">
+  <div class="v-container" style="display:flex; flex-direction:column; gap:20px;" data-reveal>
+    <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1 class="v-page-title">{{ section.settings.heading }}</h1>
+    <p class="v-lead">{{ section.settings.subtitle }}</p>
+  </div>
+</section>
+
+<!-- Four Step Ritual -->
+<section class="v-section color-porcelain">
+  <div class="v-container" style="display:flex; flex-direction:column; gap:48px;">
+    <h2 class="v-section-title" data-reveal>{{ section.settings.steps_heading }}</h2>
+
+    <div class="v-grid-4">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          <div class="v-care-card" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 60 }}ms;" {{ block.shopify_attributes }}>
+            <p class="v-eyebrow" style="font-weight:600;">{{ block.settings.step_label }}</p>
+            <h3 class="v-sub-title" style="font-size:26px;">{{ block.settings.title }}</h3>
+            <p class="v-eyebrow" style="color:var(--v-espresso); font-weight:600;">{{ block.settings.rule_tag }}</p>
+            <p class="v-body">{{ block.settings.description }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- Wardrobe Layering -->
+<section class="v-section color-soft-blush">
+  <div class="v-container">
+    <div class="v-grid-2" style="gap:32px;">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ritual' -%}
+          <div class="v-layering-card" data-reveal {{ block.shopify_attributes }}>
+            <p class="v-eyebrow" style="font-weight:600;">{{ block.settings.eyebrow }}</p>
+            <h3 class="v-sub-title">{{ block.settings.title }}</h3>
+            <p style="margin:0; font-size:12px; font-weight:600; letter-spacing:0.08em; color:var(--v-espresso);">
+              {{ block.settings.pairing }}
+            </p>
+            <p class="v-body">{{ block.settings.description }}</p>
+            <div style="margin-top:auto;">
+              <a href="{{ block.settings.link | default: collections['the-intimate-edit'].url | default: routes.all_products_collection_url }}" class="v-btn v-btn--outline">
+                {{ block.settings.cta_label }}
+              </a>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-care-card {
+    background-color: var(--v-champagne);
+    border: 1px solid var(--v-hairline);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .v-layering-card {
+    background-color: var(--v-porcelain);
+    border: 1px solid var(--v-hairline);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Care & ritual guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SILK & LACE STEWARDSHIP"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Garment <em>Care Ritual</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Grade-6A mulberry silk and antique-loom Calais lace grow softer with years when cared for gently. Follow our four-step Parisian atelier protocol to preserve sheen, elasticity, and delicate scalloped edges."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "steps_heading",
+      "label": "Steps section heading",
+      "default": "Four Steps to <em>Lasting Lustre</em>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Care step",
+      "settings": [
+        { "type": "text", "id": "step_label", "label": "Step label", "default": "STEP 01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Cool Submersion" },
+        { "type": "text", "id": "rule_tag", "label": "Key metric", "default": "MAX 30°C · 5 MINS" },
+        { "type": "textarea", "id": "description", "label": "Description" }
+      ]
+    },
+    {
+      "type": "ritual",
+      "name": "Wardrobe pairing card",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "AM RITUAL · DAYLIGHT EASE" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Beneath Tailoring" },
+        { "type": "text", "id": "pairing", "label": "Featured pairing", "default": "The Élise Bra (€95) + The Élise Brief (€55)" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "text", "id": "cta_label", "label": "Button label", "default": "SHOP THE INTIMATE EDIT" },
+        { "type": "url", "id": "link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Care & ritual guide",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_label": "STEP 01",
+            "title": "Cool Submersion",
+            "rule_tag": "MAX 30°C · 5 MINS",
+            "description": "Fill a clean basin with cool water and a capful of pH-neutral silk wash. Swirl garments gently by hand—never soak dark Noir silk alongside Ivory or Champagne."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_label": "STEP 02",
+            "title": "Towel Press",
+            "rule_tag": "NEVER WRING OR TWIST",
+            "description": "Lift garments supported from beneath so wet fibers do not stretch. Lay flat inside a clean white cotton towel and press gently to draw out excess moisture."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_label": "STEP 03",
+            "title": "Air Dry Flat",
+            "rule_tag": "SHADE & AIRFLOW",
+            "description": "Reshape cups and scalloped lace trims while damp, then dry flat on a breathable rack away from radiators and direct afternoon sunlight."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_label": "STEP 04",
+            "title": "Low Steam & Store",
+            "rule_tag": "REVERSE STEAM · TISSUE",
+            "description": "Restore liquid drape with light vertical steam on the reverse side. Store folded between acid-free Porcelain tissue inside your Champagne keepsake box."
+          }
+        },
+        {
+          "type": "ritual",
+          "settings": {
+            "eyebrow": "AM RITUAL · DAYLIGHT EASE",
+            "title": "Beneath Tailoring",
+            "pairing": "The Élise Bra (€95) + The Élise Brief (€55)",
+            "description": "Enclosed French seams and ultra-flat elastic lie imperceptibly beneath crisp linen shirting, fine knitwear, and structured wool trousers—keeping you composed from morning coffee to evening commute.",
+            "cta_label": "SHOP THE INTIMATE EDIT"
+          }
+        },
+        {
+          "type": "ritual",
+          "settings": {
+            "eyebrow": "PM RITUAL · EVENING STILLNESS",
+            "title": "Unwinding in Silk",
+            "pairing": "The Séraphine Slip (€185) + The Camille Robe (€195)",
+            "description": "Layer our bias-cut midi slip beneath the sweeping kimono lapels of The Camille Robe for breathable thermoregulation and quiet hotel-suite luxury at home.",
+            "cta_label": "SHOP THE INTIMATE EDIT"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

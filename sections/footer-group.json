@@ -1,0 +1,43 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "link_column",
+          "settings": {
+            "heading": "SHOP",
+            "alignment": "left"
+          }
+        },
+        "house": {
+          "type": "link_column",
+          "settings": {
+            "heading": "HOUSE",
+            "alignment": "center"
+          }
+        },
+        "client-care": {
+          "type": "link_column",
+          "settings": {
+            "heading": "CLIENT CARE",
+            "alignment": "right"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "house",
+        "client-care"
+      ],
+      "settings": {
+        "color_scheme": "deep-espresso"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

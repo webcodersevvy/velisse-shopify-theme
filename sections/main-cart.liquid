@@ -1,0 +1,359 @@
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | default: 150
+  assign threshold_cents = threshold | times: 100
+  assign progress_pct = cart.total_price | times: 100 | divided_by: threshold_cents
+  if progress_pct > 100
+    assign progress_pct = 100
+  endif
+  assign remaining_cents = threshold_cents | minus: cart.total_price
+  if remaining_cents < 0
+    assign remaining_cents = 0
+  endif
+-%}
+
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container">
+    <velisse-cart-page class="v-cart-page">
+      {% render 'velisse-checkout-stepper', active_step: 1 %}
+
+      <div class="v-cart-page__heading" data-reveal>
+        <p class="v-eyebrow">
+          {{ 'cart.general.eyebrow' | t }}  ·  {% if cart.item_count < 10 %}0{% endif %}{{ cart.item_count }} SILHOUETTES SELECTED
+        </p>
+        <h1 class="v-section-title">Your <em>Shopping Bag</em></h1>
+
+        {%- if cart.item_count > 0 -%}
+          <div class="v-cart-page__progress">
+            <p class="v-cart-page__progress-text">
+              {%- if remaining_cents == 0 -%}
+                ✓ COMPLIMENTARY EXPRESS SHIPPING UNLOCKED (ORDERS OVER €{{ threshold }})  ·  CHAMPAGNE KEEPSAKE BOX INCLUDED
+              {%- else -%}
+                ADD {{ remaining_cents | money_without_trailing_zeros }} MORE FOR COMPLIMENTARY EXPRESS SHIPPING (ORDERS OVER €{{ threshold }})
+              {%- endif -%}
+            </p>
+            <div class="v-progress-track">
+              <div class="v-progress-bar" style="width: {{ progress_pct }}%;"></div>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if cart.item_count > 0 -%}
+        <form action="{{ routes.cart_url }}" method="post" id="velisse-cart-form" class="v-cart-page__split">
+          <!-- Left: Items & Gift Note -->
+          <div class="v-cart-page__items">
+            {%- for item in cart.items -%}
+              <div class="v-cart-line">
+                <a href="{{ item.url }}" class="v-cart-line__media">
+                  {% render 'velisse-image',
+                    image: item.image,
+                    fallback_asset: 'velisse-prod-01-elise-bra.png',
+                    alt: item.title,
+                    class: 'v-cart-line__img',
+                    width: 240,
+                    height: 300
+                  %}
+                </a>
+
+                <div class="v-cart-line__info">
+                  <div class="v-cart-line__top">
+                    <div>
+                      <p class="v-eyebrow">{{ item.product.type | default: 'SILK SILHOUETTE' }}</p>
+                      <a href="{{ item.url }}" class="v-cart-line__title">{{ item.product.title }}</a>
+                      {%- unless item.product.has_only_default_variant -%}
+                        <p class="v-caption" style="margin-top:4px;">{{ item.variant.title }}</p>
+                      {%- endunless -%}
+                    </div>
+                    <span class="v-cart-line__price">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+                  </div>
+
+                  <div class="v-cart-line__actions">
+                    <div class="v-qty">
+                      <button
+                        type="button"
+                        class="v-qty__btn"
+                        data-line-qty-btn
+                        data-line="{{ forloop.index }}"
+                        data-qty="{{ item.quantity | minus: 1 }}"
+                        aria-label="{{ 'cart.general.decrease_quantity' | t }}"
+                      >−</button>
+                      <span class="v-qty__val">{{ item.quantity }}</span>
+                      <button
+                        type="button"
+                        class="v-qty__btn"
+                        data-line-qty-btn
+                        data-line="{{ forloop.index }}"
+                        data-qty="{{ item.quantity | plus: 1 }}"
+                        aria-label="{{ 'cart.general.increase_quantity' | t }}"
+                      >+</button>
+                    </div>
+                    <a href="{{ item.url_to_remove }}" class="v-eyebrow" style="color:var(--v-cocoa);">
+                      {{ 'cart.general.remove' | t }}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+
+            <div class="v-cart-page__note">
+              <label for="velisse-cart-note" class="v-label">{{ 'cart.general.gift_note_label' | t }}</label>
+              <textarea
+                id="velisse-cart-note"
+                name="note"
+                class="v-textarea"
+                data-cart-note
+                placeholder="{{ 'cart.general.gift_note_placeholder' | t }}"
+              >{{ cart.note }}</textarea>
+              <a href="{{ collections['the-intimate-edit'].url | default: routes.all_products_collection_url }}" class="v-eyebrow" style="color:var(--v-espresso); margin-top:8px;">
+                ← {{ 'cart.general.continue_shopping' | t }}
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Order Summary -->
+          <aside class="v-cart-summary">
+            <p class="v-eyebrow">
+              {{ 'cart.general.order_summary' | t }}  ·  {% if cart.item_count < 10 %}0{% endif %}{{ cart.item_count }} PIECES
+            </p>
+
+            <div class="v-cart-summary__items">
+              {%- for item in cart.items -%}
+                <div class="v-cart-summary__item">
+                  <div style="display:flex; gap:12px; align-items:center;">
+                    {%- if item.image -%}
+                      {{ item.image | image_url: width: 96 | image_tag: width: 48, height: 56, style: 'object-fit:cover;', alt: item.title }}
+                    {%- endif -%}
+                    <div>
+                      <p style="margin:0; font-family:var(--font-display); font-size:16px;">{{ item.product.title }}</p>
+                      <p class="v-caption">
+                        {%- unless item.product.has_only_default_variant -%}{{ item.variant.title }} · {% endunless %}Qty {{ item.quantity }}
+                      </p>
+                    </div>
+                  </div>
+                  <span style="font-size:13px;">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+                </div>
+              {%- endfor -%}
+            </div>
+
+            <div class="v-cart-summary__totals">
+              <div class="v-cart-summary__row">
+                <span class="v-caption">{{ 'cart.general.subtotal' | t }}</span>
+                <span>{{ cart.items_subtotal_price | money_without_trailing_zeros }}</span>
+              </div>
+              <div class="v-cart-summary__row">
+                <span class="v-caption">{{ 'cart.general.shipping_label' | t }}</span>
+                <span>
+                  {%- if remaining_cents == 0 -%}
+                    {{ 'cart.general.shipping_complimentary' | t }}
+                  {%- else -%}
+                    {{ 'cart.general.shipping_calculated' | t }}
+                  {%- endif -%}
+                </span>
+              </div>
+              <div class="v-cart-summary__row">
+                <span class="v-caption">{{ 'cart.general.keepsake_label' | t }}</span>
+                <span>{{ 'cart.general.keepsake_included' | t }}</span>
+              </div>
+            </div>
+
+            <div class="v-cart-summary__total-row">
+              <span class="v-label">{{ 'cart.general.total' | t }}</span>
+              <span style="font-family:var(--font-display); font-size:32px; line-height:1;">
+                {{ cart.total_price | money_without_trailing_zeros }}
+              </span>
+            </div>
+
+            <button type="submit" name="checkout" class="v-btn v-btn--espresso v-btn--full">
+              {{ 'cart.general.checkout' | t }}
+            </button>
+
+            <p class="v-caption">{{ 'cart.general.checkout_note' | t }}</p>
+          </aside>
+        </form>
+      {%- else -%}
+        <div class="v-cart-empty" data-reveal>
+          <h2 class="v-sub-title">{{ 'cart.general.empty_title' | t }}</h2>
+          <p class="v-lead">{{ 'cart.general.empty_description' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="v-btn v-btn--espresso">
+            SHOP ALL SILHOUETTES
+          </a>
+        </div>
+      {%- endif -%}
+    </velisse-cart-page>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-cart-page {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+
+  .v-cart-page__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .v-cart-page__progress {
+    background-color: var(--v-blush);
+    border: 1px solid var(--v-hairline);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .v-cart-page__progress-text {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .v-cart-page__split {
+    display: grid;
+    grid-template-columns: 1fr 0.72fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .v-cart-page__items {
+    border-top: 1px solid var(--v-hairline);
+  }
+
+  .v-cart-line {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--v-hairline);
+  }
+
+  .v-cart-line__media {
+    width: 110px;
+    height: 132px;
+    overflow: hidden;
+    background-color: #ffffff;
+  }
+
+  .v-cart-line__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .v-cart-line__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .v-cart-line__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .v-cart-line__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 24px;
+    margin-top: 4px;
+  }
+
+  .v-cart-line__price {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .v-cart-line__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .v-cart-page__note {
+    padding: 28px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .v-cart-summary {
+    background-color: var(--v-champagne);
+    border: 1px solid var(--v-hairline);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .v-cart-summary__items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--v-hairline);
+  }
+
+  .v-cart-summary__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .v-cart-summary__totals {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--v-hairline);
+  }
+
+  .v-cart-summary__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  .v-cart-summary__total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .v-cart-empty {
+    background-color: var(--v-champagne);
+    border: 1px solid var(--v-hairline);
+    padding: 64px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  @media (max-width: 1023.98px) {
+    .v-cart-page__split {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Shopping bag",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    }
+  ]
+}
+{% endschema %}

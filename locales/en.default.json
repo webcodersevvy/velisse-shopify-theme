@@ -1,0 +1,101 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "open_menu": "Open navigation menu",
+      "close_menu": "Close navigation menu"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "header": {
+    "menu": "MENU",
+    "close": "CLOSE",
+    "account": "ACCOUNT",
+    "contact": "CONTACT",
+    "bag": "BAG ({{ count }})"
+  },
+  "products": {
+    "product": {
+      "add_to_bag": "ADD TO BAG",
+      "adding": "ADDING TO BAG...",
+      "added": "ADDED TO BAG",
+      "sold_out": "SOLD OUT",
+      "unavailable": "UNAVAILABLE",
+      "select_colour": "SELECT COLOUR",
+      "select_size": "SELECT SIZE",
+      "size_guide": "SIZE GUIDE (BAND & CUP) ↗",
+      "complete_the_look": "Complete the Look",
+      "view_piece": "View piece"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "No silhouettes in this category yet.",
+      "view_all": "VIEW ALL PIECES",
+      "explore_collection": "EXPLORE COLLECTION"
+    }
+  },
+  "cart": {
+    "general": {
+      "eyebrow": "SHOPPING BAG",
+      "title": "Your Shopping Bag",
+      "empty_title": "Your bag is quietly empty.",
+      "empty_description": "Explore The Intimate Edit or Nuit de Calais to begin curating your silk wardrobe.",
+      "continue_shopping": "CONTINUE SHOPPING THE INTIMATE EDIT",
+      "remove": "REMOVE",
+      "quantity": "Quantity",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "gift_note_label": "COMPLIMENTARY HANDWRITTEN CARD (OPTIONAL)",
+      "gift_note_placeholder": "Include a personal note on 400gsm cotton stationery...",
+      "order_summary": "ORDER SUMMARY",
+      "subtotal": "Subtotal",
+      "shipping_label": "Express Atelier Shipping (Over €150)",
+      "shipping_complimentary": "Complimentary",
+      "shipping_calculated": "Calculated at checkout",
+      "keepsake_label": "Champagne Keepsake Packaging",
+      "keepsake_included": "Included",
+      "total": "TOTAL",
+      "checkout": "PROCEED TO CHECKOUT",
+      "view_bag": "VIEW FULL SHOPPING BAG",
+      "shipping_unlocked": "✓ COMPLIMENTARY EXPRESS SHIPPING UNLOCKED (ORDERS OVER {{ threshold }}) · CHAMPAGNE KEEPSAKE BOX INCLUDED",
+      "shipping_remaining": "ADD {{ remaining }} MORE FOR COMPLIMENTARY EXPRESS SHIPPING · CHAMPAGNE KEEPSAKE BOX INCLUDED",
+      "checkout_note": "Complimentary 21-day exchanges & returns on unworn intimates with intact hygiene seals. Encrypted Shopify Checkout."
+    }
+  },
+  "newsletter": {
+    "email_placeholder": "Enter your email address",
+    "submit": "JOIN LIST",
+    "success": "Thank you — your invitation to Atelier Dispatch is confirmed."
+  },
+  "contact": {
+    "form": {
+      "name": "Your name",
+      "email": "Email address",
+      "message": "Sizing inquiry, order assistance, or press note...",
+      "submit": "SEND MESSAGE",
+      "success": "Thank you. Our Paris concierge will respond within 24 hours."
+    }
+  },
+  "blog": {
+    "back_to_journal": "← BACK TO THE JOURNAL",
+    "previous_essay": "← Previous Essay",
+    "next_essay": "Next Essay →"
+  },
+  "search": {
+    "title": "Search the Archive",
+    "placeholder": "Search silk bralettes, corsets, slips...",
+    "submit": "SEARCH",
+    "no_results": "No pieces found for “{{ terms }}”."
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Here is your {{ value }} gift card for {{ shop }}!"
+    }
+  }
+}

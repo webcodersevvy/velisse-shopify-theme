@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="{% if settings.enable_animations %}js-animations-enabled{% endif %}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'velisse-meta-tags' %}
+
+    {%- if settings.use_signature_fonts -%}
+      {{ 'velisse-mazius-regular.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+      {{ 'velisse-switzer-regular.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+      {{ 'velisse-fonts.css' | asset_url | stylesheet_tag: preload: true }}
+    {%- else -%}
+      {%- unless settings.type_body_font.system? -%}
+        {{ settings.type_body_font | font_url | preload_tag: as: 'font', type: 'font/woff2' }}
+      {%- endunless -%}
+      {%- unless settings.type_header_font.system? -%}
+        {{ settings.type_header_font | font_url | preload_tag: as: 'font', type: 'font/woff2' }}
+      {%- endunless -%}
+    {%- endif -%}
+
+    {{ 'velisse-base.css' | asset_url | stylesheet_tag: preload: true }}
+
+    {% style %}
+      {%- unless settings.use_signature_fonts -%}
+        {{ settings.type_header_font | font_face: font_display: 'swap' }}
+        {{ settings.type_header_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+        {{ settings.type_body_font | font_face: font_display: 'swap' }}
+        {{ settings.type_body_font | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
+        :root {
+          --font-display: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+          --font-body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+        }
+      {%- endunless -%}
+
+      {% for scheme in settings.color_schemes %}
+        .color-{{ scheme.id }} {
+          --color-bg: {{ scheme.settings.background }};
+          --color-text: {{ scheme.settings.text }};
+          --color-muted: {{ scheme.settings.text_muted }};
+          --color-accent: {{ scheme.settings.accent }};
+          --color-btn-bg: {{ scheme.settings.button }};
+          --color-btn-text: {{ scheme.settings.button_label }};
+          --color-btn-outline: {{ scheme.settings.secondary_button_label }};
+          --color-border: {{ scheme.settings.border | color_modify: 'alpha', 0.14 }};
+        }
+      {% endfor %}
+    {% endstyle %}
+
+    <script>
+      window.VELISSE = {
+        freeShippingThreshold: {{ settings.free_shipping_threshold | default: 150 }},
+        enableCartDrawer: {{ settings.enable_cart_drawer | json }},
+        rootUrl: {{ routes.root_url | json }},
+        cartUrl: {{ routes.cart_url | json }}
+      };
+    </script>
+    <script src="{{ 'velisse-components.js' | asset_url }}" type="module"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
+    <a class="skip-to-content-link" href="#MainContent">
+      {{ 'general.accessibility.skip_to_content' | t }}
+    </a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% render 'velisse-cart-drawer' %}
+  </body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "size-guide",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "eyebrow": "STEP 01 · BAND SIZE",
+            "title": "Measure Your Underbust",
+            "description": "Wearing an unpadded bralette or bare skin, wrap a soft tailor’s tape snugly and level around your ribcage directly beneath the bust. Note the measurement in centimetres to identify your band (30, 32, 34, or 36)."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "eyebrow": "STEP 02 · CUP VOLUME",
+            "title": "Measure Your Overbust",
+            "description": "Keep the tape relaxed across the fullest point of the bust without compressing. Subtract your Underbust from your Overbust: +13cm (B), +15cm (C), +17cm (D), +19cm (DD)."
+          }
+        },
+        "f1": {
+          "type": "faq",
+          "settings": {
+            "question": "What if I am between two bra band or cup sizes?",
+            "answer": "For wire-free bias-cut styles like The Élise Bra, we recommend sizing to your true band measurement. For structured balconettes like The Amara Set, if you sit between cup volumes, choosing the fuller cup ensures silk lies smoothly without edge digging.",
+            "open_default": true
+          }
+        },
+        "f2": {
+          "type": "faq",
+          "settings": {
+            "question": "How does sister sizing work?",
+            "answer": "If a 32C feels slightly snug in the band while the cup fits well, your sister size is 34B (one band up, one cup down). Conversely, for a firmer band with identical cup volume, try 30D."
+          }
+        },
+        "f3": {
+          "type": "faq",
+          "settings": {
+            "question": "How should The Séraphine Slip fit?",
+            "answer": "Because it is cut on a true 45-degree bias, the silk will skim gently along your curves. Take your standard dress size for an effortless drape, or size up one size for a looser loungewear fall."
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "f1", "f2", "f3"],
+      "settings": {
+        "color_scheme": "porcelain"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

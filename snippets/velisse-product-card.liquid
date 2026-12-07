@@ -1,0 +1,81 @@
+{% doc %}
+  Renders the VÉLISSÉ editorial Product Card with index badge, hover opacity/scale, title, price, subtitle, and colour swatch dots. Supports both live Shopify product objects and static backup entries.
+  @param {product} [product] - Live Shopify product object.
+  @param {number} [index] - Sequential display index (1-based) formatted as two digits.
+  @param {string} [fallback_title] - Static fallback product title.
+  @param {string} [fallback_type] - Static fallback silhouette subtitle.
+  @param {string} [fallback_price] - Static fallback formatted price.
+  @param {string} [fallback_asset] - Static fallback asset filename.
+  @param {string} [fallback_url] - Static fallback URL.
+  @param {string} [swatch_1] - Hex color for first swatch dot.
+  @param {string} [swatch_2] - Hex color for second swatch dot.
+  @param {string} [edition_key] - Edition slug for catalog filtering ('intimate-edit' or 'nuit-de-calais').
+  @param {string} [category_key] - Category key for catalog filtering ('bras', 'briefs', 'sets', 'bodysuits', 'silk-essentials').
+  @param {boolean} [tall] - Use 4:5 editorial portrait proportion instead of 1:1 square.
+  @param {number} [reveal_delay] - Stagger reveal delay in milliseconds.
+  @example
+  {% render 'velisse-product-card', product: product, index: forloop.index %}
+{% enddoc %}
+{%- liquid
+  assign card_title = product.title | default: fallback_title | default: 'The Élise Bra'
+  assign card_url = product.url | default: fallback_url | default: '/collections/all'
+  assign card_type = product.metafields.velisse.product_type.value | default: product.type | default: fallback_type | default: 'Silk Bralette'
+  assign card_index = product.metafields.velisse.edition_index.value
+  if card_index == blank
+    if index < 10
+      assign card_index = '0' | append: index
+    else
+      assign card_index = index
+    endif
+  endif
+
+  if product != blank
+    assign card_price = product.price | money_without_trailing_zeros
+  else
+    assign card_price = fallback_price | default: '€95'
+  endif
+
+  assign dot_1 = product.metafields.velisse.colour_1_hex.value | default: swatch_1 | default: '#E9DFD2'
+  assign dot_2 = product.metafields.velisse.colour_2_hex.value | default: swatch_2 | default: '#302522'
+  assign delay_ms = reveal_delay | default: 0
+-%}
+
+<article
+  class="v-product-card"
+  data-product-card
+  {% if edition_key != blank %}data-edition="{{ edition_key | escape }}"{% endif %}
+  {% if category_key != blank %}data-category="{{ category_key | escape }}"{% endif %}
+  data-reveal
+  style="--reveal-delay: {{ delay_ms }}ms;"
+>
+  <a href="{{ card_url }}" class="v-product-card__link" style="display:flex; flex-direction:column; gap:16px;">
+    <div class="v-product-card__media{% if tall %} v-product-card__media--tall{% endif %}">
+      {% render 'velisse-image',
+        image: product.featured_image,
+        fallback_asset: fallback_asset,
+        alt: card_title,
+        class: 'v-product-card__img',
+        width: 1254,
+        height: 1254,
+        loading: 'lazy'
+      %}
+      <span class="v-product-card__badge">{{ card_index }}</span>
+    </div>
+
+    <div class="v-product-card__meta">
+      <div class="v-product-card__top">
+        <h3 class="v-product-card__title">{{ card_title }}</h3>
+        <span class="v-product-card__price">{{ card_price }}</span>
+      </div>
+      <div class="v-product-card__bottom">
+        <span class="v-product-card__type">{{ card_type }}</span>
+        <span class="v-swatches" aria-hidden="true">
+          <span class="v-swatch-dot" style="background-color: {{ dot_1 }};"></span>
+          {%- if dot_2 != blank -%}
+            <span class="v-swatch-dot" style="background-color: {{ dot_2 }};"></span>
+          {%- endif -%}
+        </span>
+      </div>
+    </div>
+  </a>
+</article>

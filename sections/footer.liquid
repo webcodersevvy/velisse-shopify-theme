@@ -1,0 +1,370 @@
+<footer class="v-footer color-{{ section.settings.color_scheme }}">
+  <div class="v-footer__container">
+    <div class="v-footer__columns">
+      <!-- Brand / Maison Column -->
+      <div class="v-footer__maison">
+        <p class="v-footer__col-heading">{{ section.settings.maison_heading }}</p>
+        <p class="v-footer__maison-copy">{{ section.settings.maison_copy }}</p>
+        <p class="v-footer__maison-origin">{{ section.settings.maison_origin }}</p>
+      </div>
+
+      <!-- 3 Editable Link Columns -->
+      <div class="v-footer__nav-grid">
+        {%- for block in section.blocks -%}
+          {%- assign align = block.settings.alignment | default: 'left' -%}
+          <div class="v-footer__col v-footer__col--{{ align }}" {{ block.shopify_attributes }}>
+            <p class="v-footer__col-heading">{{ block.settings.heading }}</p>
+            <ul class="v-footer__links">
+              {%- if block.settings.menu != blank and block.settings.menu.links.size > 0 -%}
+                {%- for link in block.settings.menu.links -%}
+                  <li>
+                    <a href="{{ link.url }}" class="v-footer__link{% if link.active %} is-active{% endif %}">
+                      {{ link.title }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              {%- elsif forloop.index == 1 -%}
+                <li><a href="{{ routes.all_products_collection_url }}" class="v-footer__link{% if request.page_type == 'collection' and collection.handle == 'all' %} is-active{% endif %}">All Lingerie</a></li>
+                <li><a href="{{ collections['the-intimate-edit'].url | default: routes.all_products_collection_url }}" class="v-footer__link">The Intimate Edit</a></li>
+                <li><a href="{{ collections['nuit-de-calais'].url | default: routes.all_products_collection_url }}" class="v-footer__link">Nuit de Calais</a></li>
+                <li><a href="/pages/size-guide" class="v-footer__link{% if page.handle == 'size-guide' %} is-active{% endif %}">Size Guide</a></li>
+                <li><a href="{{ routes.collections_url }}" class="v-footer__link{% if request.page_type == 'list-collections' %} is-active{% endif %}">All Collections</a></li>
+              {%- elsif forloop.index == 2 -%}
+                <li><a href="/pages/philosophy" class="v-footer__link{% if page.handle == 'philosophy' %} is-active{% endif %}">Our Philosophy</a></li>
+                <li><a href="{{ blogs['journal'].url | default: '/blogs/journal' }}" class="v-footer__link{% if request.page_type == 'blog' or request.page_type == 'article' %} is-active{% endif %}">The Journal</a></li>
+                <li><a href="/pages/care-guide" class="v-footer__link{% if page.handle == 'care-guide' %} is-active{% endif %}">Care &amp; Ritual Guide</a></li>
+                <li><a href="{% if customer %}{{ routes.account_url }}{% else %}/pages/account{% endif %}" class="v-footer__link">Client Account</a></li>
+                <li><a href="/pages/orders" class="v-footer__link{% if page.handle == 'orders' %} is-active{% endif %}">Order History</a></li>
+              {%- else -%}
+                <li><a href="/pages/contact" class="v-footer__link{% if page.handle == 'contact' %} is-active{% endif %}">Contact Atelier</a></li>
+                <li><a href="/pages/shipping" class="v-footer__link{% if page.handle == 'shipping' %} is-active{% endif %}">Shipping &amp; Delivery</a></li>
+                <li><a href="/pages/returns" class="v-footer__link{% if page.handle == 'returns' %} is-active{% endif %}">Returns &amp; Exchanges</a></li>
+                <li><a href="/pages/terms" class="v-footer__link{% if page.handle == 'terms' %} is-active{% endif %}">Terms &amp; Conditions</a></li>
+                <li><a href="/pages/disclaimer" class="v-footer__link{% if page.handle == 'disclaimer' %} is-active{% endif %}">Disclaimer</a></li>
+              {%- endif -%}
+            </ul>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <!-- Monumental Wordmark -->
+    <div class="v-footer__wordmark-band">
+      <p class="v-footer__wordmark">{{ section.settings.wordmark | default: settings.brand_wordmark | default: 'VÉLISSÉ' }}</p>
+      {%- if section.settings.sub_credit != blank -%}
+        {%- if section.settings.sub_credit_url != blank -%}
+          <a href="{{ section.settings.sub_credit_url }}" target="_blank" rel="noopener noreferrer" class="v-footer__credit">
+            {{ section.settings.sub_credit }}
+          </a>
+        {%- else -%}
+          <p class="v-footer__credit">{{ section.settings.sub_credit }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+
+    <!-- Bottom Legal Row -->
+    <div class="v-footer__legal">
+      <p class="v-footer__legal-text">{{ section.settings.copyright_text }}</p>
+      <div class="v-footer__legal-links">
+        {%- if settings.social_instagram != blank -%}
+          <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+        {%- else -%}
+          <span>INSTAGRAM</span>
+        {%- endif -%}
+        <span>·</span>
+        {%- if settings.social_pinterest != blank -%}
+          <a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener noreferrer">PINTEREST</a>
+        {%- else -%}
+          <span>PINTEREST</span>
+        {%- endif -%}
+        <span>·</span>
+        <a href="mailto:{{ settings.contact_email | default: 'hello@velisse.com' }}">{{ settings.contact_email | default: 'hello@velisse.com' }}</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .v-footer {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    padding: 80px 48px 24px;
+    width: 100%;
+  }
+
+  .v-footer__container {
+    max-width: 1320px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .v-footer__columns {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 120px;
+    align-items: start;
+  }
+
+  .v-footer__maison {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .v-footer__col-heading {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--v-rose);
+  }
+
+  .v-footer__maison-copy {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(250, 248, 245, 0.72);
+    max-width: 340px;
+  }
+
+  .v-footer__maison-origin {
+    margin: 0;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250, 248, 245, 0.45);
+  }
+
+  .v-footer__nav-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .v-footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .v-footer__col--center {
+    text-align: center;
+    align-items: center;
+  }
+
+  .v-footer__col--right {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .v-footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .v-footer__link {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-text);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+
+  .v-footer__link:hover,
+  .v-footer__link.is-active {
+    border-bottom-color: var(--color-text);
+  }
+
+  .v-footer__wordmark-band {
+    border-top: 1px solid var(--v-hairline-light);
+    border-bottom: 1px solid var(--v-hairline-light);
+    padding: 36px 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .v-footer__wordmark {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    line-height: 1;
+    color: var(--color-text);
+    text-align: center;
+  }
+
+  .v-footer__credit {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(250, 248, 245, 0.45);
+    text-align: center;
+  }
+
+  .v-footer__legal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .v-footer__legal-text,
+  .v-footer__legal-links {
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: rgba(250, 248, 245, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  @media (max-width: 1439.98px) {
+    .v-footer {
+      padding: 64px 32px 20px;
+    }
+
+    .v-footer__columns {
+      gap: 48px;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .v-footer {
+      padding: 48px 16px 24px;
+    }
+
+    .v-footer__columns {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .v-footer__nav-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .v-footer__col--center,
+    .v-footer__col--right {
+      text-align: left;
+      align-items: flex-start;
+    }
+
+    .v-footer__credit {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Couture footer",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "deep-espresso"
+    },
+    {
+      "type": "text",
+      "id": "maison_heading",
+      "label": "Maison column title",
+      "default": "THE MAISON"
+    },
+    {
+      "type": "textarea",
+      "id": "maison_copy",
+      "label": "Maison description",
+      "default": "Intimacy, elevated. Contemporary luxury lingerie dedicated to the quiet art of feeling beautiful."
+    },
+    {
+      "type": "text",
+      "id": "maison_origin",
+      "label": "Origin line",
+      "default": "PARIS · EUROPE & NORTH AMERICA"
+    },
+    {
+      "type": "text",
+      "id": "wordmark",
+      "label": "Monumental wordmark",
+      "default": "VÉLISSÉ"
+    },
+    {
+      "type": "text",
+      "id": "sub_credit",
+      "label": "Sub-credit label",
+      "default": "A Millé Concept"
+    },
+    {
+      "type": "url",
+      "id": "sub_credit_url",
+      "label": "Sub-credit URL"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright notice",
+      "default": "© 2026 VÉLISSÉ — ALL RIGHTS RESERVED"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_column",
+      "name": "Navigation column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column heading",
+          "default": "SHOP"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Desktop alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Couture footer",
+      "blocks": [
+        { "type": "link_column", "settings": { "heading": "SHOP", "alignment": "left" } },
+        { "type": "link_column", "settings": { "heading": "HOUSE", "alignment": "center" } },
+        { "type": "link_column", "settings": { "heading": "CLIENT CARE", "alignment": "right" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

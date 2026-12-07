@@ -1,0 +1,45 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container v-custom-blocks" style="gap: {{ section.settings.gap }}px;">
+    {% content_for 'blocks' %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-custom-blocks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Editorial block canvas",
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Vertical spacing (px)",
+      "min": 8,
+      "max": 64,
+      "step": 4,
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial block canvas"
+    }
+  ]
+}
+{% endschema %}

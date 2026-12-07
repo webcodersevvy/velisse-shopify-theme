@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "client-portal",
+      "settings": {
+        "color_scheme": "porcelain",
+        "mode": "orders"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

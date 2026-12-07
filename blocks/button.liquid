@@ -1,0 +1,53 @@
+{% doc %}
+  Renders the VÉLISSÉ / Button block in Primary Espresso, Outline Espresso, or Light Porcelain variants.
+  @example
+  {% content_for 'block', type: 'button', id: 'btn-1' %}
+{% enddoc %}
+<a
+  href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+  class="v-btn v-btn--{{ block.settings.variant }}{% if block.settings.full_width %} v-btn--full{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {{ block.settings.label }}
+</a>
+
+{% schema %}
+{
+  "name": "Button",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "DISCOVER THE COLLECTION"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "variant",
+      "label": "Button style",
+      "options": [
+        { "value": "espresso", "label": "Primary Espresso" },
+        { "value": "outline", "label": "Outline Espresso" },
+        { "value": "porcelain", "label": "Light Porcelain" }
+      ],
+      "default": "espresso"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Button"
+    }
+  ]
+}
+{% endschema %}

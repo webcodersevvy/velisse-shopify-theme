@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-document",
+      "blocks": {
+        "h1": { "type": "highlight", "settings": { "surface": "soft-blush", "label": "RETURN WINDOW", "value": "21 Days from Delivery" } },
+        "h2": { "type": "highlight", "settings": { "surface": "champagne", "label": "BRA SIZE EXCHANGES", "value": "Always Complimentary" } },
+        "h3": { "type": "highlight", "settings": { "surface": "soft-blush", "label": "REFUND PROCESSING", "value": "3 – 5 Business Days" } },
+        "c1": {
+          "type": "clause",
+          "settings": {
+            "title": "01. Eligibility & Intimate Hygiene Standards",
+            "body": "<p>All garments must be returned unworn, unwashed, and free of perfume or cosmetics, with original woven VÉLISSÉ tags attached. For hygiene reasons, briefs and bodysuits must retain their original protective hygiene liner completely intact.</p>"
+          }
+        },
+        "c2": {
+          "type": "clause",
+          "settings": {
+            "title": "02. Complimentary Bra Size Exchanges",
+            "body": "<p>Finding your ideal band and cup proportion should feel effortless. If you wish to exchange The Élise Bra or The Amara Set for a neighbouring band or sister size, contact concierge@velisse.com for a prepaid courier label and instant size reservation.</p>"
+          }
+        },
+        "c3": {
+          "type": "clause",
+          "settings": {
+            "title": "03. Packaging Your Return",
+            "body": "<p>Please return pieces neatly folded inside their original Champagne keepsake box and outer shipping carton so delicate silk and Calais lace travel without snagging.</p>"
+          }
+        },
+        "c4": {
+          "type": "clause",
+          "settings": {
+            "title": "04. Refunds to Original Payment Method",
+            "body": "<p>Once received and inspected by our Paris atelier (typically within 48 hours of arrival), refunds are issued to your original payment method within 3 to 5 business days.</p>"
+          }
+        }
+      },
+      "block_order": ["h1", "h2", "h3", "c1", "c2", "c3", "c4"],
+      "settings": {
+        "color_scheme": "porcelain",
+        "eyebrow": "RETURNS & EXCHANGES  ·  HYGIENE & FIT ASSURANCE",
+        "heading": "Returns &amp; <em>Exchanges.</em>",
+        "intro": "Because intimate fit is deeply personal, VÉLISSÉ offers complimentary bra size exchanges and unhurried 21-day returns across Europe and North America."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

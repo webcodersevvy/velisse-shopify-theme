@@ -1,0 +1,136 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container">
+    <div class="v-section-head">
+      <div class="v-section-head__titles">
+        <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="v-section-title">{{ section.settings.heading }}</h2>
+      </div>
+      <a href="{{ section.settings.collection.url | default: section.settings.view_all_link | default: routes.all_products_collection_url }}" class="v-inline-link">
+        {{ section.settings.view_all_label }} →
+      </a>
+    </div>
+
+    {%- assign source_collection = section.settings.collection -%}
+    {%- assign limit = section.settings.products_to_show | default: 4 -%}
+
+    <div class="v-grid-2">
+      {%- if source_collection != blank and source_collection.products_count > 0 -%}
+        {%- for product in source_collection.products limit: limit -%}
+          {%- assign delay = forloop.index0 | times: 70 -%}
+          {% render 'velisse-product-card',
+            product: product,
+            index: forloop.index,
+            tall: true,
+            reveal_delay: delay
+          %}
+        {%- endfor -%}
+      {%- else -%}
+        {% render 'velisse-product-card',
+          index: 1,
+          fallback_title: 'The Élise Bra',
+          fallback_type: 'Silk Bralette',
+          fallback_price: '€95',
+          fallback_asset: 'velisse-prod-01-elise-bra.png',
+          fallback_url: routes.all_products_collection_url,
+          swatch_1: '#E9DFD2',
+          swatch_2: '#302522',
+          tall: true,
+          reveal_delay: 0
+        %}
+        {% render 'velisse-product-card',
+          index: 2,
+          fallback_title: 'The Élise Brief',
+          fallback_type: 'Silk Brief',
+          fallback_price: '€55',
+          fallback_asset: 'velisse-prod-02-elise-brief.png',
+          fallback_url: routes.all_products_collection_url,
+          swatch_1: '#E9DFD2',
+          swatch_2: '#302522',
+          tall: true,
+          reveal_delay: 70
+        %}
+        {% render 'velisse-product-card',
+          index: 3,
+          fallback_title: 'The Amara Set',
+          fallback_type: 'Silk Lingerie Set',
+          fallback_price: '€145',
+          fallback_asset: 'velisse-prod-03-amara-set.png',
+          fallback_url: routes.all_products_collection_url,
+          swatch_1: '#E9DFD2',
+          swatch_2: '#C9A6A1',
+          tall: true,
+          reveal_delay: 140
+        %}
+        {% render 'velisse-product-card',
+          index: 5,
+          fallback_title: 'The Séraphine Slip',
+          fallback_type: 'Silk Slip Dress',
+          fallback_price: '€185',
+          fallback_asset: 'velisse-prod-05-seraphine-slip.png',
+          fallback_url: routes.all_products_collection_url,
+          swatch_1: '#E9DFD2',
+          swatch_2: '#C9A6A1',
+          tall: true,
+          reveal_delay: 210
+        %}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured silhouettes",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CURATED SILHOUETTES"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured <em>Essentials</em>"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all link text",
+      "default": "VIEW ALL PIECES"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all fallback URL"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Source collection",
+      "info": "Leave blank to display VÉLISSÉ curated backup silhouettes."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to display",
+      "min": 2,
+      "max": 8,
+      "step": 2,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured silhouettes"
+    }
+  ]
+}
+{% endschema %}

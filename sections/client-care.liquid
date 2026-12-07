@@ -1,0 +1,243 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container" style="display:flex; flex-direction:column; gap:48px;">
+    <div style="display:flex; flex-direction:column; gap:20px; padding-bottom:20px; border-bottom:1px solid var(--color-border);" data-reveal>
+      <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="v-page-title">{{ section.settings.heading }}</h1>
+    </div>
+
+    <!-- 3 Care Pillars -->
+    <div class="v-grid-3" style="gap:20px;">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'pillar' -%}
+          <div class="v-care-pillar" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 60 }}ms;" {{ block.shopify_attributes }}>
+            <p class="v-eyebrow" style="font-weight:600;">{{ block.settings.eyebrow }}</p>
+            <h2 class="v-sub-title" style="font-size:28px;">{{ block.settings.title }}</h2>
+            <p class="v-body">{{ block.settings.description }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- FAQ & Contact Concierge Split -->
+    <div class="v-support-split">
+      <div style="display:flex; flex-direction:column; gap:20px;" data-reveal>
+        <h2 class="v-sub-title">{{ section.settings.faq_heading }}</h2>
+        <div class="v-accordion">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'faq' -%}
+              <details class="v-accordion-item" {% if block.settings.open_default %}open{% endif %} {{ block.shopify_attributes }}>
+                <summary class="v-accordion-item__trigger">
+                  <span>{{ block.settings.question }}</span>
+                  <span class="v-accordion-item__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="v-accordion-item__body">{{ block.settings.answer }}</div>
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="v-concierge-box" data-reveal style="--reveal-delay: 80ms;">
+        <p class="v-eyebrow" style="font-weight:600;">{{ section.settings.form_eyebrow }}</p>
+        <h2 class="v-sub-title">{{ section.settings.form_heading }}</h2>
+
+        {% form 'contact', class: 'v-concierge-form' %}
+          {%- if form.posted_successfully? -%}
+            <div class="v-form-status" role="status">{{ 'contact.form.success' | t }}</div>
+          {%- elsif form.errors -%}
+            <div class="v-form-status" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+
+          <label for="concierge-name" class="visually-hidden">{{ 'contact.form.name' | t }}</label>
+          <input
+            id="concierge-name"
+            type="text"
+            name="contact[name]"
+            class="v-input"
+            placeholder="{{ 'contact.form.name' | t }}"
+            required
+          >
+
+          <label for="concierge-email" class="visually-hidden">{{ 'contact.form.email' | t }}</label>
+          <input
+            id="concierge-email"
+            type="email"
+            name="contact[email]"
+            class="v-input"
+            placeholder="{{ 'contact.form.email' | t }}"
+            required
+          >
+
+          <label for="concierge-msg" class="visually-hidden">{{ 'contact.form.message' | t }}</label>
+          <textarea
+            id="concierge-msg"
+            name="contact[body]"
+            class="v-textarea"
+            placeholder="{{ 'contact.form.message' | t }}"
+            required
+          ></textarea>
+
+          <button type="submit" class="v-btn v-btn--espresso v-btn--full">
+            {{ 'contact.form.submit' | t }}
+          </button>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-care-pillar {
+    background-color: var(--v-champagne);
+    border: 1px solid var(--v-hairline);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .v-support-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .v-concierge-box {
+    background-color: var(--v-blush);
+    border: 1px solid var(--v-hairline);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .v-concierge-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  @media (max-width: 1023.98px) {
+    .v-support-split {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Client care & concierge",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SHIPPING, SILK CARE & INQUIRIES"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Client <em>Care</em>"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQ heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "text",
+      "id": "form_eyebrow",
+      "label": "Concierge eyebrow",
+      "default": "WRITE TO THE ATELIER"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Concierge heading",
+      "default": "Contact Concierge"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Care pillar card",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "01 · SHIPPING & RETURNS" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Complimentary Over €150" },
+        { "type": "textarea", "id": "description", "label": "Description" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer" },
+        { "type": "checkbox", "id": "open_default", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Client care & concierge",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "01 · SHIPPING & RETURNS",
+            "title": "Complimentary Over €150",
+            "description": "Tracked express delivery across Europe and North America in plastic-free Champagne keepsake boxes. Unworn garments with intact hygiene seals may be returned within 21 days."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "02 · SILK CARE RITUAL",
+            "title": "Preserving 22-Momme Silk",
+            "description": "Submerge gently in cool water (30°C) with pH-neutral silk wash. Press moisture in a clean cotton towel without wringing, dry flat away from sun, and steam lightly on reverse."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "03 · FIT CONCIERGE",
+            "title": "Private Sizing Advice",
+            "description": "Uncertain between two silhouettes or sister bra sizes? Write to concierge@velisse.com with your underbust and overbust measurements for personal atelier guidance."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How is my VÉLISSÉ order packaged?",
+            "answer": "Every piece is wrapped in Porcelain V-monogram tissue paper inside a matte Champagne keepsake box, shipped inside a discreet unbranded outer mailer.",
+            "open_default": true
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Can I exchange my bra size?",
+            "answer": "Yes. Complimentary bra band and cup size exchanges are available within 21 days of delivery, provided original tags and hygiene liners remain intact."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Are pieces produced in limited quantities?",
+            "answer": "Our Nuit de Calais nocturnal capsule is woven in numbered runs of fifty per silhouette. Core pieces from The Intimate Edit are restocked seasonally."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

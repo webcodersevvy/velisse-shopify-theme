@@ -1,0 +1,154 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container v-newsletter" data-reveal>
+    <div class="v-newsletter__inner">
+      <div class="v-newsletter__copy">
+        <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="v-newsletter__heading">{{ section.settings.headline }}</h2>
+        <p class="v-body">{{ section.settings.description }}</p>
+      </div>
+
+      {% form 'customer', class: 'v-newsletter__form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter,atelier-dispatch">
+
+        {%- if form.posted_successfully? -%}
+          <div class="v-form-status" role="status">{{ 'newsletter.success' | t }}</div>
+        {%- elsif form.errors -%}
+          <div class="v-form-status" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+
+        <div class="v-newsletter__row">
+          <label for="velisse-newsletter-{{ section.id }}" class="visually-hidden">
+            {{ 'newsletter.email_placeholder' | t }}
+          </label>
+          <input
+            id="velisse-newsletter-{{ section.id }}"
+            type="email"
+            name="contact[email]"
+            required
+            autocomplete="email"
+            placeholder="{{ section.settings.placeholder | default: 'Enter your email address' }}"
+            class="v-input v-newsletter__input"
+          >
+          <button type="submit" class="v-btn v-btn--espresso v-newsletter__submit">
+            {{ section.settings.button_label }}
+          </button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-newsletter {
+    display: flex;
+    justify-content: center;
+  }
+
+  .v-newsletter__inner {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .v-newsletter__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .v-newsletter__heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(24px, 3.4vw, 48px);
+    line-height: 1.12;
+    color: var(--color-text);
+  }
+
+  .v-newsletter__form {
+    width: 100%;
+  }
+
+  .v-newsletter__row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    padding-top: 8px;
+  }
+
+  .v-newsletter__input {
+    height: 50px;
+    flex: 1;
+  }
+
+  .v-newsletter__submit {
+    height: 50px;
+    padding-inline: 28px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 809.98px) {
+    .v-newsletter__row {
+      flex-direction: column;
+    }
+
+    .v-newsletter__submit {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Atelier newsletter",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "champagne"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "ATELIER DISPATCH · PRIVATE ACCESS"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Private invitations & quiet releases."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Receive early access to Collection 02 — Nuit de Calais, numbered editions, and silk care notes from Paris."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Email input placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Submit button label",
+      "default": "JOIN LIST"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Atelier newsletter"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,379 @@
+{%- liquid
+  assign main_menu = section.settings.menu
+  assign wordmark = section.settings.wordmark | default: settings.brand_wordmark | default: 'VÉLISSÉ'
+-%}
+
+<velisse-header class="v-header color-{{ section.settings.color_scheme }}" data-sticky="{{ section.settings.sticky_header }}">
+  <header class="v-header__bar">
+    <div class="v-header__container">
+      <!-- Left Slot: Wordmark on Desktop, Menu Toggle on Tablet/Mobile -->
+      <div class="v-header__left">
+        <a href="{{ routes.root_url }}" class="v-header__wordmark v-header__wordmark--desktop" aria-label="{{ shop.name }}">
+          {{ wordmark }}
+        </a>
+        <button
+          type="button"
+          class="v-header__menu-btn"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="velisse-mobile-drawer"
+        >
+          <span class="v-header__burger" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+          <span class="v-header__menu-label" data-menu-label data-open-text="{{ 'header.menu' | t }}" data-close-text="{{ 'header.close' | t }}">
+            {{ 'header.menu' | t }}
+          </span>
+        </button>
+      </div>
+
+      <!-- Center Slot: Primary Nav on Desktop, Compact Wordmark on Tablet/Mobile -->
+      <div class="v-header__center">
+        <nav class="v-header__nav" aria-label="Primary navigation">
+          {%- if main_menu != blank and main_menu.links.size > 0 -%}
+            {%- for link in main_menu.links -%}
+              <a
+                href="{{ link.url }}"
+                class="v-header__nav-link{% if link.active %} is-active{% endif %}"
+              >
+                {{ link.title }}
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+            <a href="{{ routes.all_products_collection_url }}" class="v-header__nav-link{% if request.page_type == 'collection' and collection.handle == 'all' %} is-active{% endif %}">SHOP</a>
+            <a href="{{ collections['the-intimate-edit'].url | default: routes.all_products_collection_url }}" class="v-header__nav-link">THE INTIMATE EDIT</a>
+            <a href="{{ routes.collections_url }}" class="v-header__nav-link{% if request.page_type == 'list-collections' %} is-active{% endif %}">COLLECTIONS</a>
+          {%- endif -%}
+        </nav>
+        <a href="{{ routes.root_url }}" class="v-header__wordmark v-header__wordmark--compact" aria-label="{{ shop.name }}">
+          {{ wordmark }}
+        </a>
+      </div>
+
+      <!-- Right Slot: Account, Contact, Bag -->
+      <div class="v-header__right">
+        {%- if shop.customer_accounts_enabled -%}
+          <div class="v-header__account-wrap">
+            <shopify-account menu="customer-account-main-menu"></shopify-account>
+            <a
+              href="{% if customer %}{{ routes.account_url }}{% else %}{{ section.settings.account_fallback_url | default: routes.account_login_url }}{% endif %}"
+              class="v-header__nav-link v-header__desktop-only"
+            >
+              {{ 'header.account' | t }}
+            </a>
+          </div>
+        {%- else -%}
+          <a href="{{ section.settings.account_fallback_url | default: '/pages/account' }}" class="v-header__nav-link v-header__desktop-only">
+            {{ 'header.account' | t }}
+          </a>
+        {%- endif -%}
+
+        <a href="{{ section.settings.contact_url | default: '/pages/contact' }}" class="v-header__nav-link v-header__desktop-only">
+          {{ 'header.contact' | t }}
+        </a>
+
+        <a
+          href="{{ routes.cart_url }}"
+          class="v-header__nav-link"
+          data-cart-drawer-trigger
+          data-cart-count
+        >
+          {{ 'header.bag' | t: count: cart.item_count }}
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tablet & Mobile Slide-Down Drawer -->
+  <div id="velisse-mobile-drawer" class="v-header__drawer" data-mobile-drawer hidden>
+    <nav class="v-header__drawer-inner" aria-label="Mobile navigation">
+      {%- if section.settings.mobile_menu != blank and section.settings.mobile_menu.links.size > 0 -%}
+        {%- for link in section.settings.mobile_menu.links -%}
+          <a href="{{ link.url }}" class="v-header__drawer-link">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}" class="v-header__drawer-link">Shop — All Products</a>
+        <a href="{{ collections['the-intimate-edit'].url | default: routes.all_products_collection_url }}" class="v-header__drawer-link">The Intimate Edit</a>
+        <a href="{{ collections['nuit-de-calais'].url | default: routes.all_products_collection_url }}" class="v-header__drawer-link">Nuit de Calais</a>
+        <a href="{{ routes.collections_url }}" class="v-header__drawer-link">All Collections</a>
+        <a href="/pages/philosophy" class="v-header__drawer-link">Our Philosophy</a>
+        <a href="/pages/size-guide" class="v-header__drawer-link">Size Guide (30B–36DD)</a>
+        <a href="/pages/care-guide" class="v-header__drawer-link">Care &amp; Ritual Guide</a>
+        <a href="{{ blogs['journal'].url | default: '/blogs/journal' }}" class="v-header__drawer-link">The Journal</a>
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ section.settings.account_fallback_url | default: '/pages/account' }}{% endif %}" class="v-header__drawer-link">Account</a>
+        <a href="/pages/contact" class="v-header__drawer-link">Contact</a>
+      {%- endif -%}
+
+      {%- if shop.customer_accounts_enabled -%}
+        <div class="v-header__drawer-account">
+          <shopify-account menu="customer-account-main-menu"></shopify-account>
+        </div>
+      {%- endif -%}
+    </nav>
+  </div>
+</velisse-header>
+
+{% stylesheet %}
+  .v-header {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .v-header__bar {
+    height: 76px;
+    padding: 0 48px;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg);
+  }
+
+  .v-header__container {
+    width: 100%;
+    max-width: var(--container-max);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .v-header__left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .v-header__center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .v-header__right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+  }
+
+  .v-header__wordmark {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    line-height: 1;
+    color: var(--color-text);
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .v-header__wordmark--compact {
+    display: none;
+    font-size: 26px;
+    letter-spacing: 0.26em;
+  }
+
+  .v-header__nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .v-header__nav-link {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--color-text);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+
+  .v-header__nav-link:hover,
+  .v-header__nav-link.is-active {
+    border-bottom-color: var(--color-text);
+  }
+
+  .v-header__menu-btn {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    height: 36px;
+    padding: 0 4px;
+    color: var(--color-text);
+  }
+
+  .v-header__burger {
+    width: 20px;
+    height: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .v-header__burger span {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-text);
+    transition: transform 0.3s var(--ease-atelier);
+  }
+
+  .v-header[data-menu-open] .v-header__burger span:first-child {
+    transform: translateY(5.5px) rotate(45deg);
+  }
+
+  .v-header[data-menu-open] .v-header__burger span:last-child {
+    transform: translateY(-5.5px) rotate(-45deg);
+  }
+
+  .v-header__menu-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .v-header__account-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  shopify-account {
+    --shopify-account-signed-in-avatar-size: 26px;
+    --shopify-account-signed-in-avatar-color-background: var(--v-champagne);
+    --shopify-account-signed-in-avatar-color-text: var(--v-espresso);
+  }
+
+  .v-header__drawer {
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding: 28px 32px 40px;
+    animation: v-fade-down 0.3s var(--ease-atelier);
+  }
+
+  .v-header__drawer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
+
+  .v-header__drawer-link {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--color-text);
+    transition: opacity 0.2s ease;
+  }
+
+  .v-header__drawer-link:hover {
+    opacity: 0.65;
+  }
+
+  .v-header__drawer-account {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 1023.98px) {
+    .v-header__bar {
+      height: 68px;
+      padding: 0 32px;
+    }
+
+    .v-header__wordmark--desktop,
+    .v-header__nav,
+    .v-header__desktop-only {
+      display: none;
+    }
+
+    .v-header__menu-btn,
+    .v-header__wordmark--compact {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .v-header__bar {
+      height: 64px;
+      padding: 0 16px;
+    }
+
+    .v-header__wordmark--compact {
+      font-size: 21px;
+      letter-spacing: 0.22em;
+    }
+
+    .v-header__right {
+      gap: 12px;
+    }
+
+    .v-header__drawer {
+      padding: 24px 16px 36px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "text",
+      "id": "wordmark",
+      "label": "Brand wordmark",
+      "default": "VÉLISSÉ"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Desktop primary navigation",
+      "info": "Leave blank to display VÉLISSÉ default links (Shop, The Intimate Edit, Collections)."
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu",
+      "label": "Mobile & tablet drawer navigation"
+    },
+    {
+      "type": "url",
+      "id": "account_fallback_url",
+      "label": "Account page fallback URL"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "Contact page URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Enable sticky header",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

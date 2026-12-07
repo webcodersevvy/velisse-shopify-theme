@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "main": {
+      "type": "care-ritual",
+      "blocks": {
+        "c1": {
+          "type": "step",
+          "settings": {
+            "step_label": "STEP 01",
+            "title": "Cool Submersion",
+            "rule_tag": "MAX 30°C · 5 MINS",
+            "description": "Fill a clean basin with cool water and a capful of pH-neutral silk wash. Swirl garments gently by hand—never soak dark Noir silk alongside Ivory or Champagne."
+          }
+        },
+        "c2": {
+          "type": "step",
+          "settings": {
+            "step_label": "STEP 02",
+            "title": "Towel Press",
+            "rule_tag": "NEVER WRING OR TWIST",
+            "description": "Lift garments supported from beneath so wet fibers do not stretch. Lay flat inside a clean white cotton towel and press gently to draw out excess moisture."
+          }
+        },
+        "c3": {
+          "type": "step",
+          "settings": {
+            "step_label": "STEP 03",
+            "title": "Air Dry Flat",
+            "rule_tag": "SHADE & AIRFLOW",
+            "description": "Reshape cups and scalloped lace trims while damp, then dry flat on a breathable rack away from radiators and direct afternoon sunlight."
+          }
+        },
+        "c4": {
+          "type": "step",
+          "settings": {
+            "step_label": "STEP 04",
+            "title": "Low Steam & Store",
+            "rule_tag": "REVERSE STEAM · TISSUE",
+            "description": "Restore liquid drape with light vertical steam on the reverse side. Store folded between acid-free Porcelain tissue inside your Champagne keepsake box."
+          }
+        },
+        "r1": {
+          "type": "ritual",
+          "settings": {
+            "eyebrow": "AM RITUAL · DAYLIGHT EASE",
+            "title": "Beneath Tailoring",
+            "pairing": "The Élise Bra (€95) + The Élise Brief (€55)",
+            "description": "Enclosed French seams and ultra-flat elastic lie imperceptibly beneath crisp linen shirting, fine knitwear, and structured wool trousers—keeping you composed from morning coffee to evening commute.",
+            "cta_label": "SHOP THE INTIMATE EDIT"
+          }
+        },
+        "r2": {
+          "type": "ritual",
+          "settings": {
+            "eyebrow": "PM RITUAL · EVENING STILLNESS",
+            "title": "Unwinding in Silk",
+            "pairing": "The Séraphine Slip (€185) + The Camille Robe (€195)",
+            "description": "Layer our bias-cut midi slip beneath the sweeping kimono lapels of The Camille Robe for breathable thermoregulation and quiet hotel-suite luxury at home.",
+            "cta_label": "SHOP THE INTIMATE EDIT"
+          }
+        }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "r1", "r2"],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

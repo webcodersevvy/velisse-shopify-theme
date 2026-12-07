@@ -1,0 +1,31 @@
+{% doc %}
+  Renders the VÉLISSÉ Account Portal horizontal sub-navigation.
+  @param {string} [active_tab] - Active tab key ('overview' or 'orders').
+  @param {string} [orders_url] - Optional URL to the orders page.
+  @param {string} [overview_url] - Optional URL to the account overview page.
+  @param {string} [size_guide_url] - Optional URL to the size guide page.
+  @param {string} [care_url] - Optional URL to client care page.
+  @example
+  {% render 'velisse-account-nav', active_tab: 'overview' %}
+{% enddoc %}
+{%- liquid
+  assign current_tab = active_tab | default: 'overview'
+  assign url_overview = overview_url | default: routes.account_url
+  assign url_orders = orders_url | default: '/pages/orders'
+  assign url_size = size_guide_url | default: '/pages/size-guide'
+  assign url_care = care_url | default: '/pages/contact'
+-%}
+<nav class="v-stepper" style="justify-content:space-between;" aria-label="Client portal navigation">
+  <div style="display:flex; flex-wrap:wrap; gap:20px 28px;">
+    <a href="{{ url_overview }}" class="v-stepper__item{% if current_tab == 'overview' %} is-active{% endif %}">OVERVIEW</a>
+    <a href="{{ url_orders }}" class="v-stepper__item{% if current_tab == 'orders' %} is-active{% endif %}">ORDER HISTORY</a>
+    <a href="{{ routes.cart_url }}" class="v-stepper__item">SHOPPING BAG</a>
+    <a href="{{ url_size }}" class="v-stepper__item">FIT &amp; SIZE GUIDE</a>
+    <a href="{{ url_care }}" class="v-stepper__item">CLIENT CARE</a>
+  </div>
+  {%- if customer -%}
+    <a href="{{ routes.account_logout_url }}" class="v-stepper__item">SIGN OUT →</a>
+  {%- else -%}
+    <a href="{{ routes.account_login_url }}" class="v-stepper__item">SIGN IN →</a>
+  {%- endif -%}
+</nav>

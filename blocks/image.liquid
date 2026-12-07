@@ -1,0 +1,71 @@
+{% doc %}
+  Renders an editorial image block with Shopify image_picker support and static backup image fallback.
+  @example
+  {% content_for 'block', type: 'image', id: 'img-1' %}
+{% enddoc %}
+<div class="v-block-image" style="aspect-ratio: {{ block.settings.aspect_ratio }};" {{ block.shopify_attributes }}>
+  {% render 'velisse-image',
+    image: block.settings.image,
+    fallback_asset: block.settings.fallback_asset,
+    alt: block.settings.alt,
+    class: 'v-block-image__img',
+    width: 1200,
+    height: 1400
+  %}
+</div>
+
+{% stylesheet %}
+  .v-block-image {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .v-block-image__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Editorial image",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "fallback_asset",
+      "label": "Fallback asset filename",
+      "default": "velisse-col-01-intimate-edit.png"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Alt text",
+      "default": "VÉLISSÉ editorial silk lingerie"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Aspect ratio",
+      "options": [
+        { "value": "1 / 1", "label": "Square (1:1)" },
+        { "value": "4 / 5", "label": "Portrait (4:5)" },
+        { "value": "3 / 4", "label": "Editorial (3:4)" },
+        { "value": "16 / 9", "label": "Landscape (16:9)" }
+      ],
+      "default": "4 / 5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial image"
+    }
+  ]
+}
+{% endschema %}

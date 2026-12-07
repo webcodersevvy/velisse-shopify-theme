@@ -1,0 +1,62 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container">
+    <div style="display:flex; flex-direction:column; gap:20px; padding-bottom:32px; border-bottom:1px solid var(--color-border); margin-bottom:48px;">
+      <p class="v-eyebrow">VÉLISSÉ ARCHIVE SEARCH</p>
+      <h1 class="v-page-title">{{ 'search.title' | t }}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex; gap:12px; max-width:640px;">
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'search.placeholder' | t }}"
+          class="v-input"
+          aria-label="{{ 'search.placeholder' | t }}"
+        >
+        <button type="submit" class="v-btn v-btn--espresso" style="white-space:nowrap;">
+          {{ 'search.submit' | t }}
+        </button>
+      </form>
+    </div>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by 24 -%}
+        {%- if search.results_count == 0 -%}
+          <div style="background:var(--v-champagne); padding:48px 32px; border:1px solid var(--v-hairline);">
+            <p class="v-sub-title">{{ 'search.no_results' | t: terms: search.terms }}</p>
+          </div>
+        {%- else -%}
+          <div class="v-grid-3">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'velisse-product-card', product: item, index: forloop.index %}
+              {%- else -%}
+                <article style="border:1px solid var(--v-hairline); padding:24px; display:flex; flex-direction:column; gap:12px;">
+                  <p class="v-eyebrow">{{ item.object_type | upcase }}</p>
+                  <a href="{{ item.url }}" class="v-sub-title" style="font-size:24px;">{{ item.title }}</a>
+                  <p class="v-body">{{ item.content | strip_html | truncate: 140 }}</p>
+                </article>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- if paginate.pages > 1 -%}
+            <div class="v-pagination">{{ paginate | default_pagination }}</div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    }
+  ]
+}
+{% endschema %}

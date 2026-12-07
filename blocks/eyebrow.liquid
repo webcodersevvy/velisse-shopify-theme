@@ -1,0 +1,38 @@
+{% doc %}
+  Renders a VÉLISSÉ Eyebrow Label block with optional 20px editorial hairline.
+  @param {string} [text] - Optional override text.
+  @example
+  {% content_for 'block', type: 'eyebrow', id: 'eyebrow-1' %}
+{% enddoc %}
+{%- assign eyebrow_text = text | default: block.settings.text -%}
+<p
+  class="v-eyebrow{% if block.settings.show_hairline %} v-eyebrow--with-line{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {{ eyebrow_text }}
+</p>
+
+{% schema %}
+{
+  "name": "Eyebrow label",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Label text",
+      "default": "COLLECTION 01 · PARIS"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hairline",
+      "label": "Show leading hairline",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Eyebrow label"
+    }
+  ]
+}
+{% endschema %}

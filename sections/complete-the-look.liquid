@@ -1,0 +1,57 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container">
+    <div style="margin-bottom: 48px;" data-reveal>
+      <h2 class="v-section-title">{{ section.settings.heading }}</h2>
+    </div>
+
+    {%- liquid
+      assign rec_collection = section.settings.fallback_collection | default: product.collections.first
+    -%}
+    <div class="v-grid-3">
+      {%- if rec_collection != blank and rec_collection.products_count > 0 -%}
+        {%- assign shown = 0 -%}
+        {%- for rec in rec_collection.products -%}
+          {%- if rec.id != product.id and shown < 3 -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {%- assign rec_delay = shown | times: 60 -%}
+            {% render 'velisse-product-card', product: rec, index: shown, reveal_delay: rec_delay %}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {% render 'velisse-product-card', index: 1, fallback_title: 'The Élise Bra', fallback_type: 'Silk Bralette', fallback_price: '€95', fallback_asset: 'velisse-prod-01-elise-bra.png', fallback_url: routes.all_products_collection_url, swatch_1: '#E9DFD2', swatch_2: '#302522', reveal_delay: 0 %}
+        {% render 'velisse-product-card', index: 2, fallback_title: 'The Élise Brief', fallback_type: 'Silk Brief', fallback_price: '€55', fallback_asset: 'velisse-prod-02-elise-brief.png', fallback_url: routes.all_products_collection_url, swatch_1: '#E9DFD2', swatch_2: '#302522', reveal_delay: 60 %}
+        {% render 'velisse-product-card', index: 3, fallback_title: 'The Amara Set', fallback_type: 'Silk Lingerie Set', fallback_price: '€145', fallback_asset: 'velisse-prod-03-amara-set.png', fallback_url: routes.all_products_collection_url, swatch_1: '#E9DFD2', swatch_2: '#C9A6A1', reveal_delay: 120 %}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Complete the look",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "champagne"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Complete <em>the Look</em>"
+    },
+    {
+      "type": "collection",
+      "id": "fallback_collection",
+      "label": "Recommended collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Complete the look"
+    }
+  ]
+}
+{% endschema %}

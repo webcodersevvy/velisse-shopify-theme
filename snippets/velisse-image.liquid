@@ -1,0 +1,38 @@
+{% doc %}
+  Renders a responsive Shopify image when available, or falls back to a bundled theme asset image.
+  @param {image} [image] - Shopify image object from a product, collection, article, or image_picker setting.
+  @param {string} [fallback_asset] - Filename inside assets/ used when Shopify image is blank.
+  @param {string} [alt] - Accessible alternative text.
+  @param {string} [class] - CSS class list applied to the img tag.
+  @param {number} [width] - Intrinsic image width in pixels.
+  @param {number} [height] - Intrinsic image height in pixels.
+  @param {string} [loading] - Loading attribute ('lazy' or 'eager').
+  @param {string} [fetchpriority] - Fetch priority ('high' for LCP hero images).
+  @example
+  {% render 'velisse-image', image: section.settings.image, fallback_asset: 'velisse-hero-seraphine-slip.png', alt: 'The Séraphine Slip', width: 1122, height: 1402 %}
+{% enddoc %}
+{%- liquid
+  assign img_width = width | default: 1200
+  assign img_height = height | default: 1400
+  assign img_loading = loading | default: 'lazy'
+  assign img_alt = alt | default: image.alt | default: 'VÉLISSÉ Luxury Lingerie'
+-%}
+{%- if image != blank -%}
+  {%- if fetchpriority == 'high' -%}
+    {{ image | image_url: width: img_width | image_tag: class: class, alt: img_alt, width: img_width, height: img_height, fetchpriority: 'high', widths: '400, 640, 960, 1200, 1600' }}
+  {%- else -%}
+    {{ image | image_url: width: img_width | image_tag: class: class, alt: img_alt, width: img_width, height: img_height, loading: img_loading, widths: '400, 640, 960, 1200, 1600' }}
+  {%- endif -%}
+{%- elsif fallback_asset != blank -%}
+  <img
+    src="{{ fallback_asset | asset_url }}"
+    alt="{{ img_alt | escape }}"
+    class="{{ class }}"
+    width="{{ img_width }}"
+    height="{{ img_height }}"
+    loading="{{ img_loading }}"
+    {% if fetchpriority == 'high' %}fetchpriority="high"{% endif %}
+  >
+{%- else -%}
+  {{ 'lifestyle-1' | placeholder_svg_tag: class }}
+{%- endif -%}

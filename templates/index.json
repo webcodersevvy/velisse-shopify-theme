@@ -1,0 +1,129 @@
+{
+  "sections": {
+    "maison-opening": {
+      "type": "maison-opening",
+      "settings": {
+        "color_scheme": "porcelain"
+      }
+    },
+    "collection-intro": {
+      "type": "collection-intro",
+      "blocks": {
+        "swatch-1": { "type": "swatch", "settings": { "name": "CHAMPAGNE", "color": "#E9DFD2" } },
+        "swatch-2": { "type": "swatch", "settings": { "name": "IVORY", "color": "#FAF8F5" } },
+        "swatch-3": { "type": "swatch", "settings": { "name": "MUTED ROSE", "color": "#C9A6A1" } },
+        "swatch-4": { "type": "swatch", "settings": { "name": "NOIR", "color": "#302522" } }
+      },
+      "block_order": ["swatch-1", "swatch-2", "swatch-3", "swatch-4"],
+      "settings": {
+        "color_scheme": "champagne"
+      }
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "color_scheme": "porcelain",
+        "products_to_show": 4
+      }
+    },
+    "brand-philosophy": {
+      "type": "brand-philosophy",
+      "blocks": {
+        "pillar-1": {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "01 · INTIMACY",
+            "title": "Personal Expression",
+            "copy": "Designed to honour natural movement and quiet self-possession rather than spectacle."
+          }
+        },
+        "pillar-2": {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "02 · CRAFTSMANSHIP",
+            "title": "Considered Construction",
+            "copy": "Enclosed French seams, bias-cut Grade-6A silk, and brushed-brass micro hardware."
+          }
+        },
+        "pillar-3": {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "03 · TIMELESSNESS",
+            "title": "Beyond Seasons",
+            "copy": "A disciplined six-piece edit crafted to live in your wardrobe for years to come."
+          }
+        }
+      },
+      "block_order": ["pillar-1", "pillar-2", "pillar-3"],
+      "settings": {
+        "color_scheme": "deep-espresso"
+      }
+    },
+    "editorial-campaign": {
+      "type": "editorial-campaign",
+      "settings": {
+        "color_scheme": "soft-blush"
+      }
+    },
+    "craftsmanship-highlights": {
+      "type": "craftsmanship-highlights",
+      "blocks": {
+        "craft-1": {
+          "type": "highlight",
+          "settings": {
+            "title": "22-Momme Mulberry Silk",
+            "description": "Grade-6A long-strand mulberry silk woven for liquid sheen, natural thermoregulation, and enduring softness."
+          }
+        },
+        "craft-2": {
+          "type": "highlight",
+          "settings": {
+            "title": "French Calais Lace",
+            "description": "Woven on antique Leavers looms in northern France with featherlight scalloped eyelash borders that lie flat."
+          }
+        },
+        "craft-3": {
+          "type": "highlight",
+          "settings": {
+            "title": "Anatomical Fit Grading",
+            "description": "Fourteen atelier fittings across 30B–36DD and XS–XL ensure poised lift without pinching or rigid hardware."
+          }
+        }
+      },
+      "block_order": ["craft-1", "craft-2", "craft-3"],
+      "settings": {
+        "color_scheme": "porcelain"
+      }
+    },
+    "nocturnal-capsule": {
+      "type": "nocturnal-capsule",
+      "settings": {
+        "color_scheme": "deep-espresso"
+      }
+    },
+    "collection-archive-grid": {
+      "type": "collection-archive-grid",
+      "settings": {
+        "color_scheme": "porcelain",
+        "products_to_show": 6
+      }
+    },
+    "atelier-newsletter": {
+      "type": "atelier-newsletter",
+      "settings": {
+        "color_scheme": "champagne"
+      }
+    }
+  },
+  "order": [
+    "maison-opening",
+    "collection-intro",
+    "featured-products",
+    "brand-philosophy",
+    "editorial-campaign",
+    "craftsmanship-highlights",
+    "nocturnal-capsule",
+    "collection-archive-grid",
+    "atelier-newsletter"
+  ]
+}
