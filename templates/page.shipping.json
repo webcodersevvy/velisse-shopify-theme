@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-document",
+      "blocks": {
+        "h1": { "type": "highlight", "settings": { "surface": "champagne", "label": "COMPLIMENTARY THRESHOLD", "value": "Orders over €150" } },
+        "h2": { "type": "highlight", "settings": { "surface": "soft-blush", "label": "EUROPEAN UNION & UK", "value": "2 – 4 Business Days" } },
+        "h3": { "type": "highlight", "settings": { "surface": "champagne", "label": "NORTH AMERICA EXPRESS", "value": "3 – 5 Business Days" } },
+        "c1": {
+          "type": "clause",
+          "settings": {
+            "title": "01. Dispatch & Preparation",
+            "body": "<p>Orders placed before 14:00 CET Monday through Friday are carefully inspected and dispatched the same afternoon. Orders placed over the weekend depart on the following Monday morning.</p>"
+          }
+        },
+        "c2": {
+          "type": "clause",
+          "settings": {
+            "title": "02. Shipping Rates & Complimentary Delivery",
+            "body": "<p>Complimentary tracked express delivery is automatically applied to all orders of €150 or more across Europe and North America. Orders under €150 incur a flat tracked atelier courier fee of €12 (EU/UK) or €18 (US/Canada).</p>"
+          }
+        },
+        "c3": {
+          "type": "clause",
+          "settings": {
+            "title": "03. Discreet Plastic-Free Packaging",
+            "body": "<p>Your intimates arrive nestled in our signature Champagne keepsake box with a 400gsm Silk Care Card, enclosed in a plain FSC-certified outer carton with no external product descriptions.</p>"
+          }
+        },
+        "c4": {
+          "type": "clause",
+          "settings": {
+            "title": "04. Duties, Taxes & Customs",
+            "body": "<p>All European Union shipments include VAT at checkout. Shipments to the United Kingdom, United States, and Canada are dispatched Delivered Duty Paid (DDP) so no unexpected customs charges arise upon delivery.</p>"
+          }
+        }
+      },
+      "block_order": ["h1", "h2", "h3", "c1", "c2", "c3", "c4"],
+      "settings": {
+        "color_scheme": "porcelain",
+        "eyebrow": "SHIPPING & DELIVERY  ·  EUROPE & NORTH AMERICA",
+        "heading": "Shipping &amp; <em>Delivery.</em>",
+        "intro": "Every VÉLISSÉ parcel is prepared by hand in our Paris fulfilment studio, wrapped in acid-free Porcelain monogram tissue inside a Champagne rigid keepsake box, and sealed within a discreet unbranded outer mailer."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,161 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container v-col-intro">
+    <div class="v-col-intro__media" data-reveal>
+      {%- assign intro_image = section.settings.image | default: section.settings.collection.image -%}
+      {%- assign intro_alt = section.settings.heading | strip_html -%}
+      {% render 'velisse-image',
+        image: intro_image,
+        fallback_asset: 'velisse-col-01-intimate-edit.png',
+        alt: intro_alt,
+        class: 'v-col-intro__img',
+        width: 1254,
+        height: 1254
+      %}
+    </div>
+
+    <div class="v-col-intro__content" data-reveal style="--reveal-delay: 100ms;">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="v-section-title">{{ section.settings.heading }}</h2>
+        <p class="v-lead">{{ section.settings.description }}</p>
+
+        <div class="v-col-intro__swatches">
+          {%- for block in section.blocks -%}
+            <div class="v-col-intro__swatch" {{ block.shopify_attributes }}>
+              <span class="v-swatch-dot" style="background-color: {{ block.settings.color }};"></span>
+              <span>{{ block.settings.name }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div>
+        <a
+          href="{{ section.settings.collection.url | default: section.settings.button_link | default: routes.collections_url }}"
+          class="v-btn v-btn--espresso"
+        >
+          {{ section.settings.button_label }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-col-intro__content {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .v-col-intro__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .v-col-intro__swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 809.98px) {
+    .v-col-intro__swatches {
+      gap: 10px 16px;
+      padding: 16px 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection introduction",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "champagne"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Linked Shopify collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Override editorial image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "INAUGURAL EDITION"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Intimate <em>Edit</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "An expression of softness, sensuality, and everyday elegance. Rather than overwhelming with excess, our inaugural wardrobe concentrates on six coordinated silhouettes—each cut to layer effortlessly from morning light through dusk."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "EXPLORE THE INTIMATE EDIT"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Fallback button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "swatch",
+      "name": "Palette swatch",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Colour name",
+          "default": "CHAMPAGNE"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Colour hex",
+          "default": "#E9DFD2"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection introduction",
+      "blocks": [
+        { "type": "swatch", "settings": { "name": "CHAMPAGNE", "color": "#E9DFD2" } },
+        { "type": "swatch", "settings": { "name": "IVORY", "color": "#FAF8F5" } },
+        { "type": "swatch", "settings": { "name": "MUTED ROSE", "color": "#C9A6A1" } },
+        { "type": "swatch", "settings": { "name": "NOIR", "color": "#302522" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

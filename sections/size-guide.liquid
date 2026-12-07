@@ -1,0 +1,278 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container" style="display:flex; flex-direction:column; gap:48px;">
+    <div style="display:flex; flex-direction:column; gap:20px; padding-bottom:20px; border-bottom:1px solid var(--color-border);" data-reveal>
+      <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="v-page-title">{{ section.settings.heading }}</h1>
+      <p class="v-lead">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <!-- Measurement Steps -->
+    <div class="v-grid-2" style="gap:24px;">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          <div class="v-size-step" data-reveal {{ block.shopify_attributes }}>
+            <p class="v-eyebrow" style="font-weight:600;">{{ block.settings.eyebrow }}</p>
+            <h2 class="v-sub-title">{{ block.settings.title }}</h2>
+            <p class="v-body">{{ block.settings.description }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Bra Sizing Matrix -->
+    <div style="display:flex; flex-direction:column; gap:20px;" data-reveal>
+      <h2 class="v-sub-title">{{ section.settings.bra_table_title }}</h2>
+      <div class="v-table-wrap">
+        <table class="v-table">
+          <thead>
+            <tr style="background-color: var(--v-blush);">
+              <th>UK</th>
+              <th>UNDERBUST</th>
+              <th>EU BAND</th>
+              <th>FR BAND</th>
+              <th style="text-align:right;">AVAILABLE CUPS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>30</strong></td>
+              <td>63 – 67 cm</td>
+              <td>65</td>
+              <td>80</td>
+              <td style="text-align:right;"><strong>30B · 30C · 30D · 30DD</strong></td>
+            </tr>
+            <tr>
+              <td><strong>32</strong></td>
+              <td>68 – 72 cm</td>
+              <td>70</td>
+              <td>85</td>
+              <td style="text-align:right;"><strong>32B · 32C · 32D · 32DD</strong></td>
+            </tr>
+            <tr>
+              <td><strong>34</strong></td>
+              <td>73 – 77 cm</td>
+              <td>75</td>
+              <td>90</td>
+              <td style="text-align:right;"><strong>34B · 34C · 34D · 34DD</strong></td>
+            </tr>
+            <tr>
+              <td><strong>36</strong></td>
+              <td>78 – 82 cm</td>
+              <td>80</td>
+              <td>95</td>
+              <td style="text-align:right;"><strong>36B · 36C · 36D · 36DD</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Apparel Matrix -->
+    <div style="display:flex; flex-direction:column; gap:20px;" data-reveal>
+      <h2 class="v-sub-title">{{ section.settings.apparel_table_title }}</h2>
+      <div class="v-table-wrap">
+        <table class="v-table">
+          <thead>
+            <tr style="background-color: var(--v-champagne);">
+              <th>SIZE</th>
+              <th>EU / FR</th>
+              <th>UK / US</th>
+              <th>WAIST (CM)</th>
+              <th style="text-align:right;">LOW HIP (CM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>XS</strong></td><td>34 / 36</td><td>UK 6 · US 2</td><td>60 – 64 cm</td><td style="text-align:right;">86 – 90 cm</td></tr>
+            <tr><td><strong>S</strong></td><td>36 / 38</td><td>UK 8 · US 4</td><td>65 – 69 cm</td><td style="text-align:right;">91 – 95 cm</td></tr>
+            <tr><td><strong>M</strong></td><td>38 / 40</td><td>UK 10 · US 6</td><td>70 – 74 cm</td><td style="text-align:right;">96 – 100 cm</td></tr>
+            <tr><td><strong>L</strong></td><td>40 / 42</td><td>UK 12 · US 8</td><td>75 – 80 cm</td><td style="text-align:right;">101 – 106 cm</td></tr>
+            <tr><td><strong>XL</strong></td><td>42 / 44</td><td>UK 14 · US 10</td><td>81 – 87 cm</td><td style="text-align:right;">107 – 113 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Fit Guidance Accordions -->
+    <div style="display:flex; flex-direction:column; gap:20px;" data-reveal>
+      <h2 class="v-sub-title">{{ section.settings.guidance_title }}</h2>
+      <div class="v-accordion">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'faq' -%}
+            <details class="v-accordion-item" {% if forloop.first or block.settings.open_default %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary class="v-accordion-item__trigger">
+                <span>{{ block.settings.question }}</span>
+                <span class="v-accordion-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="v-accordion-item__body">{{ block.settings.answer }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-size-step {
+    background-color: var(--v-champagne);
+    border: 1px solid var(--v-hairline);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .v-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--v-hairline);
+  }
+
+  .v-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    background-color: var(--v-porcelain);
+  }
+
+  .v-table th,
+  .v-table td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--v-hairline);
+    font-size: 13px;
+    color: var(--v-cocoa);
+  }
+
+  .v-table th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--v-espresso);
+  }
+
+  .v-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .v-table strong {
+    color: var(--v-espresso);
+    font-weight: 500;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Size guide",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FIT ATELIER  ·  DEDICATED LINGERIE SIZING"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Size Guide &amp; <em>Fit Notes</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Thoughtful lingerie begins with an unhurried, accurate fit. Follow our two-step band and cup guide for bras (30B–36DD) and international conversions for silk essentials (XS–XL)."
+    },
+    {
+      "type": "text",
+      "id": "bra_table_title",
+      "label": "Bra matrix heading",
+      "default": "Bra Sizing Matrix (30B – 36DD)"
+    },
+    {
+      "type": "text",
+      "id": "apparel_table_title",
+      "label": "Apparel matrix heading",
+      "default": "Briefs, Bodysuits, Slips & Robes (XS – XL)"
+    },
+    {
+      "type": "text",
+      "id": "guidance_title",
+      "label": "Fit guidance heading",
+      "default": "Fit Guidance"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Measurement step",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Step eyebrow", "default": "STEP 01 · BAND SIZE" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Measure Your Underbust" },
+        { "type": "textarea", "id": "description", "label": "Instructions" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "Fit guidance question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer" },
+        { "type": "checkbox", "id": "open_default", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Size guide",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "eyebrow": "STEP 01 · BAND SIZE",
+            "title": "Measure Your Underbust",
+            "description": "Wearing an unpadded bralette or bare skin, wrap a soft tailor’s tape snugly and level around your ribcage directly beneath the bust. Note the measurement in centimetres to identify your band (30, 32, 34, or 36)."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "eyebrow": "STEP 02 · CUP VOLUME",
+            "title": "Measure Your Overbust",
+            "description": "Keep the tape relaxed across the fullest point of the bust without compressing. Subtract your Underbust from your Overbust: +13cm (B), +15cm (C), +17cm (D), +19cm (DD)."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What if I am between two bra band or cup sizes?",
+            "answer": "For wire-free bias-cut styles like The Élise Bra, we recommend sizing to your true band measurement. For structured balconettes like The Amara Set, if you sit between cup volumes, choosing the fuller cup ensures silk lies smoothly without edge digging.",
+            "open_default": true
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How does sister sizing work?",
+            "answer": "If a 32C feels slightly snug in the band while the cup fits well, your sister size is 34B (one band up, one cup down). Conversely, for a firmer band with identical cup volume, try 30D."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How should The Séraphine Slip fit?",
+            "answer": "Because it is cut on a true 45-degree bias, the silk will skim gently along your curves. Take your standard dress size for an effortless drape, or size up one size for a looser loungewear fall."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

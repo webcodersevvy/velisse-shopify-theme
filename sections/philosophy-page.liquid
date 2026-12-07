@@ -1,0 +1,181 @@
+<!-- Philosophy Hero -->
+<section class="v-section color-porcelain">
+  <div class="v-container" style="display:flex; flex-direction:column; gap:20px;" data-reveal>
+    <p class="v-eyebrow">{{ section.settings.hero_eyebrow }}</p>
+    <h1 class="v-page-title">{{ section.settings.hero_heading }}</h1>
+    <p class="v-lead">{{ section.settings.hero_lead }}</p>
+  </div>
+</section>
+
+<!-- Maison Narrative -->
+<section class="v-section color-champagne">
+  <div class="v-container v-col-intro">
+    <div class="v-col-intro__media" style="height:500px;" data-reveal>
+      {% render 'velisse-image',
+        image: section.settings.narrative_image,
+        fallback_asset: 'velisse-journal-01-bias-silk.jpg',
+        alt: 'VÉLISSÉ Atelier Silk Drape',
+        class: 'v-col-intro__img',
+        width: 1200,
+        height: 1600
+      %}
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:36px;" data-reveal style="--reveal-delay: 80ms;">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <p class="v-eyebrow">{{ section.settings.narrative_eyebrow }}</p>
+        <h2 class="v-section-title">{{ section.settings.narrative_heading }}</h2>
+        <div class="v-body" style="display:flex; flex-direction:column; gap:16px;">
+          {{ section.settings.narrative_copy }}
+        </div>
+      </div>
+      <div>
+        <a href="{{ section.settings.cta_link | default: routes.collections_url }}" class="v-btn v-btn--espresso">
+          {{ section.settings.cta_label }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Five Pillars of the House -->
+<section class="v-section color-porcelain">
+  <div class="v-container" style="display:flex; flex-direction:column; gap:48px;">
+    <h2 class="v-section-title" data-reveal>{{ section.settings.pillars_heading }}</h2>
+
+    <div class="v-pillars-table" data-reveal>
+      {%- for block in section.blocks -%}
+        <div class="v-pillars-row" {{ block.shopify_attributes }}>
+          <span class="v-eyebrow" style="font-weight:600;">{{ block.settings.number }}</span>
+          <h3 class="v-pillars-row__title">{{ block.settings.title }}</h3>
+          <p class="v-lead">{{ block.settings.description }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-pillars-table {
+    border-top: 1px solid var(--v-hairline);
+  }
+
+  .v-pillars-row {
+    display: grid;
+    grid-template-columns: 0.3fr 1fr 2fr;
+    gap: 20px;
+    align-items: baseline;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--v-hairline);
+  }
+
+  .v-pillars-row__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--v-espresso);
+  }
+
+  @media (max-width: 809.98px) {
+    .v-pillars-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 24px 0;
+    }
+
+    .v-pillars-row__title {
+      font-size: 26px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Our Philosophy page",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Hero eyebrow",
+      "default": "OUR PHILOSOPHY  ·  PARISIAN INTIMACY"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "hero_heading",
+      "label": "Hero heading",
+      "default": "The Art of Feeling <em>Beautiful.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_lead",
+      "label": "Hero lead",
+      "default": "VÉLISSÉ is a contemporary luxury lingerie house dedicated to the beauty of intimate dressing—uniting luminous mulberry silk, delicate Calais lace, considered construction, and timeless design."
+    },
+    {
+      "type": "image_picker",
+      "id": "narrative_image",
+      "label": "Narrative image"
+    },
+    {
+      "type": "text",
+      "id": "narrative_eyebrow",
+      "label": "Narrative eyebrow",
+      "default": "BRAND MISSION  ·  INTIMACY, ELEVATED."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "narrative_heading",
+      "label": "Narrative heading",
+      "default": "Redefining <em>everyday intimacy.</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "narrative_copy",
+      "label": "Narrative body",
+      "default": "<p>For too long, luxury lingerie has been divided between overly theatrical romance and utilitarian basics. We built VÉLISSÉ for the quiet territory in between—where every garment is engineered to feel extraordinary against bare skin from morning coffee until midnight.</p><p>Every silhouette begins with natural Grade-6A mulberry silk and antique-loom French lace, drafted through fourteen atelier fittings so support feels effortless and seams disappear cleanly beneath your wardrobe.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "EXPLORE THE INTIMATE EDIT"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "pillars_heading",
+      "label": "Pillars heading",
+      "default": "Five Pillars of <em>the House</em>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "House pillar",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Index", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Intimacy" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Celebrating personal expression, private ritual, and quiet individuality." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our Philosophy page",
+      "blocks": [
+        { "type": "pillar", "settings": { "number": "01", "title": "Intimacy", "description": "Celebrating personal expression, private ritual, and quiet individuality." } },
+        { "type": "pillar", "settings": { "number": "02", "title": "Craftsmanship", "description": "Prioritising thoughtful construction, enclosed French seams, and luminous fabric quality." } },
+        { "type": "pillar", "settings": { "number": "03", "title": "Confidence", "description": "Creating balanced silhouettes that make women feel genuinely comfortable and poised." } },
+        { "type": "pillar", "settings": { "number": "04", "title": "Timelessness", "description": "Moving deliberately beyond short-lived fashion trends toward lasting essentials." } },
+        { "type": "pillar", "settings": { "number": "05", "title": "Elegance", "description": "Finding enduring beauty in subtle proportions, natural drape, and restraint." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

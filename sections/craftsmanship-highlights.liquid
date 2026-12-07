@@ -1,0 +1,164 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container v-craft">
+    <div class="v-craft__header" data-reveal>
+      <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="v-section-title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="v-grid-3">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign fallback_img = 'velisse-craft-mulberry-silk.jpg'
+          if forloop.index == 2
+            assign fallback_img = 'velisse-journal-02-calais-lace.jpg'
+          elsif forloop.index == 3
+            assign fallback_img = 'velisse-craft-fit-mannequin.png'
+          endif
+          assign delay = forloop.index0 | times: 80
+        -%}
+        <article class="v-craft__card" data-reveal style="--reveal-delay: {{ delay }}ms;" {{ block.shopify_attributes }}>
+          <div class="v-craft__media">
+            {% render 'velisse-image',
+              image: block.settings.image,
+              fallback_asset: fallback_img,
+              alt: block.settings.title,
+              class: 'v-craft__img',
+              width: 1200,
+              height: 1400
+            %}
+          </div>
+          <h3 class="v-craft__title">{{ block.settings.title }}</h3>
+          <p class="v-body">{{ block.settings.description }}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-craft {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .v-craft__header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .v-craft__card {
+    border: 1px solid var(--color-border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: var(--color-bg);
+  }
+
+  .v-craft__media {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+  }
+
+  .v-craft__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s var(--ease-atelier);
+  }
+
+  .v-craft__card:hover .v-craft__img {
+    transform: scale(1.03);
+  }
+
+  .v-craft__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--color-text);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Craftsmanship highlights",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SAVOIR-FAIRE  ·  MATERIALS & CONSTRUCTION"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Beauty in <em>every unseen seam.</em>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Craftsmanship column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Detail image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "22-Momme Mulberry Silk"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Grade-6A long-strand mulberry silk woven for liquid sheen, natural thermoregulation, and enduring softness."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craftsmanship highlights",
+      "blocks": [
+        {
+          "type": "highlight",
+          "settings": {
+            "title": "22-Momme Mulberry Silk",
+            "description": "Grade-6A long-strand mulberry silk woven for liquid sheen, natural thermoregulation, and enduring softness."
+          }
+        },
+        {
+          "type": "highlight",
+          "settings": {
+            "title": "French Calais Lace",
+            "description": "Woven on antique Leavers looms in northern France with featherlight scalloped eyelash borders that lie flat."
+          }
+        },
+        {
+          "type": "highlight",
+          "settings": {
+            "title": "Anatomical Fit Grading",
+            "description": "Fourteen atelier fittings across 30B–36DD and XS–XL ensure poised lift without pinching or rigid hardware."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

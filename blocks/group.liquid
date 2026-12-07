@@ -1,0 +1,67 @@
+{% doc %}
+  Composable container theme block supporting nested @theme and @app blocks with layout direction and spacing controls.
+  @example
+  {% content_for 'block', type: 'group', id: 'group-1' %}
+{% enddoc %}
+<div
+  class="v-block-group v-block-group--{{ block.settings.direction }}"
+  style="--v-group-gap: {{ block.settings.gap }}px;"
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% stylesheet %}
+  .v-block-group {
+    display: flex;
+    gap: var(--v-group-gap, 20px);
+    width: 100%;
+  }
+
+  .v-block-group--vertical {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .v-block-group--horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Editorial group",
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Layout direction",
+      "options": [
+        { "value": "vertical", "label": "Vertical stack" },
+        { "value": "horizontal", "label": "Horizontal row" }
+      ],
+      "default": "vertical"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Spacing between blocks (px)",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial group"
+    }
+  ]
+}
+{% endschema %}

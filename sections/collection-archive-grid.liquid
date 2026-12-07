@@ -1,0 +1,92 @@
+<section class="v-section color-{{ section.settings.color_scheme }} v-section--border-top">
+  <div class="v-container">
+    <div class="v-section-head">
+      <div class="v-section-head__titles">
+        <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="v-section-title">{{ section.settings.heading }}</h2>
+      </div>
+      <a href="{{ section.settings.link_url | default: '/pages/size-guide' }}" class="v-inline-link">
+        {{ section.settings.link_label }} →
+      </a>
+    </div>
+
+    {%- assign source_collection = section.settings.collection -%}
+    {%- assign limit = section.settings.products_to_show | default: 6 -%}
+
+    <div class="v-grid-3">
+      {%- if source_collection != blank and source_collection.products_count > 0 -%}
+        {%- for product in source_collection.products limit: limit -%}
+          {%- assign delay = forloop.index0 | modulo: 3 | times: 70 -%}
+          {% render 'velisse-product-card',
+            product: product,
+            index: forloop.index,
+            reveal_delay: delay
+          %}
+        {%- endfor -%}
+      {%- else -%}
+        {% render 'velisse-product-card', index: 1, fallback_title: 'The Élise Bra', fallback_type: 'Silk Bralette', fallback_price: '€95', fallback_asset: 'velisse-prod-01-elise-bra.png', fallback_url: routes.all_products_collection_url, swatch_1: '#E9DFD2', swatch_2: '#302522', reveal_delay: 0 %}
+        {% render 'velisse-product-card', index: 2, fallback_title: 'The Élise Brief', fallback_type: 'Silk Brief', fallback_price: '€55', fallback_asset: 'velisse-prod-02-elise-brief.png', fallback_url: routes.all_products_collection_url, swatch_1: '#E9DFD2', swatch_2: '#302522', reveal_delay: 70 %}
+        {% render 'velisse-product-card', index: 3, fallback_title: 'The Amara Set', fallback_type: 'Silk Lingerie Set', fallback_price: '€145', fallback_asset: 'velisse-prod-03-amara-set.png', fallback_url: routes.all_products_collection_url, swatch_1: '#E9DFD2', swatch_2: '#C9A6A1', reveal_delay: 140 %}
+        {% render 'velisse-product-card', index: 4, fallback_title: 'The Noëlle Bodysuit', fallback_type: 'Lace Bodysuit', fallback_price: '€165', fallback_asset: 'velisse-prod-04-noelle-bodysuit.png', fallback_url: routes.all_products_collection_url, swatch_1: '#FAF8F5', swatch_2: '#302522', reveal_delay: 0 %}
+        {% render 'velisse-product-card', index: 5, fallback_title: 'The Séraphine Slip', fallback_type: 'Silk Slip Dress', fallback_price: '€185', fallback_asset: 'velisse-prod-05-seraphine-slip.png', fallback_url: routes.all_products_collection_url, swatch_1: '#E9DFD2', swatch_2: '#C9A6A1', reveal_delay: 70 %}
+        {% render 'velisse-product-card', index: 6, fallback_title: 'The Camille Robe', fallback_type: 'Silk Robe', fallback_price: '€195', fallback_asset: 'velisse-prod-06-camille-robe.png', fallback_url: routes.all_products_collection_url, swatch_1: '#FAF8F5', swatch_2: '#E9DFD2', reveal_delay: 140 %}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Complete archive grid",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "COMPLETE ARCHIVE"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop <em>The Intimate Edit</em>"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Right link text",
+      "default": "Dedicated Bra Size Guide"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Right link URL"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Silhouettes to display",
+      "min": 3,
+      "max": 12,
+      "step": 3,
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Complete archive grid"
+    }
+  ]
+}
+{% endschema %}

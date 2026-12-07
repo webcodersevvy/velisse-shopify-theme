@@ -1,0 +1,189 @@
+{%- liquid
+  assign view_mode = section.settings.mode | default: 'overview'
+  assign client_name = customer.first_name | default: 'Camille'
+  assign full_name = customer.name | default: 'Camille Laurent'
+  assign client_email = customer.email | default: 'camille.laurent@atelier.fr'
+  assign order_count = customer.orders_count | default: 3
+-%}
+
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container" style="display:flex; flex-direction:column; gap:48px;">
+    {% render 'velisse-account-nav', active_tab: view_mode %}
+
+    {%- if view_mode == 'overview' -%}
+      <div style="display:flex; flex-direction:column; gap:16px;" data-reveal>
+        <p class="v-eyebrow">ATELIER CLIENT PORTAL  ·  MEMBER SINCE 2026</p>
+        <h1 class="v-section-title">Welcome back, <em>{{ client_name }}.</em></h1>
+        <p class="v-lead">Manage your intimate fit profile, review recent keepsake dispatches, and access private Atelier invitations.</p>
+      </div>
+
+      <div class="v-grid-3" style="gap:20px;" data-reveal>
+        <div class="v-portal-card color-champagne">
+          <p class="v-eyebrow" style="font-weight:600;">SAVED FIT PROFILE</p>
+          <p class="v-sub-title" style="font-size:28px;">{{ customer.metafields.velisse.fit_profile.value | default: '32C  ·  Size S' }}</p>
+          <p class="v-caption">Calibrated for bias-cut silk bralettes &amp; mid-rise briefs.</p>
+        </div>
+        <div class="v-portal-card color-soft-blush">
+          <p class="v-eyebrow" style="font-weight:600;">RECENT DISPATCHES</p>
+          <p class="v-sub-title" style="font-size:28px;">{% if order_count < 10 %}0{% endif %}{{ order_count }} Orders</p>
+          <p class="v-caption">Latest parcel #VL-2026-1052 in express transit to Paris.</p>
+        </div>
+        <div class="v-portal-card color-champagne">
+          <p class="v-eyebrow" style="font-weight:600;">ATELIER PRIVILEGE</p>
+          <p class="v-sub-title" style="font-size:28px;">Complimentary</p>
+          <p class="v-caption">Express courier &amp; handwritten silk-care stationery on every €150+ order.</p>
+        </div>
+      </div>
+
+      <div class="v-portal-split" data-reveal>
+        <div class="v-portal-card color-porcelain">
+          <div style="display:flex; justify-content:space-between; gap:12px;">
+            <p class="v-eyebrow" style="font-weight:600;">LATEST DISPATCH  ·  #VL-2026-1052</p>
+            <span class="v-eyebrow" style="color:var(--v-espresso);">IN TRANSIT</span>
+          </div>
+          <p class="v-sub-title" style="font-size:22px;">
+            {%- if customer and customer.orders.size > 0 -%}
+              {%- assign last_order = customer.orders.first -%}
+              Order {{ last_order.name }} · {{ last_order.total_price | money_without_trailing_zeros }}
+            {%- else -%}
+              The Élise Bra (Champagne · 32C) + The Séraphine Slip (Champagne · S)
+            {%- endif -%}
+          </p>
+          <p class="v-caption">Dispatched Nov 26, 2026 · Champagne Keepsake Box · Total: €280 · Tracking: VL-EU-884120</p>
+          <div>
+            <a href="/pages/orders" class="v-btn v-btn--outline">VIEW ALL ORDER HISTORY</a>
+          </div>
+        </div>
+
+        <div class="v-portal-card color-soft-blush">
+          <p class="v-eyebrow" style="font-weight:600;">DEFAULT SHIPPING ADDRESS</p>
+          <p class="v-sub-title" style="font-size:22px;">{{ full_name }}</p>
+          {%- if customer and customer.default_address -%}
+            <p class="v-caption">{{ customer.default_address | format_address }}</p>
+          {%- else -%}
+            <p class="v-caption">14 Rue des Francs-Bourgeois<br>75003 Paris, France<br>{{ client_email }}</p>
+          {%- endif -%}
+          <a href="/pages/size-guide" class="v-eyebrow" style="color:var(--v-espresso); font-weight:600;">
+            UPDATE FIT &amp; PREFERENCES →
+          </a>
+        </div>
+      </div>
+    {%- else -%}
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;" data-reveal>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <p class="v-eyebrow">DISPATCH ARCHIVE  ·  {% if order_count < 10 %}0{% endif %}{{ order_count }} ORDERS</p>
+          <h1 class="v-section-title">Order <em>History.</em></h1>
+        </div>
+        <a href="/pages/returns" class="v-inline-link">SIZE EXCHANGE OR RETURN ENQUIRY →</a>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:20px;" data-reveal>
+        {%- if customer and customer.orders.size > 0 -%}
+          {%- for order in customer.orders -%}
+            <div class="v-portal-card {% if forloop.first %}color-soft-blush{% else %}color-porcelain{% endif %}">
+              <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <span class="v-eyebrow" style="font-weight:600;">{{ order.name }} · {{ order.created_at | date: '%B %d, %Y' | upcase }}</span>
+                <span class="v-eyebrow" style="color:var(--v-espresso);">{{ order.fulfillment_status_label | upcase }}</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; gap:16px; align-items:baseline;">
+                <p class="v-sub-title" style="font-size:20px;">
+                  {%- for line in order.line_items -%}{{ line.title }}{% unless forloop.last %} + {% endunless %}{%- endfor -%}
+                </p>
+                <span style="font-size:16px; font-weight:500;">{{ order.total_price | money_without_trailing_zeros }}</span>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="v-portal-card color-soft-blush">
+            <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <span class="v-eyebrow" style="font-weight:600;">#VL-2026-1052  ·  NOVEMBER 26, 2026</span>
+              <span class="v-eyebrow" style="color:var(--v-espresso);">IN TRANSIT · EXPRESS COURIER</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; gap:16px; align-items:baseline;">
+              <p class="v-sub-title" style="font-size:20px;">The Élise Bra (Champagne · 32C) + The Séraphine Slip (Champagne · S)</p>
+              <span style="font-size:16px; font-weight:500;">€280</span>
+            </div>
+            <p class="v-caption">Tracking Reference: VL-EU-884120 · Champagne Keepsake Box · Complimentary Shipping</p>
+          </div>
+
+          <div class="v-portal-card color-porcelain">
+            <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <span class="v-eyebrow" style="font-weight:600;">#VL-2026-1044  ·  OCTOBER 14, 2026</span>
+              <span class="v-eyebrow">DELIVERED · SIGNED IN PARIS</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; gap:16px; align-items:baseline;">
+              <p class="v-sub-title" style="font-size:20px;">The Amara Set (Muted Rose · 32C / S)</p>
+              <span style="font-size:16px; font-weight:500;">€145</span>
+            </div>
+            <p class="v-caption">Tracking Reference: VL-EU-762904 · Delivered Oct 16, 2026 · 21-Day Window Closed</p>
+          </div>
+
+          <div class="v-portal-card color-porcelain">
+            <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <span class="v-eyebrow" style="font-weight:600;">#VL-2026-1031  ·  SEPTEMBER 02, 2026</span>
+              <span class="v-eyebrow">DELIVERED · SIGNED IN PARIS</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; gap:16px; align-items:baseline;">
+              <p class="v-sub-title" style="font-size:20px;">The Camille Robe (Ivory · S) + The Élise Brief (Champagne · S)</p>
+              <span style="font-size:16px; font-weight:500;">€250</span>
+            </div>
+            <p class="v-caption">Tracking Reference: VL-EU-610438 · Delivered Sep 04, 2026 · Silk Care Card Included</p>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-portal-card {
+    background-color: var(--color-bg);
+    border: 1px solid var(--v-hairline);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .v-portal-split {
+    display: grid;
+    grid-template-columns: 1fr 0.6fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 1023.98px) {
+    .v-portal-split {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Client portal",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Portal view",
+      "options": [
+        { "value": "overview", "label": "Overview" },
+        { "value": "orders", "label": "Order history" }
+      ],
+      "default": "overview"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Client portal"
+    }
+  ]
+}
+{% endschema %}

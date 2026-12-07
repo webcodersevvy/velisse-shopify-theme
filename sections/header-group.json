@@ -1,0 +1,25 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "enabled": true,
+        "color_scheme": "deep-espresso"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "color_scheme": "porcelain",
+        "wordmark": "VÉLISSÉ",
+        "sticky_header": true
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

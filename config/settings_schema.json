@@ -1,0 +1,181 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "VÉLISSÉ",
+    "theme_version": "1.0.0",
+    "theme_author": "Millé Studio",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://shopify.dev/docs/storefronts/themes"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Background",
+            "default": "#FAF8F5"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "Background gradient"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Primary text",
+            "default": "#302522"
+          },
+          {
+            "type": "color",
+            "id": "text_muted",
+            "label": "Muted / secondary text",
+            "default": "#6D514A"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent",
+            "default": "#C9A6A1"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "Solid button background",
+            "default": "#302522"
+          },
+          {
+            "type": "color",
+            "id": "button_label",
+            "label": "Solid button label",
+            "default": "#FAF8F5"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_label",
+            "label": "Outline button text",
+            "default": "#302522"
+          },
+          {
+            "type": "color",
+            "id": "border",
+            "label": "Hairline border",
+            "default": "#302522"
+          }
+        ],
+        "role": {
+          "text": "text",
+          "background": {
+            "solid": "background",
+            "gradient": "background_gradient"
+          },
+          "links": "text_muted",
+          "icons": "text",
+          "primary_button": "button",
+          "on_primary_button": "button_label",
+          "primary_button_border": "button",
+          "secondary_button": "background",
+          "on_secondary_button": "secondary_button_label",
+          "secondary_button_border": "secondary_button_label"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "use_signature_fonts",
+        "label": "Use VÉLISSÉ signature fonts (Mazius Display & Switzer)",
+        "default": true,
+        "info": "Self-hosted on Shopify CDN for zero third-party requests. Disable to use the font pickers below."
+      },
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "default": "serif",
+        "label": "Fallback / custom heading font"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "sans_serif_n4",
+        "label": "Fallback / custom body font"
+      }
+    ]
+  },
+  {
+    "name": "Atelier & Cart",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Complimentary express shipping threshold",
+        "default": 150,
+        "info": "In store primary currency units (e.g. 150 for €150)."
+      },
+      {
+        "type": "text",
+        "id": "keepsake_note",
+        "label": "Keepsake packaging note",
+        "default": "Complimentary express shipping on orders over €150 · Delivered in a Champagne keepsake box."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Open slide-out Shopping Bag drawer on Add to Bag",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable subtle editorial reveal animations",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Brand & Contact",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image"
+      },
+      {
+        "type": "text",
+        "id": "brand_wordmark",
+        "label": "Brand wordmark",
+        "default": "VÉLISSÉ"
+      },
+      {
+        "type": "text",
+        "id": "concierge_email",
+        "label": "Atelier concierge email",
+        "default": "concierge@velisse.com"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "General inquiries email",
+        "default": "hello@velisse.com"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      }
+    ]
+  }
+]

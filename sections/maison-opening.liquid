@@ -1,0 +1,703 @@
+<section class="v-opening color-{{ section.settings.color_scheme }} v-section v-section--flush-top v-section--border-bottom">
+  <div class="v-container v-opening__container">
+    <!-- Couture Masthead Rail -->
+    <div class="v-opening__rail">
+      <span class="v-opening__rail-meta">{{ section.settings.rail_left }}</span>
+      <span class="v-opening__rail-center">{{ section.settings.rail_center }}</span>
+      <span class="v-opening__rail-meta">{{ section.settings.rail_right }}</span>
+    </div>
+
+    <!-- Monumental Typography Stage -->
+    <div class="v-opening__stage">
+      <div class="v-opening__row1">
+        <h1 class="v-opening__word-primary" data-reveal>{{ section.settings.headline_primary }}</h1>
+        <div class="v-opening__descriptor" data-reveal style="--reveal-delay: 80ms;">
+          <p class="v-eyebrow">{{ section.settings.descriptor_eyebrow }}</p>
+          <p class="v-body">{{ section.settings.descriptor_copy }}</p>
+        </div>
+      </div>
+
+      <div class="v-opening__row2">
+        <div class="v-opening__anchor" data-reveal style="--reveal-delay: 120ms;">
+          <div class="v-opening__hairline" aria-hidden="true"></div>
+          <p class="v-opening__meta">{{ section.settings.anchor_meta }}</p>
+        </div>
+        <p class="v-opening__word-italic" data-reveal style="--reveal-delay: 160ms;">{{ section.settings.headline_italic }}</p>
+      </div>
+    </div>
+
+    <!-- Gallery Triptych Stage -->
+    <div class="v-opening__triptych">
+      <!-- Left: Champagne Index & CTAs -->
+      <div class="v-opening__index-card" data-reveal>
+        <div class="v-opening__index-top">
+          <p class="v-eyebrow">{{ section.settings.index_label }}</p>
+
+          <div class="v-opening__editions">
+            <a href="{{ collections['the-intimate-edit'].url | default: section.settings.edition_1_link | default: routes.collections_url }}" class="v-opening__edition-link">
+              <span class="v-opening__edition-eyebrow">{{ section.settings.edition_1_meta }}</span>
+              <span class="v-opening__edition-title">{{ section.settings.edition_1_title }} →</span>
+            </a>
+            <a href="{{ collections['nuit-de-calais'].url | default: section.settings.edition_2_link | default: routes.collections_url }}" class="v-opening__edition-link v-opening__edition-link--bordered">
+              <span class="v-opening__edition-eyebrow">{{ section.settings.edition_2_meta }}</span>
+              <span class="v-opening__edition-title"><em>{{ section.settings.edition_2_title }}</em> →</span>
+            </a>
+          </div>
+
+          <p class="v-caption">{{ section.settings.service_note }}</p>
+        </div>
+
+        <div class="v-opening__ctas">
+          <a href="{{ section.settings.cta_1_link | default: routes.all_products_collection_url }}" class="v-btn v-btn--espresso v-btn--full">
+            {{ section.settings.cta_1_label }}
+          </a>
+          <a href="{{ section.settings.cta_2_link | default: '/pages/philosophy' }}" class="v-btn v-btn--outline v-btn--full">
+            {{ section.settings.cta_2_label }}
+          </a>
+        </div>
+      </div>
+
+      <!-- Center: Flagship Editorial Portrait -->
+      {%- liquid
+        assign flagship_product = section.settings.flagship_product
+        assign flagship_url = flagship_product.url | default: '/products/the-seraphine-slip'
+        if flagship_product == blank
+          assign flagship_url = routes.all_products_collection_url
+        endif
+      -%}
+      <a href="{{ flagship_url }}" class="v-opening__flagship" data-reveal style="--reveal-delay: 80ms;">
+        {%- assign flagship_img = section.settings.flagship_image | default: flagship_product.featured_image -%}
+        {% render 'velisse-image',
+          image: flagship_img,
+          fallback_asset: 'velisse-hero-seraphine-slip.png',
+          alt: section.settings.flagship_title,
+          class: 'v-opening__flagship-img',
+          width: 1122,
+          height: 1402,
+          loading: 'eager',
+          fetchpriority: 'high'
+        %}
+        <div class="v-opening__flagship-overlay">
+          <h2 class="v-opening__flagship-title">{{ flagship_product.title | default: section.settings.flagship_title }}</h2>
+          <p class="v-opening__flagship-spec">{{ section.settings.flagship_spec }}</p>
+        </div>
+      </a>
+
+      <!-- Right: Nocturnal Capsule Plinth -->
+      <a href="{{ collections['nuit-de-calais'].url | default: section.settings.capsule_link | default: routes.collections_url }}" class="v-opening__plinth" data-reveal style="--reveal-delay: 160ms;">
+        <div class="v-opening__plinth-media">
+          {% render 'velisse-image',
+            image: section.settings.capsule_image,
+            fallback_asset: 'velisse-hero-nuit-de-calais.png',
+            alt: section.settings.capsule_title,
+            class: 'v-opening__plinth-img',
+            width: 1254,
+            height: 1254,
+            loading: 'eager'
+          %}
+        </div>
+        <div class="v-opening__plinth-body">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <p class="v-opening__plinth-eyebrow">{{ section.settings.capsule_eyebrow }}</p>
+            <h2 class="v-opening__plinth-title">{{ section.settings.capsule_title }}</h2>
+            <p class="v-opening__plinth-copy">{{ section.settings.capsule_copy }}</p>
+          </div>
+          <span class="v-opening__plinth-cta">{{ section.settings.capsule_cta }} →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-opening__container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .v-opening__rail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .v-opening__rail-meta {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .v-opening__rail-center {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .v-opening__stage {
+    padding: 24px 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .v-opening__row1 {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .v-opening__word-primary {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(58px, 10vw, 144px);
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+
+  .v-opening__descriptor {
+    max-width: 340px;
+    padding-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .v-opening__row2 {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .v-opening__anchor {
+    flex: 1;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+
+  .v-opening__hairline {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-text);
+  }
+
+  .v-opening__meta {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .v-opening__word-italic {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(52px, 9.4vw, 136px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    text-align: right;
+  }
+
+  .v-opening__triptych {
+    padding-top: 28px;
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: 360px 1fr 380px;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .v-opening__index-card {
+    background-color: var(--v-champagne);
+    border: 1px solid var(--v-hairline);
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .v-opening__index-top {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .v-opening__editions {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .v-opening__edition-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 0;
+    border-top: 1px solid var(--v-hairline);
+    transition: opacity 0.2s ease;
+  }
+
+  .v-opening__edition-link--bordered {
+    border-bottom: 1px solid var(--v-hairline);
+  }
+
+  .v-opening__edition-link:hover {
+    opacity: 0.7;
+  }
+
+  .v-opening__edition-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--v-cocoa);
+    text-transform: uppercase;
+  }
+
+  .v-opening__edition-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--v-espresso);
+  }
+
+  .v-opening__ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .v-opening__flagship {
+    position: relative;
+    min-height: 693px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 32px 20px;
+  }
+
+  .v-opening__flagship-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s var(--ease-atelier);
+  }
+
+  .v-opening__flagship:hover .v-opening__flagship-img {
+    transform: scale(1.025);
+  }
+
+  .v-opening__flagship::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(48, 37, 34, 0) 55%, rgba(48, 37, 34, 0.72) 100%);
+    pointer-events: none;
+  }
+
+  .v-opening__flagship-overlay {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .v-opening__flagship-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--v-porcelain);
+  }
+
+  .v-opening__flagship-spec {
+    margin: 0;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--v-champagne);
+  }
+
+  .v-opening__plinth {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--v-espresso);
+    color: var(--v-porcelain);
+    overflow: hidden;
+  }
+
+  .v-opening__plinth-media {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+  }
+
+  .v-opening__plinth-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s var(--ease-atelier);
+  }
+
+  .v-opening__plinth:hover .v-opening__plinth-img {
+    transform: scale(1.03);
+  }
+
+  .v-opening__plinth-body {
+    padding: 32px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .v-opening__plinth-eyebrow {
+    margin: 0;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--v-rose);
+  }
+
+  .v-opening__plinth-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--v-porcelain);
+  }
+
+  .v-opening__plinth-copy {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(250, 248, 245, 0.74);
+  }
+
+  .v-opening__plinth-cta {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--v-champagne);
+  }
+
+  @media (max-width: 1439.98px) {
+    .v-opening__row1 {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .v-opening__descriptor {
+      max-width: 100%;
+      padding-bottom: 0;
+    }
+
+    .v-opening__anchor {
+      max-width: 180px;
+    }
+
+    .v-opening__triptych {
+      grid-template-columns: 1fr;
+    }
+
+    .v-opening__ctas {
+      flex-direction: row;
+    }
+
+    .v-opening__flagship {
+      min-height: 540px;
+    }
+
+    .v-opening__plinth {
+      flex-direction: row;
+    }
+
+    .v-opening__plinth-media {
+      width: 50%;
+      height: auto;
+      min-height: 360px;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .v-opening__rail {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .v-opening__rail-meta {
+      font-size: 10px;
+    }
+
+    .v-opening__row2 {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .v-opening__anchor {
+      max-width: 100%;
+      width: 100%;
+      padding-bottom: 0;
+    }
+
+    .v-opening__word-italic {
+      text-align: left;
+    }
+
+    .v-opening__flagship {
+      order: -1;
+      min-height: 460px;
+    }
+
+    .v-opening__ctas {
+      flex-direction: column;
+    }
+
+    .v-opening__plinth {
+      flex-direction: column;
+    }
+
+    .v-opening__plinth-media {
+      width: 100%;
+      min-height: 300px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Maison opening hero",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "header",
+      "content": "Masthead rail"
+    },
+    {
+      "type": "text",
+      "id": "rail_left",
+      "label": "Left rail label",
+      "default": "MAISON VÉLISSÉ  ·  PARIS"
+    },
+    {
+      "type": "text",
+      "id": "rail_center",
+      "label": "Center rail label",
+      "default": "AUTUMN / WINTER 2026"
+    },
+    {
+      "type": "text",
+      "id": "rail_right",
+      "label": "Right rail label",
+      "default": "22-MOMME MULBERRY SILK  ·  CALAIS LACE"
+    },
+    {
+      "type": "header",
+      "content": "Monumental typography"
+    },
+    {
+      "type": "text",
+      "id": "headline_primary",
+      "label": "Primary display word",
+      "default": "ELEGANCE"
+    },
+    {
+      "type": "text",
+      "id": "headline_italic",
+      "label": "Secondary italic phrase",
+      "default": "begins beneath."
+    },
+    {
+      "type": "text",
+      "id": "descriptor_eyebrow",
+      "label": "Descriptor eyebrow",
+      "default": "THE ART OF INTIMATE DRESSING"
+    },
+    {
+      "type": "textarea",
+      "id": "descriptor_copy",
+      "label": "Descriptor copy",
+      "default": "Intimacy, elevated. Sculptural lingerie cut on the true bias—tailored to disappear beneath clothing and linger softly against bare skin."
+    },
+    {
+      "type": "text",
+      "id": "anchor_meta",
+      "label": "Sizing meta line",
+      "default": "SILHOUETTES  ·  30B–36DD & XS–XL"
+    },
+    {
+      "type": "header",
+      "content": "Editions index card"
+    },
+    {
+      "type": "text",
+      "id": "index_label",
+      "label": "Index heading",
+      "default": "CURRENT EDITIONS"
+    },
+    {
+      "type": "text",
+      "id": "edition_1_meta",
+      "label": "Edition 01 metadata",
+      "default": "01  ·  DAYLIGHT SILK  ·  06 PIECES"
+    },
+    {
+      "type": "text",
+      "id": "edition_1_title",
+      "label": "Edition 01 title",
+      "default": "The Intimate Edit"
+    },
+    {
+      "type": "url",
+      "id": "edition_1_link",
+      "label": "Edition 01 link"
+    },
+    {
+      "type": "text",
+      "id": "edition_2_meta",
+      "label": "Edition 02 metadata",
+      "default": "02  ·  NOCTURNAL LACE  ·  04 PIECES"
+    },
+    {
+      "type": "text",
+      "id": "edition_2_title",
+      "label": "Edition 02 title",
+      "default": "Nuit de Calais"
+    },
+    {
+      "type": "url",
+      "id": "edition_2_link",
+      "label": "Edition 02 link"
+    },
+    {
+      "type": "textarea",
+      "id": "service_note",
+      "label": "Service note",
+      "default": "Complimentary express shipping over €150 & bespoke Champagne keepsake packaging."
+    },
+    {
+      "type": "text",
+      "id": "cta_1_label",
+      "label": "Primary button label",
+      "default": "SHOP ALL SILHOUETTES"
+    },
+    {
+      "type": "url",
+      "id": "cta_1_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "cta_2_label",
+      "label": "Secondary button label",
+      "default": "OUR PHILOSOPHY"
+    },
+    {
+      "type": "url",
+      "id": "cta_2_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Flagship portrait"
+    },
+    {
+      "type": "product",
+      "id": "flagship_product",
+      "label": "Featured flagship product"
+    },
+    {
+      "type": "image_picker",
+      "id": "flagship_image",
+      "label": "Override flagship portrait"
+    },
+    {
+      "type": "text",
+      "id": "flagship_title",
+      "label": "Flagship title fallback",
+      "default": "The Séraphine Slip"
+    },
+    {
+      "type": "text",
+      "id": "flagship_spec",
+      "label": "Flagship specification line",
+      "default": "22-MOMME MULBERRY SILK  ·  CHAMPAGNE  ·  €185"
+    },
+    {
+      "type": "header",
+      "content": "Nocturnal capsule plinth"
+    },
+    {
+      "type": "image_picker",
+      "id": "capsule_image",
+      "label": "Capsule image"
+    },
+    {
+      "type": "text",
+      "id": "capsule_eyebrow",
+      "label": "Capsule eyebrow",
+      "default": "NEW CAPSULE"
+    },
+    {
+      "type": "text",
+      "id": "capsule_title",
+      "label": "Capsule title",
+      "default": "Nuit de Calais"
+    },
+    {
+      "type": "textarea",
+      "id": "capsule_copy",
+      "label": "Capsule copy",
+      "default": "Antique French Leavers lace & silk organza corsetry crafted in numbered runs of fifty."
+    },
+    {
+      "type": "text",
+      "id": "capsule_cta",
+      "label": "Capsule CTA label",
+      "default": "DISCOVER CAPSULE"
+    },
+    {
+      "type": "url",
+      "id": "capsule_link",
+      "label": "Capsule link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Maison opening hero"
+    }
+  ]
+}
+{% endschema %}

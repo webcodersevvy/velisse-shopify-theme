@@ -1,0 +1,64 @@
+{
+  "current": {
+    "use_signature_fonts": true,
+    "type_header_font": "serif",
+    "type_body_font": "sans_serif_n4",
+    "free_shipping_threshold": 150,
+    "keepsake_note": "Complimentary express shipping on orders over €150 · Delivered in a Champagne keepsake box.",
+    "enable_cart_drawer": true,
+    "enable_animations": true,
+    "brand_wordmark": "VÉLISSÉ",
+    "concierge_email": "concierge@velisse.com",
+    "contact_email": "hello@velisse.com",
+    "color_schemes": {
+      "porcelain": {
+        "settings": {
+          "background": "#FAF8F5",
+          "text": "#302522",
+          "text_muted": "#6D514A",
+          "accent": "#C9A6A1",
+          "button": "#302522",
+          "button_label": "#FAF8F5",
+          "secondary_button_label": "#302522",
+          "border": "#302522"
+        }
+      },
+      "champagne": {
+        "settings": {
+          "background": "#E9DFD2",
+          "text": "#302522",
+          "text_muted": "#6D514A",
+          "accent": "#C9A6A1",
+          "button": "#302522",
+          "button_label": "#FAF8F5",
+          "secondary_button_label": "#302522",
+          "border": "#302522"
+        }
+      },
+      "soft-blush": {
+        "settings": {
+          "background": "#F0E5E1",
+          "text": "#302522",
+          "text_muted": "#6D514A",
+          "accent": "#C9A6A1",
+          "button": "#302522",
+          "button_label": "#FAF8F5",
+          "secondary_button_label": "#302522",
+          "border": "#302522"
+        }
+      },
+      "deep-espresso": {
+        "settings": {
+          "background": "#302522",
+          "text": "#FAF8F5",
+          "text_muted": "#E9DFD2",
+          "accent": "#C9A6A1",
+          "button": "#FAF8F5",
+          "button_label": "#302522",
+          "secondary_button_label": "#FAF8F5",
+          "border": "#FAF8F5"
+        }
+      }
+    }
+  }
+}

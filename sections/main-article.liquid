@@ -1,0 +1,120 @@
+<article class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container v-essay">
+    <div class="v-essay__header" data-reveal>
+      <a href="{{ blog.url | default: '/blogs/journal' }}" class="v-eyebrow" style="color:var(--v-espresso);">
+        {{ 'blog.back_to_journal' | t }}
+      </a>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <p class="v-eyebrow">
+          {{ article.metafields.velisse.issue.value | default: article.tags.first | default: 'ESSAY 01 · MATERIAL' }}
+        </p>
+        <h1 class="v-section-title">{{ article.title | default: 'The Quiet Architecture of Bias-Cut Silk' }}</h1>
+        <p class="v-editorial-italic" style="font-size:20px; color:var(--v-cocoa); margin:0; max-width:900px;">
+          {%- if article.excerpt != blank -%}
+            {{ article.excerpt | strip_html }}
+          {%- else -%}
+            Why cutting 22-momme mulberry silk at a 45-degree angle transforms flat yardage into fluid, weightless contour.
+          {%- endif -%}
+        </p>
+      </div>
+    </div>
+
+    <div class="v-essay__cover" data-reveal style="--reveal-delay: 80ms;">
+      {%- assign essay_alt = article.title | default: 'The Quiet Architecture of Bias-Cut Silk' -%}
+      {% render 'velisse-image',
+        image: article.image,
+        fallback_asset: 'velisse-journal-01-bias-silk.jpg',
+        alt: essay_alt,
+        class: 'v-essay__img',
+        width: 1200,
+        height: 1600,
+        loading: 'eager',
+        fetchpriority: 'high'
+      %}
+    </div>
+
+    <div class="v-essay__body" data-reveal style="--reveal-delay: 120ms;">
+      {%- if article.content != blank -%}
+        {{ article.content }}
+      {%- else -%}
+        <h2>Listening to the Grain</h2>
+        <p>Before a single pattern piece is pinned in our atelier, mulberry silk rests flat on cotton tables for twenty-four hours. Natural protein fibers carry memory; when cut along the true 45-degree bias, warp and weft relax together, creating gentle mechanical stretch without synthetic bulk.</p>
+        <p>This simple geometry is what allows The Séraphine Slip and The Élise Bra to follow the natural lines of the ribcage and shoulder. Rather than forcing the body into a rigid mould, bias-cut silk responds to warmth and movement.</p>
+        <h3>Enclosed French Seams</h3>
+        <p>Inside every VÉLISSÉ garment, raw edges are double-turned and stitched twice so only smooth silk touches skin. The extra labor takes nearly twice as long at the sewing table, yet you feel the difference the moment you fasten a clasp in morning light.</p>
+      {%- endif -%}
+    </div>
+
+    <nav class="v-essay__pagination" aria-label="Essay pagination">
+      {%- if blog.previous_article -%}
+        <a href="{{ blog.previous_article.url }}" class="v-caption" style="color:var(--v-espresso);">
+          ← {{ blog.previous_article.title }}
+        </a>
+      {%- else -%}
+        <span></span>
+      {%- endif -%}
+
+      {%- if blog.next_article -%}
+        <a href="{{ blog.next_article.url }}" class="v-caption" style="color:var(--v-espresso);">
+          {{ blog.next_article.title }} →
+        </a>
+      {%- endif -%}
+    </nav>
+  </div>
+</article>
+
+{% stylesheet %}
+  .v-essay {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .v-essay__header {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .v-essay__cover {
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+  }
+
+  .v-essay__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .v-essay__pagination {
+    padding-top: 32px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 809.98px) {
+    .v-essay__cover {
+      height: 320px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Journal essay",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    }
+  ]
+}
+{% endschema %}

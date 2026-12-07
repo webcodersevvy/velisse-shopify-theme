@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "main": {
+      "type": "client-care",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "01 · SHIPPING & RETURNS",
+            "title": "Complimentary Over €150",
+            "description": "Tracked express delivery across Europe and North America in plastic-free Champagne keepsake boxes. Unworn garments with intact hygiene seals may be returned within 21 days."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "02 · SILK CARE RITUAL",
+            "title": "Preserving 22-Momme Silk",
+            "description": "Submerge gently in cool water (30°C) with pH-neutral silk wash. Press moisture in a clean cotton towel without wringing, dry flat away from sun, and steam lightly on reverse."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "eyebrow": "03 · FIT CONCIERGE",
+            "title": "Private Sizing Advice",
+            "description": "Uncertain between two silhouettes or sister bra sizes? Write to concierge@velisse.com with your underbust and overbust measurements for personal atelier guidance."
+          }
+        },
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "How is my VÉLISSÉ order packaged?",
+            "answer": "Every piece is wrapped in Porcelain V-monogram tissue paper inside a matte Champagne keepsake box, shipped inside a discreet unbranded outer mailer.",
+            "open_default": true
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I exchange my bra size?",
+            "answer": "Yes. Complimentary bra band and cup size exchanges are available within 21 days of delivery, provided original tags and hygiene liners remain intact."
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "Are pieces produced in limited quantities?",
+            "answer": "Our Nuit de Calais nocturnal capsule is woven in numbered runs of fifty per silhouette. Core pieces from The Intimate Edit are restocked seasonally."
+          }
+        }
+      },
+      "block_order": ["p1", "p2", "p3", "q1", "q2", "q3"],
+      "settings": {
+        "color_scheme": "porcelain"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

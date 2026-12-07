@@ -1,0 +1,112 @@
+{%- if section.settings.enabled -%}
+  <div class="v-announcement color-{{ section.settings.color_scheme }}" role="region" aria-label="Store announcement">
+    <div class="v-announcement__inner">
+      {%- if section.settings.link != blank -%}
+        <a href="{{ section.settings.link }}" class="v-announcement__text">
+          <span class="v-announcement__desktop">{{ section.settings.text }}</span>
+          <span class="v-announcement__mobile">{{ section.settings.mobile_text | default: section.settings.text }}</span>
+        </a>
+      {%- else -%}
+        <p class="v-announcement__text">
+          <span class="v-announcement__desktop">{{ section.settings.text }}</span>
+          <span class="v-announcement__mobile">{{ section.settings.mobile_text | default: section.settings.text }}</span>
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .v-announcement {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    height: 36px;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .v-announcement__inner {
+    width: 100%;
+    max-width: var(--container-max);
+    display: flex;
+    justify-content: center;
+  }
+
+  .v-announcement__text {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-text);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .v-announcement__mobile {
+    display: none;
+  }
+
+  @media (max-width: 1439.98px) {
+    .v-announcement {
+      padding: 0 32px;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .v-announcement {
+      padding: 0 16px;
+    }
+
+    .v-announcement__desktop {
+      display: none;
+    }
+
+    .v-announcement__mobile {
+      display: inline;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "deep-espresso"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Desktop & tablet announcement",
+      "default": "COMPLIMENTARY SHIPPING OVER €150  ·  THE INTIMATE EDIT & NUIT DE CALAIS NOW AVAILABLE"
+    },
+    {
+      "type": "text",
+      "id": "mobile_text",
+      "label": "Mobile announcement",
+      "default": "COMPLIMENTARY SHIPPING OVER €150"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Optional link"
+    }
+  ]
+}
+{% endschema %}

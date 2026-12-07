@@ -1,0 +1,57 @@
+{% doc %}
+  Global slide-over Shopping Bag drawer powered by Shopify Ajax Cart API.
+  @example
+  {% render 'velisse-cart-drawer' %}
+{% enddoc %}
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | default: 150
+  assign threshold_cents = threshold | times: 100
+  assign progress_pct = cart.total_price | times: 100 | divided_by: threshold_cents
+  if progress_pct > 100
+    assign progress_pct = 100
+  endif
+-%}
+
+<velisse-cart-drawer class="v-cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'cart.general.title' | t }}">
+  <div class="v-cart-drawer__backdrop" data-drawer-close></div>
+  <div class="v-cart-drawer__panel">
+    <div class="v-cart-drawer__head">
+      <h2 class="v-cart-drawer__title">{{ 'cart.general.title' | t }}</h2>
+      <button type="button" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}" style="font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase;">
+        {{ 'header.close' | t }} ✕
+      </button>
+    </div>
+
+    <div class="v-cart-drawer__shipping">
+      <p class="v-cart-drawer__shipping-text" data-drawer-shipping-text>
+        {%- if cart.total_price >= threshold_cents -%}
+          ✓ COMPLIMENTARY EXPRESS SHIPPING UNLOCKED · CHAMPAGNE KEEPSAKE BOX INCLUDED
+        {%- else -%}
+          COMPLIMENTARY EXPRESS SHIPPING OVER €{{ threshold }} · KEEPSAKE BOX INCLUDED
+        {%- endif -%}
+      </p>
+      <div class="v-progress-track">
+        <div class="v-progress-bar" data-drawer-shipping-bar style="width: {{ progress_pct }}%;"></div>
+      </div>
+    </div>
+
+    <div class="v-cart-drawer__body" data-drawer-body>
+      {%- if cart.item_count == 0 -%}
+        <div style="padding: 40px 0; display: flex; flex-direction: column; gap: 16px;">
+          <p class="v-sub-title" style="font-size: 24px;">{{ 'cart.general.empty_title' | t }}</p>
+          <p class="v-body">{{ 'cart.general.empty_description' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="v-btn v-btn--primary">SHOP ALL SILHOUETTES</a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="v-cart-drawer__foot" data-drawer-footer {% if cart.item_count == 0 %}hidden{% endif %}>
+      <div style="display:flex; justify-content:space-between; align-items:baseline;">
+        <span class="v-label">{{ 'cart.general.subtotal' | t }}</span>
+        <span style="font-family:var(--font-display); font-size:26px;" data-drawer-subtotal>{{ cart.total_price | money_without_trailing_zeros }}</span>
+      </div>
+      <a href="/checkout" class="v-btn v-btn--primary v-btn--full">{{ 'cart.general.checkout' | t }}</a>
+      <a href="{{ routes.cart_url }}" class="v-btn v-btn--outline v-btn--full">{{ 'cart.general.view_bag' | t }}</a>
+    </div>
+  </div>
+</velisse-cart-drawer>

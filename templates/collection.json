@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "color_scheme": "porcelain",
+        "show_editorial_hero": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

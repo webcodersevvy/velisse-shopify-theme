@@ -1,0 +1,21 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value, shop: shop.name | default: shop.name }}</title>
+    {{ 'velisse-fonts.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'velisse-base.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ content_for_header }}
+  </head>
+  <body style="background: var(--v-porcelain); color: var(--v-espresso); padding: 64px 24px;">
+    <main style="max-width: 680px; margin: 0 auto; border: 1px solid var(--v-hairline); background: var(--v-champagne); padding: 48px; display: flex; flex-direction: column; gap: 24px; text-align: center;">
+      <p class="v-eyebrow" style="justify-content: center;">MAISON VÉLISSÉ · GIFT CARD</p>
+      <h1 class="v-page-title" style="font-size: 48px;">{{ shop.name }}</h1>
+      <p class="v-section-title" style="font-size: 40px;">{{ gift_card.balance | money_with_currency }}</p>
+      <p class="v-body" style="font-family: var(--font-mono); letter-spacing: 0.14em; color: var(--v-espresso);">{{ gift_card.code | format_code }}</p>
+      <a href="{{ shop.url }}" class="v-btn v-btn--espresso" style="align-self: center;">VISIT MAISON</a>
+    </main>
+  </body>
+</html>

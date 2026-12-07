@@ -1,0 +1,376 @@
+{%- liquid
+  assign show_editorial = false
+  if section.settings.show_editorial_hero and collection != blank and collection.handle != 'all'
+    assign show_editorial = true
+  endif
+  assign is_nuit = false
+  if collection.handle contains 'nuit'
+    assign is_nuit = true
+  endif
+-%}
+
+{%- if show_editorial -%}
+  <!-- Editorial Collection Detail Hero -->
+  <section class="v-section color-champagne">
+    <div class="v-container v-col-detail-hero">
+      <div class="v-col-detail-hero__copy" data-reveal>
+        <a href="{{ routes.collections_url }}" class="v-inline-link" style="align-self:flex-start; border-bottom:0;">
+          ← ALL COLLECTIONS
+        </a>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <p class="v-eyebrow">
+            {%- if collection.metafields.velisse.edition_label != blank -%}
+              {{ collection.metafields.velisse.edition_label.value }}
+            {%- elsif is_nuit -%}
+              NOCTURNAL HAUTE CORSETRY
+            {%- else -%}
+              DAYLIGHT SILK &amp; LACE
+            {%- endif -%}
+          </p>
+          <h1 class="v-page-title">{{ collection.title | default: 'The Intimate Edit' }}</h1>
+          <p class="v-editorial-italic" style="font-size:20px; color:var(--color-muted); margin:0;">
+            {%- if collection.metafields.velisse.subtitle != blank -%}
+              {{ collection.metafields.velisse.subtitle.value }}
+            {%- elsif is_nuit -%}
+              Sculptural antique Leavers lace, silk organza veiling, and candlelit poise.
+            {%- else -%}
+              Softness, sensuality, and everyday Parisian elegance.
+            {%- endif -%}
+          </p>
+          <div class="v-lead">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- elsif is_nuit -%}
+              An ultra-luxury nocturnal capsule exploring architectural corsetry without rigid bulk. Hand-cut French Calais lace meets translucent silk organza, silk-wrapped spiral boning, and custom brushed antique brass.
+            {%- else -%}
+              Our inaugural six-piece wardrobe crafted from Grade-6A 22-momme mulberry silk and delicate French lace—engineered to vanish beneath tailoring and feel weightless from morning light through dusk.
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="v-col-detail-hero__specs">
+          <p class="v-eyebrow" style="color:var(--v-espresso);">
+            {%- if collection.metafields.velisse.piece_count != blank -%}
+              {{ collection.metafields.velisse.piece_count.value }}
+            {%- elsif is_nuit -%}
+              04 COUTURE PIECES  ·  €240 – €340
+            {%- else -%}
+              06 SILHOUETTES  ·  €55 – €195
+            {%- endif -%}
+          </p>
+          <p class="v-caption">
+            {%- if collection.metafields.velisse.colour_story != blank -%}
+              {{ collection.metafields.velisse.colour_story.value }}
+            {%- elsif is_nuit -%}
+              Deep Espresso · Obsidian Noir · Champagne Veil · Muted Rose
+            {%- else -%}
+              Champagne · Porcelain Ivory · Muted Rose · Noir
+            {%- endif -%}
+          </p>
+        </div>
+      </div>
+
+      <div class="v-col-detail-hero__media" data-reveal style="--reveal-delay: 100ms;">
+        {%- assign fallback_col_img = 'velisse-col-01-intimate-edit.png' -%}
+        {%- if is_nuit -%}
+          {%- assign fallback_col_img = 'velisse-col-02-nuit-de-calais.png' -%}
+        {%- endif -%}
+        {% render 'velisse-image',
+          image: collection.image,
+          fallback_asset: fallback_col_img,
+          alt: collection.title,
+          class: 'v-col-detail-hero__img',
+          width: 1254,
+          height: 1254,
+          loading: 'eager',
+          fetchpriority: 'high'
+        %}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+<!-- Catalog / Collection Silhouettes Grid -->
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container">
+    {%- if show_editorial -%}
+      <div class="v-section-head">
+        <h2 class="v-section-title">Collection <em>Silhouettes</em></h2>
+        <a href="{{ routes.all_products_collection_url }}" class="v-inline-link">BROWSE FULL ARCHIVE →</a>
+      </div>
+    {%- else -%}
+      <div class="v-catalog-head" data-reveal>
+        <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h1 class="v-page-title">{{ collection.title | default: section.settings.heading }}</h1>
+        <p class="v-lead">
+          {%- if collection.description != blank -%}
+            {{ collection.description }}
+          {%- else -%}
+            {{ section.settings.subtitle }}
+          {%- endif -%}
+        </p>
+      </div>
+    {%- endif -%}
+
+    <velisse-catalog-filter>
+      {%- unless show_editorial -%}
+        <div class="v-catalog-filters">
+          <div class="v-catalog-filters__row" role="group" aria-label="Filter by collection">
+            <button type="button" class="v-filter-tab is-active" aria-pressed="true" data-filter-edition="all">ALL EDITIONS (10)</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-edition="intimate-edit">THE INTIMATE EDIT (6)</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-edition="nuit-de-calais">NUIT DE CALAIS (4)</button>
+          </div>
+          <div class="v-catalog-filters__row" role="group" aria-label="Filter by silhouette">
+            <button type="button" class="v-filter-tab is-active" aria-pressed="true" data-filter-category="all">ALL LINGERIE (10)</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="bras">BRAS</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="briefs">BRIEFS</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="sets">SETS</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="bodysuits">BODYSUITS</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="silk-essentials">SILK ESSENTIALS</button>
+          </div>
+        </div>
+      {%- endunless -%}
+
+      {%- paginate collection.products by 24 -%}
+        <div class="v-grid-3">
+          {%- if collection != blank and collection.products_count > 0 -%}
+            {%- for product in collection.products -%}
+              {%- liquid
+                assign p_ed = 'intimate-edit'
+                if product.tags contains 'nuit-de-calais' or product.metafields.velisse.collection_slug.value == 'nuit-de-calais'
+                  assign p_ed = 'nuit-de-calais'
+                endif
+                assign p_cat = product.type | handleize
+                if p_cat contains 'bra'
+                  assign p_cat = 'bras'
+                elsif p_cat contains 'brief'
+                  assign p_cat = 'briefs'
+                elsif p_cat contains 'set' or p_cat contains 'basque'
+                  assign p_cat = 'sets'
+                elsif p_cat contains 'bodysuit' or p_cat contains 'corset'
+                  assign p_cat = 'bodysuits'
+                else
+                  assign p_cat = 'silk-essentials'
+                endif
+                assign delay = forloop.index0 | modulo: 3 | times: 60
+              -%}
+              {% render 'velisse-product-card',
+                product: product,
+                index: forloop.index,
+                edition_key: p_ed,
+                category_key: p_cat,
+                reveal_delay: delay
+              %}
+            {%- endfor -%}
+          {%- else -%}
+            {%- unless is_nuit -%}
+              {% render 'velisse-product-card', index: 1, fallback_title: 'The Élise Bra', fallback_type: 'Silk Bralette', fallback_price: '€95', fallback_asset: 'velisse-prod-01-elise-bra.png', fallback_url: '/products/the-elise-bra', swatch_1: '#E9DFD2', swatch_2: '#302522', edition_key: 'intimate-edit', category_key: 'bras', reveal_delay: 0 %}
+              {% render 'velisse-product-card', index: 2, fallback_title: 'The Élise Brief', fallback_type: 'Silk Brief', fallback_price: '€55', fallback_asset: 'velisse-prod-02-elise-brief.png', fallback_url: '/products/the-elise-brief', swatch_1: '#E9DFD2', swatch_2: '#302522', edition_key: 'intimate-edit', category_key: 'briefs', reveal_delay: 60 %}
+              {% render 'velisse-product-card', index: 3, fallback_title: 'The Amara Set', fallback_type: 'Silk Lingerie Set', fallback_price: '€145', fallback_asset: 'velisse-prod-03-amara-set.png', fallback_url: '/products/the-amara-set', swatch_1: '#E9DFD2', swatch_2: '#C9A6A1', edition_key: 'intimate-edit', category_key: 'sets', reveal_delay: 120 %}
+              {% render 'velisse-product-card', index: 4, fallback_title: 'The Noëlle Bodysuit', fallback_type: 'Lace Bodysuit', fallback_price: '€165', fallback_asset: 'velisse-prod-04-noelle-bodysuit.png', fallback_url: '/products/the-noelle-bodysuit', swatch_1: '#FAF8F5', swatch_2: '#302522', edition_key: 'intimate-edit', category_key: 'bodysuits', reveal_delay: 0 %}
+              {% render 'velisse-product-card', index: 5, fallback_title: 'The Séraphine Slip', fallback_type: 'Silk Slip Dress', fallback_price: '€185', fallback_asset: 'velisse-prod-05-seraphine-slip.png', fallback_url: '/products/the-seraphine-slip', swatch_1: '#E9DFD2', swatch_2: '#C9A6A1', edition_key: 'intimate-edit', category_key: 'silk-essentials', reveal_delay: 60 %}
+              {% render 'velisse-product-card', index: 6, fallback_title: 'The Camille Robe', fallback_type: 'Silk Robe', fallback_price: '€195', fallback_asset: 'velisse-prod-06-camille-robe.png', fallback_url: '/products/the-camille-robe', swatch_1: '#FAF8F5', swatch_2: '#E9DFD2', edition_key: 'intimate-edit', category_key: 'silk-essentials', reveal_delay: 120 %}
+            {%- endunless -%}
+            {%- if show_editorial == false or is_nuit -%}
+              {% render 'velisse-product-card', index: 7, fallback_title: 'The Céleste Corset', fallback_type: 'Sculpted Silk & Lace Corset', fallback_price: '€295', fallback_asset: 'velisse-prod-07-celeste-corset.png', fallback_url: '/products/the-celeste-corset', swatch_1: '#302522', swatch_2: '#E9DFD2', edition_key: 'nuit-de-calais', category_key: 'bodysuits', reveal_delay: 0 %}
+              {% render 'velisse-product-card', index: 8, fallback_title: 'The Margaux Basque', fallback_type: 'Sheer Calais Lace Basque', fallback_price: '€265', fallback_asset: 'velisse-prod-08-margaux-basque.png', fallback_url: '/products/the-margaux-basque', swatch_1: '#1C1517', swatch_2: '#C9A6A1', edition_key: 'nuit-de-calais', category_key: 'sets', reveal_delay: 60 %}
+              {% render 'velisse-product-card', index: 9, fallback_title: 'The Isolde Chemise', fallback_type: 'Silk Organza & Lace Chemise', fallback_price: '€240', fallback_asset: 'velisse-prod-09-isolde-chemise.png', fallback_url: '/products/the-isolde-chemise', swatch_1: '#302522', swatch_2: '#FAF8F5', edition_key: 'nuit-de-calais', category_key: 'silk-essentials', reveal_delay: 120 %}
+              {% render 'velisse-product-card', index: 10, fallback_title: 'The Aurelia Peignoir', fallback_type: 'Floor-Length Silk Chiffon Peignoir', fallback_price: '€340', fallback_asset: 'velisse-prod-10-aurelia-peignoir.png', fallback_url: '/products/the-aurelia-peignoir', swatch_1: '#E9DFD2', swatch_2: '#302522', edition_key: 'nuit-de-calais', category_key: 'silk-essentials', reveal_delay: 0 %}
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+
+        <div class="v-catalog-empty" data-filter-empty hidden>
+          <p class="v-sub-title">{{ 'collections.general.no_matches' | t }}</p>
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <div class="v-pagination">
+            {{ paginate | default_pagination }}
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </velisse-catalog-filter>
+  </div>
+</section>
+
+{%- if show_editorial -%}
+  <section class="v-section color-champagne">
+    <div class="v-container v-col-detail-craft">
+      <div class="v-col-detail-craft__media" data-reveal>
+        {%- assign macro_fallback = 'velisse-journal-01-bias-silk.jpg' -%}
+        {%- if is_nuit -%}
+          {%- assign macro_fallback = 'velisse-detail-calais-lace-macro.png' -%}
+        {%- endif -%}
+        {% render 'velisse-image',
+          image: section.settings.craft_image,
+          fallback_asset: macro_fallback,
+          alt: 'Atelier textile detail',
+          class: 'v-col-detail-craft__img',
+          width: 1200,
+          height: 1600
+        %}
+      </div>
+      <div class="v-col-detail-craft__copy" data-reveal style="--reveal-delay: 100ms;">
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <p class="v-eyebrow">ATELIER SAVOIR-FAIRE NOTE</p>
+          <blockquote class="v-editorial-italic" style="font-size: clamp(24px, 2.4vw, 32px); line-height:1.25; margin:0; color:var(--v-espresso);">
+            {%- if collection.metafields.velisse.atelier_note != blank -%}
+              {{ collection.metafields.velisse.atelier_note.value }}
+            {%- elsif is_nuit -%}
+              Woven on nineteenth-century cast-iron Leavers looms in Calais-Caudry, each piece in Nuit de Calais is produced in numbered batches of fifty for collectors of intimate couture.
+            {%- else -%}
+              Every silhouette in The Intimate Edit is cut on the true 45-degree bias and finished with enclosed French seams so nothing raw meets the skin.
+            {%- endif -%}
+          </blockquote>
+        </div>
+        <div>
+          <a href="/pages/size-guide" class="v-btn v-btn--espresso">DEDICATED BRA SIZE GUIDE</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .v-catalog-head {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 24px;
+  }
+
+  .v-catalog-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+
+  .v-catalog-filters__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .v-catalog-empty {
+    background-color: var(--v-champagne);
+    padding: 64px 32px;
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  .v-col-detail-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .v-col-detail-hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .v-col-detail-hero__specs {
+    padding: 18px 0;
+    border-top: 1px solid var(--v-hairline);
+    border-bottom: 1px solid var(--v-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .v-col-detail-hero__media {
+    height: 500px;
+    overflow: hidden;
+  }
+
+  .v-col-detail-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .v-col-detail-craft {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .v-col-detail-craft__media {
+    height: 440px;
+    overflow: hidden;
+  }
+
+  .v-col-detail-craft__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .v-col-detail-craft__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  @media (max-width: 1023.98px) {
+    .v-col-detail-hero,
+    .v-col-detail-craft {
+      grid-template-columns: 1fr;
+    }
+
+    .v-col-detail-hero__media,
+    .v-col-detail-craft__media {
+      height: 380px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection catalog",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_editorial_hero",
+      "label": "Show editorial hero & craft note on named collections",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Catalog eyebrow",
+      "default": "VÉLISSÉ  ·  ALL LINGERIE & SILK ESSENTIALS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Catalog heading fallback",
+      "default": "Shop All Lingerie"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Catalog subtitle fallback",
+      "default": "Ten curated silhouettes across Collection 01 (The Intimate Edit) and Collection 02 (Nuit de Calais). Filter by collection or silhouette below."
+    },
+    {
+      "type": "image_picker",
+      "id": "craft_image",
+      "label": "Optional craft note image"
+    }
+  ]
+}
+{% endschema %}

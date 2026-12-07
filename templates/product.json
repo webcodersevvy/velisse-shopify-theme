@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "color_scheme": "porcelain",
+        "show_dynamic_checkout": true
+      }
+    },
+    "complete-the-look": {
+      "type": "complete-the-look",
+      "settings": {
+        "color_scheme": "champagne"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "complete-the-look"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-document",
+      "blocks": {
+        "c1": {
+          "type": "clause",
+          "settings": {
+            "title": "01. House Overview & Applicability",
+            "body": "<p>By accessing this website, you agree to be bound by these Terms &amp; Conditions. All references to VÉLISSÉ, “the Maison,” or “our atelier” refer to the VÉLISSÉ Luxury Lingerie storefront.</p>"
+          }
+        },
+        "c2": {
+          "type": "clause",
+          "settings": {
+            "title": "02. Product Descriptions, Fabrics & Indicative Pricing",
+            "body": "<p>We take extraordinary care to describe silk weights (22-momme), Calais lace compositions, and colourways accurately. All prices shown are subject to applicable regional taxes and updates.</p>"
+          }
+        },
+        "c3": {
+          "type": "clause",
+          "settings": {
+            "title": "03. Sizing & Fit Guidance",
+            "body": "<p>Our Dedicated Bra Size Guide (30B–36DD) and Apparel Scale (XS–XL) serve as careful measurement benchmarks. Subtle variance can occur naturally between bias-cut silk and floral lace silhouettes.</p>"
+          }
+        },
+        "c4": {
+          "type": "clause",
+          "settings": {
+            "title": "04. Intellectual Property",
+            "body": "<p>All typography choreography, custom VÉLISSÉ wordmark lockups, editorial copy, layout architecture, and Brand Toolkit design systems remain protected creative work.</p>"
+          }
+        },
+        "c5": {
+          "type": "clause",
+          "settings": {
+            "title": "05. Privacy & Communications",
+            "body": "<p>Information submitted via our Atelier Dispatch newsletter or Client Care inquiry forms is treated with strict confidentiality and never sold to third-party brokers.</p>"
+          }
+        }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5"],
+      "settings": {
+        "color_scheme": "porcelain",
+        "eyebrow": "LEGAL & GOVERNANCE  ·  UPDATED NOVEMBER 2026",
+        "heading": "Terms &amp; <em>Conditions.</em>",
+        "intro": "These terms outline the governing conditions for browsing the VÉLISSÉ digital flagship, reviewing product specifications, and engaging with our luxury e-commerce storefront."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

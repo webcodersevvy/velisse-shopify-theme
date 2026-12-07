@@ -1,0 +1,154 @@
+<section class="v-section color-{{ section.settings.color_scheme }}">
+  <div class="v-container">
+    <div class="v-journal-head" data-reveal>
+      <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="v-page-title">{{ blog.title | default: section.settings.heading }}</h1>
+    </div>
+
+    {%- paginate blog.articles by 12 -%}
+      <div class="v-grid-3">
+        {%- if blog != blank and blog.articles_count > 0 -%}
+          {%- for article in blog.articles -%}
+            {%- assign delay = forloop.index0 | modulo: 3 | times: 70 -%}
+            <article class="v-journal-card" data-reveal style="--reveal-delay: {{ delay }}ms;">
+              <a href="{{ article.url }}" class="v-journal-card__link">
+                <div class="v-journal-card__media">
+                  {% render 'velisse-image',
+                    image: article.image,
+                    fallback_asset: 'velisse-journal-01-bias-silk.jpg',
+                    alt: article.title,
+                    class: 'v-journal-card__img',
+                    width: 1200,
+                    height: 1600
+                  %}
+                </div>
+                <div class="v-journal-card__meta">
+                  <p class="v-eyebrow">{{ article.metafields.velisse.issue.value | default: article.tags.first | default: 'ESSAY' }}</p>
+                  <h2 class="v-journal-card__title">{{ article.title }}</h2>
+                  <p class="v-body">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
+                </div>
+              </a>
+            </article>
+          {%- endfor -%}
+        {%- else -%}
+          <article class="v-journal-card" data-reveal>
+            <a href="{{ blogs['journal'].url | default: '/blogs/journal' }}" class="v-journal-card__link">
+              <div class="v-journal-card__media">
+                {% render 'velisse-image', fallback_asset: 'velisse-journal-01-bias-silk.jpg', alt: 'The Quiet Architecture of Bias-Cut Silk', class: 'v-journal-card__img', width: 1200, height: 1600 %}
+              </div>
+              <div class="v-journal-card__meta">
+                <p class="v-eyebrow">ESSAY 01 · MATERIAL</p>
+                <h2 class="v-journal-card__title">The Quiet Architecture of Bias-Cut Silk</h2>
+                <p class="v-body">Why cutting 22-momme mulberry silk at a 45-degree angle transforms flat yardage into fluid, weightless contour.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="v-journal-card" data-reveal style="--reveal-delay: 70ms;">
+            <a href="{{ blogs['journal'].url | default: '/blogs/journal' }}" class="v-journal-card__link">
+              <div class="v-journal-card__media">
+                {% render 'velisse-image', fallback_asset: 'velisse-journal-02-calais-lace.jpg', alt: 'Notes from Calais: Antique Looms & Modern Restraint', class: 'v-journal-card__img', width: 1200, height: 1800 %}
+              </div>
+              <div class="v-journal-card__meta">
+                <p class="v-eyebrow">ESSAY 02 · SAVOIR-FAIRE</p>
+                <h2 class="v-journal-card__title">Notes from Calais: Antique Looms &amp; Modern Restraint</h2>
+                <p class="v-body">Inside the heritage lace mills of northern France where Leavers looms still weave botanical motifs thread by gossamer thread.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="v-journal-card" data-reveal style="--reveal-delay: 140ms;">
+            <a href="{{ blogs['journal'].url | default: '/blogs/journal' }}" class="v-journal-card__link">
+              <div class="v-journal-card__media">
+                {% render 'velisse-image', fallback_asset: 'velisse-journal-03-morning-ritual.jpg', alt: 'Elegance Begins Beneath: The Private Morning Ritual', class: 'v-journal-card__img', width: 1200, height: 2133 %}
+              </div>
+              <div class="v-journal-card__meta">
+                <p class="v-eyebrow">ESSAY 03 · PHILOSOPHY</p>
+                <h2 class="v-journal-card__title">Elegance Begins Beneath: The Private Morning Ritual</h2>
+                <p class="v-body">On dressing for your own stillness before the day begins, and why the unseen layer quietly shapes composure.</p>
+              </div>
+            </a>
+          </article>
+        {%- endif -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <div class="v-pagination">{{ paginate | default_pagination }}</div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .v-journal-head {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 48px;
+  }
+
+  .v-journal-card__link {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .v-journal-card__media {
+    height: 400px;
+    overflow: hidden;
+  }
+
+  .v-journal-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-atelier);
+  }
+
+  .v-journal-card:hover .v-journal-card__img {
+    transform: scale(1.03);
+  }
+
+  .v-journal-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .v-journal-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Journal index",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "NOTES ON SILK, LACE & STILLNESS"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading fallback",
+      "default": "The <em>Journal</em>"
+    }
+  ]
+}
+{% endschema %}

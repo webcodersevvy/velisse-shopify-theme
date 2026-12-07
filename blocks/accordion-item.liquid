@@ -1,0 +1,49 @@
+{% doc %}
+  Renders a VÉLISSÉ / Accordion Item using semantic <details> and <summary> elements.
+  @example
+  {% content_for 'block', type: 'accordion-item', id: 'faq-1' %}
+{% enddoc %}
+<details
+  class="v-accordion-item"
+  {% if block.settings.open_by_default %}open{% endif %}
+  {{ block.shopify_attributes }}
+>
+  <summary class="v-accordion-item__trigger">
+    <span>{{ block.settings.question }}</span>
+    <span class="v-accordion-item__icon" aria-hidden="true"></span>
+  </summary>
+  <div class="v-accordion-item__body">
+    {{ block.settings.answer }}
+  </div>
+</details>
+
+{% schema %}
+{
+  "name": "Accordion item",
+  "settings": [
+    {
+      "type": "text",
+      "id": "question",
+      "label": "Question / Title",
+      "default": "Fit & Construction"
+    },
+    {
+      "type": "richtext",
+      "id": "answer",
+      "label": "Answer / Details",
+      "default": "<p>Cut on the true bias with enclosed French seams for seamless comfort.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_by_default",
+      "label": "Open by default",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Accordion item"
+    }
+  ]
+}
+{% endschema %}
