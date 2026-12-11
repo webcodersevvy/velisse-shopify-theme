@@ -40,7 +40,9 @@
         "color_scheme": "porcelain",
         "eyebrow": "CONCEPT PROJECT  ·  PORTFOLIO & AI CONTENT NOTICE",
         "heading": "Project &amp; AI <em>Disclaimer.</em>",
-        "intro": "VÉLISSÉ is a fictional, non-commercial luxury lingerie concept brand created strictly for UI/UX design, brand identity, and Shopify e-commerce portfolio demonstration as Project 11 of the Women-Oriented Luxury Concept Brand Series by Millé Studio."
+        "intro": "VÉLISSÉ is a fictional, non-commercial luxury lingerie concept brand created strictly for UI/UX design, brand identity, and Shopify e-commerce portfolio demonstration as Project 11 of the Women-Oriented Luxury Concept Brand Series by Millé Studio.",
+        "intro_alignment": "left",
+        "body_alignment": "justify"
       }
     }
   },

@@ -1,6 +1,6 @@
 <!-- Deep Espresso Header -->
 <section class="v-section color-deep-espresso">
-  <div class="v-container" style="display:flex; flex-direction:column; gap:20px;" data-reveal>
+  <div class="v-container v-care-hero" style="display:flex; flex-direction:column; gap:20px;" data-reveal>
     <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
     <h1 class="v-page-title">{{ section.settings.heading }}</h1>
     <p class="v-lead">{{ section.settings.subtitle }}</p>
@@ -54,6 +54,12 @@
 
 {% stylesheet %}
   /* Mobile-first 390px default */
+  .v-care-hero .v-lead,
+  .v-care-card .v-body,
+  .v-layering-card .v-body {
+    text-align: justify;
+  }
+
   .v-care-card {
     background-color: var(--v-champagne);
     border: 1px solid var(--v-hairline);

@@ -40,7 +40,9 @@
         "color_scheme": "porcelain",
         "eyebrow": "RETURNS & EXCHANGES  ·  HYGIENE & FIT ASSURANCE",
         "heading": "Returns &amp; <em>Exchanges.</em>",
-        "intro": "Because intimate fit is deeply personal, VÉLISSÉ offers complimentary bra size exchanges and unhurried 21-day returns across Europe and North America."
+        "intro": "Because intimate fit is deeply personal, VÉLISSÉ offers complimentary bra size exchanges and unhurried 21-day returns across Europe and North America.",
+        "intro_alignment": "left",
+        "body_alignment": "justify"
       }
     }
   },

@@ -44,7 +44,9 @@
         "color_scheme": "porcelain",
         "eyebrow": "LEGAL & GOVERNANCE  ·  UPDATED NOVEMBER 2026",
         "heading": "Terms &amp; <em>Conditions.</em>",
-        "intro": "These terms outline the governing conditions for browsing the VÉLISSÉ digital flagship, reviewing product specifications, and engaging with our luxury e-commerce storefront."
+        "intro": "These terms outline the governing conditions for browsing the VÉLISSÉ digital flagship, reviewing product specifications, and engaging with our luxury e-commerce storefront.",
+        "intro_alignment": "justify",
+        "body_alignment": "justify"
       }
     }
   },

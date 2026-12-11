@@ -1,6 +1,6 @@
 <section class="v-section color-{{ section.settings.color_scheme }}">
   <div class="v-container" style="display:flex; flex-direction:column; gap:48px;">
-    <div style="display:flex; flex-direction:column; gap:20px; padding-bottom:20px; border-bottom:1px solid var(--color-border);" data-reveal>
+    <div class="v-size-head" style="display:flex; flex-direction:column; gap:20px; padding-bottom:20px; border-bottom:1px solid var(--color-border);" data-reveal>
       <p class="v-eyebrow">{{ section.settings.eyebrow }}</p>
       <h1 class="v-page-title">{{ section.settings.heading }}</h1>
       <p class="v-lead">{{ section.settings.subtitle }}</p>
@@ -114,6 +114,11 @@
 
 {% stylesheet %}
   /* Mobile-first 390px default */
+  .v-size-head .v-lead,
+  .v-size-step .v-body {
+    text-align: justify;
+  }
+
   .v-size-step {
     background-color: var(--v-champagne);
     border: 1px solid var(--v-hairline);
@@ -143,6 +148,20 @@
     border-bottom: 1px solid var(--v-hairline);
     font-size: 0.8125rem;
     color: var(--v-cocoa);
+  }
+
+  .v-table th:nth-child(2),
+  .v-table td:nth-child(2),
+  .v-table th:nth-child(3),
+  .v-table td:nth-child(3),
+  .v-table th:nth-child(4),
+  .v-table td:nth-child(4) {
+    text-align: center;
+  }
+
+  .v-table th:last-child,
+  .v-table td:last-child {
+    text-align: right;
   }
 
   .v-table th {

@@ -40,7 +40,9 @@
         "color_scheme": "porcelain",
         "eyebrow": "SHIPPING & DELIVERY  ·  EUROPE & NORTH AMERICA",
         "heading": "Shipping &amp; <em>Delivery.</em>",
-        "intro": "Every VÉLISSÉ parcel is prepared by hand in our Paris fulfilment studio, wrapped in acid-free Porcelain monogram tissue inside a Champagne rigid keepsake box, and sealed within a discreet unbranded outer mailer."
+        "intro": "Every VÉLISSÉ parcel is prepared by hand in our Paris fulfilment studio, wrapped in acid-free Porcelain monogram tissue inside a Champagne rigid keepsake box, and sealed within a discreet unbranded outer mailer.",
+        "intro_alignment": "justify",
+        "body_alignment": "left"
       }
     }
   },
