@@ -22,7 +22,9 @@
           <div class="v-opening__hairline" aria-hidden="true"></div>
           <p class="v-opening__meta">{{ section.settings.anchor_meta }}</p>
         </div>
-        <p class="v-opening__word-italic" data-reveal style="--reveal-delay: 160ms;">{{ section.settings.headline_italic }}</p>
+        <p class="v-opening__word-italic" data-reveal style="--reveal-delay: 160ms;">
+          {{ section.settings.headline_italic }}
+        </p>
       </div>
     </div>
 
@@ -34,13 +36,21 @@
           <p class="v-eyebrow">{{ section.settings.index_label }}</p>
 
           <div class="v-opening__editions">
-            <a href="{{ collections['the-intimate-edit'].url | default: section.settings.edition_1_link | default: routes.collections_url }}" class="v-opening__edition-link">
+            <a
+              href="{{ collections['the-intimate-edit'].url | default: section.settings.edition_1_link | default: routes.collections_url }}"
+              class="v-opening__edition-link"
+            >
               <span class="v-opening__edition-eyebrow">{{ section.settings.edition_1_meta }}</span>
               <span class="v-opening__edition-title">{{ section.settings.edition_1_title }} →</span>
             </a>
-            <a href="{{ collections['nuit-de-calais'].url | default: section.settings.edition_2_link | default: routes.collections_url }}" class="v-opening__edition-link v-opening__edition-link--bordered">
+            <a
+              href="{{ collections['nuit-de-calais'].url | default: section.settings.edition_2_link | default: routes.collections_url }}"
+              class="v-opening__edition-link v-opening__edition-link--bordered"
+            >
               <span class="v-opening__edition-eyebrow">{{ section.settings.edition_2_meta }}</span>
-              <span class="v-opening__edition-title"><em>{{ section.settings.edition_2_title }}</em> →</span>
+              <span class="v-opening__edition-title"
+                ><em>{{ section.settings.edition_2_title }}</em> →</span
+              >
             </a>
           </div>
 
@@ -48,10 +58,16 @@
         </div>
 
         <div class="v-opening__ctas">
-          <a href="{{ section.settings.cta_1_link | default: routes.all_products_collection_url }}" class="v-btn v-btn--espresso v-btn--full">
+          <a
+            href="{{ section.settings.cta_1_link | default: routes.all_products_collection_url }}"
+            class="v-btn v-btn--espresso v-btn--full"
+          >
             {{ section.settings.cta_1_label }}
           </a>
-          <a href="{{ section.settings.cta_2_link | default: '/pages/philosophy' }}" class="v-btn v-btn--outline v-btn--full">
+          <a
+            href="{{ section.settings.cta_2_link | default: '/pages/philosophy' }}"
+            class="v-btn v-btn--outline v-btn--full"
+          >
             {{ section.settings.cta_2_label }}
           </a>
         </div>
@@ -78,13 +94,20 @@
           fetchpriority: 'high'
         %}
         <div class="v-opening__flagship-overlay">
-          <h2 class="v-opening__flagship-title">{{ flagship_product.title | default: section.settings.flagship_title }}</h2>
+          <h2 class="v-opening__flagship-title">
+            {{ flagship_product.title | default: section.settings.flagship_title }}
+          </h2>
           <p class="v-opening__flagship-spec">{{ section.settings.flagship_spec }}</p>
         </div>
       </a>
 
       <!-- Right: Nocturnal Capsule Plinth -->
-      <a href="{{ collections['nuit-de-calais'].url | default: section.settings.capsule_link | default: routes.collections_url }}" class="v-opening__plinth" data-reveal style="--reveal-delay: 160ms;">
+      <a
+        href="{{ collections['nuit-de-calais'].url | default: section.settings.capsule_link | default: routes.collections_url }}"
+        class="v-opening__plinth"
+        data-reveal
+        style="--reveal-delay: 160ms;"
+      >
         <div class="v-opening__plinth-media">
           {% render 'velisse-image',
             image: section.settings.capsule_image,
@@ -300,6 +323,8 @@
     aspect-ratio: 4 / 5;
     min-height: 460px;
     overflow: hidden;
+    width: 100%;
+    max-width: 100%;
     display: flex;
     align-items: flex-end;
     padding: 24px 16px;
