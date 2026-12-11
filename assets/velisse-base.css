@@ -690,6 +690,7 @@ button {
   font-family: var(--font-body);
   font-size: 0.875rem;
   line-height: 1.65;
+  text-align: justify;
   color: var(--color-muted);
   animation: v-fade-down 0.3s var(--ease-atelier);
 }

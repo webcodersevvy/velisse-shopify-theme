@@ -69,6 +69,10 @@
     gap: 12px;
   }
 
+  .v-philosophy-band__pillar .v-body {
+    text-align: justify;
+  }
+
   .v-philosophy-band__pillar-title {
     margin: 0;
     font-family: var(--font-display);
@@ -79,17 +83,11 @@
 
   @media (min-width: 810px) {
     .v-philosophy-band {
-      align-items: center;
       gap: 64px;
     }
 
     .v-philosophy-band__top {
-      align-items: center;
       gap: 48px;
-    }
-
-    .v-philosophy-band__quote {
-      text-align: center;
     }
 
     .v-philosophy-band__pillars {
@@ -99,7 +97,16 @@
 
   @media (min-width: 1200px) {
     .v-philosophy-band {
+      align-items: center;
       gap: 80px;
+    }
+
+    .v-philosophy-band__top {
+      align-items: center;
+    }
+
+    .v-philosophy-band__quote {
+      text-align: center;
     }
 
     .v-philosophy-band__pillars {

@@ -1,6 +1,6 @@
 <!-- Philosophy Hero -->
 <section class="v-section color-porcelain">
-  <div class="v-container" style="display:flex; flex-direction:column; gap:20px;" data-reveal>
+  <div class="v-container v-philosophy-hero" style="display:flex; flex-direction:column; gap:20px;" data-reveal>
     <p class="v-eyebrow">{{ section.settings.hero_eyebrow }}</p>
     <h1 class="v-page-title">{{ section.settings.hero_heading }}</h1>
     <p class="v-lead">{{ section.settings.hero_lead }}</p>
@@ -57,6 +57,10 @@
 
 {% stylesheet %}
   /* Mobile-first 390px default */
+  .v-philosophy-hero .v-lead {
+    text-align: justify;
+  }
+
   .v-pillars-table {
     border-top: 1px solid var(--v-hairline);
   }
