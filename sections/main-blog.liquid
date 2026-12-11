@@ -80,13 +80,14 @@
 </section>
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-journal-head {
     display: flex;
     flex-direction: column;
     gap: 20px;
     padding-bottom: 24px;
     border-bottom: 1px solid var(--color-border);
-    margin-bottom: 48px;
+    margin-bottom: 32px;
   }
 
   .v-journal-card__link {
@@ -96,7 +97,7 @@
   }
 
   .v-journal-card__media {
-    height: 400px;
+    height: 320px;
     overflow: hidden;
   }
 
@@ -120,10 +121,26 @@
   .v-journal-card__title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
     font-weight: 400;
     line-height: 1.2;
     color: var(--color-text);
+  }
+
+  @media (min-width: 810px) {
+    .v-journal-head {
+      margin-bottom: 48px;
+    }
+
+    .v-journal-card__media {
+      height: 360px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .v-journal-card__media {
+      height: 400px;
+    }
   }
 {% endstylesheet %}
 

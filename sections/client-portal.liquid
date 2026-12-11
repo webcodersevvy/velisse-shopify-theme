@@ -20,17 +20,17 @@
       <div class="v-grid-3" style="gap:20px;" data-reveal>
         <div class="v-portal-card color-champagne">
           <p class="v-eyebrow" style="font-weight:600;">SAVED FIT PROFILE</p>
-          <p class="v-sub-title" style="font-size:28px;">{{ customer.metafields.velisse.fit_profile.value | default: '32C  ·  Size S' }}</p>
+          <p class="v-sub-title" style="font-size: clamp(1.375rem, 2.2vw, 1.75rem);">{{ customer.metafields.velisse.fit_profile.value | default: '32C  ·  Size S' }}</p>
           <p class="v-caption">Calibrated for bias-cut silk bralettes &amp; mid-rise briefs.</p>
         </div>
         <div class="v-portal-card color-soft-blush">
           <p class="v-eyebrow" style="font-weight:600;">RECENT DISPATCHES</p>
-          <p class="v-sub-title" style="font-size:28px;">{% if order_count < 10 %}0{% endif %}{{ order_count }} Orders</p>
+          <p class="v-sub-title" style="font-size: clamp(1.375rem, 2.2vw, 1.75rem);">{% if order_count < 10 %}0{% endif %}{{ order_count }} Orders</p>
           <p class="v-caption">Latest parcel #VL-2026-1052 in express transit to Paris.</p>
         </div>
         <div class="v-portal-card color-champagne">
           <p class="v-eyebrow" style="font-weight:600;">ATELIER PRIVILEGE</p>
-          <p class="v-sub-title" style="font-size:28px;">Complimentary</p>
+          <p class="v-sub-title" style="font-size: clamp(1.375rem, 2.2vw, 1.75rem);">Complimentary</p>
           <p class="v-caption">Express courier &amp; handwritten silk-care stationery on every €150+ order.</p>
         </div>
       </div>
@@ -41,7 +41,7 @@
             <p class="v-eyebrow" style="font-weight:600;">LATEST DISPATCH  ·  #VL-2026-1052</p>
             <span class="v-eyebrow" style="color:var(--v-espresso);">IN TRANSIT</span>
           </div>
-          <p class="v-sub-title" style="font-size:22px;">
+          <p class="v-sub-title" style="font-size: clamp(1.25rem, 1.8vw, 1.375rem);">
             {%- if customer and customer.orders.size > 0 -%}
               {%- assign last_order = customer.orders.first -%}
               Order {{ last_order.name }} · {{ last_order.total_price | money_without_trailing_zeros }}
@@ -57,7 +57,7 @@
 
         <div class="v-portal-card color-soft-blush">
           <p class="v-eyebrow" style="font-weight:600;">DEFAULT SHIPPING ADDRESS</p>
-          <p class="v-sub-title" style="font-size:22px;">{{ full_name }}</p>
+          <p class="v-sub-title" style="font-size: clamp(1.25rem, 1.8vw, 1.375rem);">{{ full_name }}</p>
           {%- if customer and customer.default_address -%}
             <p class="v-caption">{{ customer.default_address | format_address }}</p>
           {%- else -%}
@@ -86,10 +86,10 @@
                 <span class="v-eyebrow" style="color:var(--v-espresso);">{{ order.fulfillment_status_label | upcase }}</span>
               </div>
               <div style="display:flex; justify-content:space-between; gap:16px; align-items:baseline;">
-                <p class="v-sub-title" style="font-size:20px;">
+                <p class="v-sub-title" style="font-size: clamp(1.125rem, 1.5vw, 1.25rem);">
                   {%- for line in order.line_items -%}{{ line.title }}{% unless forloop.last %} + {% endunless %}{%- endfor -%}
                 </p>
-                <span style="font-size:16px; font-weight:500;">{{ order.total_price | money_without_trailing_zeros }}</span>
+                <span style="font-size: 1rem; font-weight: 500;">{{ order.total_price | money_without_trailing_zeros }}</span>
               </div>
             </div>
           {%- endfor -%}
@@ -100,8 +100,8 @@
               <span class="v-eyebrow" style="color:var(--v-espresso);">IN TRANSIT · EXPRESS COURIER</span>
             </div>
             <div style="display:flex; justify-content:space-between; gap:16px; align-items:baseline;">
-              <p class="v-sub-title" style="font-size:20px;">The Élise Bra (Champagne · 32C) + The Séraphine Slip (Champagne · S)</p>
-              <span style="font-size:16px; font-weight:500;">€280</span>
+              <p class="v-sub-title" style="font-size: clamp(1.125rem, 1.5vw, 1.25rem);">The Élise Bra (Champagne · 32C) + The Séraphine Slip (Champagne · S)</p>
+              <span style="font-size: 1rem; font-weight: 500;">€280</span>
             </div>
             <p class="v-caption">Tracking Reference: VL-EU-884120 · Champagne Keepsake Box · Complimentary Shipping</p>
           </div>
@@ -112,8 +112,8 @@
               <span class="v-eyebrow">DELIVERED · SIGNED IN PARIS</span>
             </div>
             <div style="display:flex; justify-content:space-between; gap:16px; align-items:baseline;">
-              <p class="v-sub-title" style="font-size:20px;">The Amara Set (Muted Rose · 32C / S)</p>
-              <span style="font-size:16px; font-weight:500;">€145</span>
+              <p class="v-sub-title" style="font-size: clamp(1.125rem, 1.5vw, 1.25rem);">The Amara Set (Muted Rose · 32C / S)</p>
+              <span style="font-size: 1rem; font-weight: 500;">€145</span>
             </div>
             <p class="v-caption">Tracking Reference: VL-EU-762904 · Delivered Oct 16, 2026 · 21-Day Window Closed</p>
           </div>
@@ -124,8 +124,8 @@
               <span class="v-eyebrow">DELIVERED · SIGNED IN PARIS</span>
             </div>
             <div style="display:flex; justify-content:space-between; gap:16px; align-items:baseline;">
-              <p class="v-sub-title" style="font-size:20px;">The Camille Robe (Ivory · S) + The Élise Brief (Champagne · S)</p>
-              <span style="font-size:16px; font-weight:500;">€250</span>
+              <p class="v-sub-title" style="font-size: clamp(1.125rem, 1.5vw, 1.25rem);">The Camille Robe (Ivory · S) + The Élise Brief (Champagne · S)</p>
+              <span style="font-size: 1rem; font-weight: 500;">€250</span>
             </div>
             <p class="v-caption">Tracking Reference: VL-EU-610438 · Delivered Sep 04, 2026 · Silk Care Card Included</p>
           </div>
@@ -136,10 +136,11 @@
 </section>
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-portal-card {
     background-color: var(--color-bg);
     border: 1px solid var(--v-hairline);
-    padding: 24px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -147,14 +148,20 @@
 
   .v-portal-split {
     display: grid;
-    grid-template-columns: 1fr 0.6fr;
+    grid-template-columns: 1fr;
     gap: 20px;
     align-items: start;
   }
 
-  @media (max-width: 1023.98px) {
+  @media (min-width: 810px) {
+    .v-portal-card {
+      padding: 24px;
+    }
+  }
+
+  @media (min-width: 1200px) {
     .v-portal-split {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 0.6fr;
     }
   }
 {% endstylesheet %}

@@ -17,7 +17,7 @@
   <div class="v-cart-drawer__panel">
     <div class="v-cart-drawer__head">
       <h2 class="v-cart-drawer__title">{{ 'cart.general.title' | t }}</h2>
-      <button type="button" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}" style="font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase;">
+      <button type="button" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}" style="font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;">
         {{ 'header.close' | t }} ✕
       </button>
     </div>
@@ -38,7 +38,7 @@
     <div class="v-cart-drawer__body" data-drawer-body>
       {%- if cart.item_count == 0 -%}
         <div style="padding: 40px 0; display: flex; flex-direction: column; gap: 16px;">
-          <p class="v-sub-title" style="font-size: 24px;">{{ 'cart.general.empty_title' | t }}</p>
+          <p class="v-sub-title" style="font-size: 1.5rem;">{{ 'cart.general.empty_title' | t }}</p>
           <p class="v-body">{{ 'cart.general.empty_description' | t }}</p>
           <a href="{{ routes.all_products_collection_url }}" class="v-btn v-btn--primary">SHOP ALL SILHOUETTES</a>
         </div>
@@ -48,7 +48,7 @@
     <div class="v-cart-drawer__foot" data-drawer-footer {% if cart.item_count == 0 %}hidden{% endif %}>
       <div style="display:flex; justify-content:space-between; align-items:baseline;">
         <span class="v-label">{{ 'cart.general.subtotal' | t }}</span>
-        <span style="font-family:var(--font-display); font-size:26px;" data-drawer-subtotal>{{ cart.total_price | money_without_trailing_zeros }}</span>
+        <span style="font-family: var(--font-display); font-size: 1.625rem;" data-drawer-subtotal>{{ cart.total_price | money_without_trailing_zeros }}</span>
       </div>
       <a href="/checkout" class="v-btn v-btn--primary v-btn--full">{{ 'cart.general.checkout' | t }}</a>
       <a href="{{ routes.cart_url }}" class="v-btn v-btn--outline v-btn--full">{{ 'cart.general.view_bag' | t }}</a>

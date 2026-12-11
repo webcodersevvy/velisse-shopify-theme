@@ -3,12 +3,19 @@
   assign wordmark = section.settings.wordmark | default: settings.brand_wordmark | default: 'VÉLISSÉ'
 -%}
 
-<velisse-header class="v-header color-{{ section.settings.color_scheme }}" data-sticky="{{ section.settings.sticky_header }}">
+<velisse-header
+  class="v-header color-{{ section.settings.color_scheme }}"
+  data-sticky="{{ section.settings.sticky_header }}"
+>
   <header class="v-header__bar">
     <div class="v-header__container">
       <!-- Left Slot: Wordmark on Desktop, Menu Toggle on Tablet/Mobile -->
       <div class="v-header__left">
-        <a href="{{ routes.root_url }}" class="v-header__wordmark v-header__wordmark--desktop" aria-label="{{ shop.name }}">
+        <a
+          href="{{ routes.root_url }}"
+          class="v-header__wordmark v-header__wordmark--desktop"
+          aria-label="{{ shop.name }}"
+        >
           {{ wordmark }}
         </a>
         <button
@@ -22,7 +29,12 @@
             <span></span>
             <span></span>
           </span>
-          <span class="v-header__menu-label" data-menu-label data-open-text="{{ 'header.menu' | t }}" data-close-text="{{ 'header.close' | t }}">
+          <span
+            class="v-header__menu-label"
+            data-menu-label
+            data-open-text="{{ 'header.menu' | t }}"
+            data-close-text="{{ 'header.close' | t }}"
+          >
             {{ 'header.menu' | t }}
           </span>
         </button>
@@ -41,12 +53,28 @@
               </a>
             {%- endfor -%}
           {%- else -%}
-            <a href="{{ routes.all_products_collection_url }}" class="v-header__nav-link{% if request.page_type == 'collection' and collection.handle == 'all' %} is-active{% endif %}">SHOP</a>
-            <a href="{{ collections['the-intimate-edit'].url | default: routes.all_products_collection_url }}" class="v-header__nav-link">THE INTIMATE EDIT</a>
-            <a href="{{ routes.collections_url }}" class="v-header__nav-link{% if request.page_type == 'list-collections' %} is-active{% endif %}">COLLECTIONS</a>
+            <a
+              href="{{ routes.all_products_collection_url }}"
+              class="v-header__nav-link{% if request.page_type == 'collection' and collection.handle == 'all' %} is-active{% endif %}"
+              >SHOP</a
+            >
+            <a
+              href="{{ collections['the-intimate-edit'].url | default: routes.all_products_collection_url }}"
+              class="v-header__nav-link"
+              >THE INTIMATE EDIT</a
+            >
+            <a
+              href="{{ routes.collections_url }}"
+              class="v-header__nav-link{% if request.page_type == 'list-collections' %} is-active{% endif %}"
+              >COLLECTIONS</a
+            >
           {%- endif -%}
         </nav>
-        <a href="{{ routes.root_url }}" class="v-header__wordmark v-header__wordmark--compact" aria-label="{{ shop.name }}">
+        <a
+          href="{{ routes.root_url }}"
+          class="v-header__wordmark v-header__wordmark--compact"
+          aria-label="{{ shop.name }}"
+        >
           {{ wordmark }}
         </a>
       </div>
@@ -55,7 +83,7 @@
       <div class="v-header__right">
         {%- if shop.customer_accounts_enabled -%}
           <div class="v-header__account-wrap">
-            <shopify-account menu="customer-account-main-menu"></shopify-account>
+            {% comment %} <shopify-account menu="customer-account-main-menu"></shopify-account> {% endcomment %}
             <a
               href="{% if customer %}{{ routes.account_url }}{% else %}{{ section.settings.account_fallback_url | default: routes.account_login_url }}{% endif %}"
               class="v-header__nav-link v-header__desktop-only"
@@ -64,12 +92,18 @@
             </a>
           </div>
         {%- else -%}
-          <a href="{{ section.settings.account_fallback_url | default: '/pages/account' }}" class="v-header__nav-link v-header__desktop-only">
+          <a
+            href="{{ section.settings.account_fallback_url | default: '/pages/account' }}"
+            class="v-header__nav-link v-header__desktop-only"
+          >
             {{ 'header.account' | t }}
           </a>
         {%- endif -%}
 
-        <a href="{{ section.settings.contact_url | default: '/pages/contact' }}" class="v-header__nav-link v-header__desktop-only">
+        <a
+          href="{{ section.settings.contact_url | default: '/pages/contact' }}"
+          class="v-header__nav-link v-header__desktop-only"
+        >
           {{ 'header.contact' | t }}
         </a>
 
@@ -88,45 +122,91 @@
   <!-- Tablet & Mobile Slide-Down Drawer -->
   <div id="velisse-mobile-drawer" class="v-header__drawer" data-mobile-drawer hidden>
     <nav class="v-header__drawer-inner" aria-label="Mobile navigation">
-      {%- if section.settings.mobile_menu != blank and section.settings.mobile_menu.links.size > 0 -%}
-        {%- for link in section.settings.mobile_menu.links -%}
-          <a href="{{ link.url }}" class="v-header__drawer-link">{{ link.title }}</a>
-        {%- endfor -%}
-      {%- else -%}
-        <a href="{{ routes.all_products_collection_url }}" class="v-header__drawer-link">Shop — All Products</a>
-        <a href="{{ collections['the-intimate-edit'].url | default: routes.all_products_collection_url }}" class="v-header__drawer-link">The Intimate Edit</a>
-        <a href="{{ collections['nuit-de-calais'].url | default: routes.all_products_collection_url }}" class="v-header__drawer-link">Nuit de Calais</a>
-        <a href="{{ routes.collections_url }}" class="v-header__drawer-link">All Collections</a>
-        <a href="/pages/philosophy" class="v-header__drawer-link">Our Philosophy</a>
-        <a href="/pages/size-guide" class="v-header__drawer-link">Size Guide (30B–36DD)</a>
-        <a href="/pages/care-guide" class="v-header__drawer-link">Care &amp; Ritual Guide</a>
-        <a href="{{ blogs['journal'].url | default: '/blogs/journal' }}" class="v-header__drawer-link">The Journal</a>
-        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ section.settings.account_fallback_url | default: '/pages/account' }}{% endif %}" class="v-header__drawer-link">Account</a>
-        <a href="/pages/contact" class="v-header__drawer-link">Contact</a>
-      {%- endif -%}
+      <div class="v-header__drawer-top">
+        {%- if section.settings.mobile_menu != blank and section.settings.mobile_menu.links.size > 0 -%}
+          {%- for link in section.settings.mobile_menu.links -%}
+            <a href="{{ link.url }}" class="v-header__drawer-link">{{ link.title }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.all_products_collection_url }}" class="v-header__drawer-link">Shop</a>
+          <a
+            href="{{ collections['the-intimate-edit'].url | default: routes.all_products_collection_url }}"
+            class="v-header__drawer-link"
+          >
+            The Intimate Edit
+          </a>
+          {% comment %}
+            <a
+              href="{{ collections['nuit-de-calais'].url | default: routes.all_products_collection_url }}"
+              class="v-header__drawer-link"
+            >
+              Nuit de Calais
+            </a>
+          {% endcomment %}
+          <a href="{{ routes.collections_url }}" class="v-header__drawer-link">All Collections</a>
+          {% comment %} <a href="/pages/philosophy" class="v-header__drawer-link">Our Philosophy</a> {% endcomment %}
+          {% comment %} <a href="/pages/size-guide" class="v-header__drawer-link">Size Guide (30B–36DD)</a> {% endcomment %}
+          {% comment %} <a href="/pages/care-guide" class="v-header__drawer-link">Care &amp; Ritual Guide</a> {% endcomment %}
+          {% comment %} <a href="{{ blogs['journal'].url | default: '/blogs/journal' }}" class="v-header__drawer-link">The Journal</a> {% endcomment %}
+          {% comment %}
+            <a
+              href="{% if customer %}{{ routes.account_url }}{% else %}{{ section.settings.account_fallback_url | default: '/pages/account' }}{% endif %}"
+              class="v-header__drawer-link"
+              >Account</a
+            >
+          {% endcomment %}
+          {% comment %} <a href="/pages/contact" class="v-header__drawer-link">Contact</a> {% endcomment %}
+        {%- endif -%}
+      </div>
 
-      {%- if shop.customer_accounts_enabled -%}
-        <div class="v-header__drawer-account">
-          <shopify-account menu="customer-account-main-menu"></shopify-account>
-        </div>
-      {%- endif -%}
+      <div class="v-header__drawer-bottom">
+        {%- if shop.customer_accounts_enabled -%}
+          <div class="v-header__account-wrap">
+            <a
+              href="{% if customer %}{{ routes.account_url }}{% else %}{{ section.settings.account_fallback_url | default: routes.account_login_url }}{% endif %}"
+              class="v-header__nav-link v-header__mobile-only"
+            >
+              {{ 'header.account' | t }}
+            </a>
+          </div>
+        {%- else -%}
+          <a
+            href="{{ section.settings.account_fallback_url | default: '/pages/account' }}"
+            class="v-header__nav-link v-header__mobile-only"
+          >
+            {{ 'header.account' | t }}
+          </a>
+        {%- endif -%}
+        <a
+          href="{{ section.settings.contact_url | default: '/pages/contact' }}"
+          class="v-header__nav-link v-header__mobile-only"
+        >
+          {{ 'header.contact' | t }}
+        </a>
+      </div>
     </nav>
   </div>
 </velisse-header>
 
 {% stylesheet %}
-  .v-header {
-    display: block;
+  /* Mobile-first 390px default */
+  .v-header-section:has(.v-header[data-sticky="true"]),
+  .v-header-section.is-sticky {
     position: sticky;
     top: 0;
     z-index: 40;
+  }
+
+  .v-header {
+    display: block;
+    position: relative;
     background-color: var(--color-bg);
     color: var(--color-text);
   }
 
   .v-header__bar {
-    height: 76px;
-    padding: 0 48px;
+    height: var(--h-navbar-height);
+    padding: 0 16px;
     border-bottom: 1px solid var(--color-border);
     display: flex;
     align-items: center;
@@ -161,35 +241,41 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 28px;
+    gap: 12px;
   }
 
   .v-header__wordmark {
     font-family: var(--font-display);
-    font-size: 28px;
+    font-size: 1.3125rem;
     font-weight: 400;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.22em;
     line-height: 1;
     color: var(--color-text);
     user-select: none;
     white-space: nowrap;
   }
 
-  .v-header__wordmark--compact {
+  .v-header__wordmark--desktop {
     display: none;
-    font-size: 26px;
-    letter-spacing: 0.26em;
+  }
+
+  .v-header__wordmark--compact {
+    display: inline-flex;
   }
 
   .v-header__nav {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 36px;
   }
 
+  .v-header__desktop-only {
+    display: none;
+  }
+
   .v-header__nav-link {
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.18em;
     line-height: 1.2;
@@ -207,7 +293,7 @@
   }
 
   .v-header__menu-btn {
-    display: none;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
     height: 36px;
@@ -216,9 +302,9 @@
   }
 
   .v-header__burger {
+    display: none;
     width: 20px;
     height: 12px;
-    display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
@@ -241,7 +327,7 @@
 
   .v-header__menu-label {
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -260,15 +346,18 @@
   }
 
   .v-header__drawer {
+    height: calc(100dvh - var(--h-navbar-height));
     background-color: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
-    padding: 28px 32px 40px;
+    padding: 24px 16px 36px;
     animation: v-fade-down 0.3s var(--ease-atelier);
   }
 
   .v-header__drawer-inner {
+    height: 100%;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 20px;
     max-width: var(--container-max);
     margin-inline: auto;
@@ -276,7 +365,7 @@
 
   .v-header__drawer-link {
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 400;
     line-height: 1.25;
     color: var(--color-text);
@@ -287,46 +376,74 @@
     opacity: 0.65;
   }
 
-  .v-header__drawer-account {
-    padding-top: 12px;
-    border-top: 1px solid var(--color-border);
+  .v-header__drawer-top {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    margin-inline: auto;
   }
 
-  @media (max-width: 1023.98px) {
+  .v-header__drawer-bottom {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media (min-width: 810px) {
     .v-header__bar {
-      height: 68px;
       padding: 0 32px;
     }
 
-    .v-header__wordmark--desktop,
-    .v-header__nav,
-    .v-header__desktop-only {
-      display: none;
-    }
-
-    .v-header__menu-btn,
     .v-header__wordmark--compact {
-      display: inline-flex;
-    }
-  }
-
-  @media (max-width: 809.98px) {
-    .v-header__bar {
-      height: 64px;
-      padding: 0 16px;
+      font-size: 1.625rem;
+      letter-spacing: 0.26em;
     }
 
-    .v-header__wordmark--compact {
-      font-size: 21px;
-      letter-spacing: 0.22em;
+    .v-header__burger {
+      display: flex;
     }
 
     .v-header__right {
-      gap: 12px;
+      gap: 20px;
     }
 
     .v-header__drawer {
-      padding: 24px 16px 36px;
+      padding: 28px 32px 40px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .v-header__bar {
+      padding: 0 48px;
+    }
+
+    .v-header__right {
+      gap: 28px;
+    }
+
+    .v-header__wordmark--desktop {
+      display: inline-flex;
+      font-size: 1.75rem;
+      letter-spacing: 0.28em;
+    }
+
+    .v-header__nav {
+      display: flex;
+    }
+
+    .v-header__desktop-only {
+      display: inline-flex;
+    }
+
+    .v-header__menu-btn,
+    .v-header__wordmark--compact,
+    .v-header__drawer {
+      display: none;
     }
   }
 {% endstylesheet %}
@@ -334,6 +451,7 @@
 {% schema %}
 {
   "name": "Header",
+  "class": "v-header-section",
   "settings": [
     {
       "type": "color_scheme",

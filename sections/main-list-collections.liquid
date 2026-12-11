@@ -39,7 +39,7 @@
                   <p class="v-eyebrow">{{ col.metafields.velisse.edition_label.value | default: 'SEASONAL EDITION' }}</p>
                   <h2 class="v-section-title">{{ col.title }}</h2>
                   {%- if col.metafields.velisse.subtitle != blank -%}
-                    <p class="v-editorial-italic" style="font-size:20px; color:var(--v-cocoa); margin:0;">
+                                        <p class="v-editorial-italic" style="font-size: clamp(1.125rem, 1.5vw, 1.25rem); color: var(--v-cocoa); margin: 0;">
                       {{ col.metafields.velisse.subtitle.value }}
                     </p>
                   {%- endif -%}
@@ -71,7 +71,7 @@
             <div style="display:flex; flex-direction:column; gap:16px;">
               <p class="v-eyebrow">DAYLIGHT SILK &amp; LACE</p>
               <h2 class="v-section-title">The Intimate Edit</h2>
-              <p class="v-editorial-italic" style="font-size:20px; color:var(--v-cocoa); margin:0;">
+                                  <p class="v-editorial-italic" style="font-size: clamp(1.125rem, 1.5vw, 1.25rem); color: var(--v-cocoa); margin: 0;">
                 Softness, sensuality, and everyday Parisian elegance.
               </p>
               <p class="v-body">
@@ -99,7 +99,7 @@
             <div style="display:flex; flex-direction:column; gap:16px;">
               <p class="v-eyebrow">NOCTURNAL HAUTE CORSETRY</p>
               <h2 class="v-section-title">Nuit de Calais</h2>
-              <p class="v-editorial-italic" style="font-size:20px; color:var(--v-cocoa); margin:0;">
+                                  <p class="v-editorial-italic" style="font-size: clamp(1.125rem, 1.5vw, 1.25rem); color: var(--v-cocoa); margin: 0;">
                 Sculptural antique Leavers lace, silk organza veiling, and candlelit poise.
               </p>
               <p class="v-body">
@@ -118,31 +118,32 @@
 </section>
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-collections-head {
     display: flex;
     flex-direction: column;
     gap: 20px;
     padding-bottom: 24px;
     border-bottom: 1px solid var(--color-border);
-    margin-bottom: 48px;
+    margin-bottom: 32px;
   }
 
   .v-collections-stack {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: 36px;
   }
 
   .v-collection-plate {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     background-color: var(--v-champagne);
     border: 1px solid var(--v-hairline);
     overflow: hidden;
   }
 
   .v-collection-plate__media {
-    height: 500px;
+    height: 340px;
     overflow: hidden;
   }
 
@@ -158,16 +159,20 @@
   }
 
   .v-collection-plate__copy {
-    padding: 56px;
+    padding: 24px 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 36px;
+    gap: 28px;
   }
 
-  @media (max-width: 1023.98px) {
-    .v-collection-plate {
-      grid-template-columns: 1fr;
+  @media (min-width: 810px) {
+    .v-collections-head {
+      margin-bottom: 48px;
+    }
+
+    .v-collections-stack {
+      gap: 48px;
     }
 
     .v-collection-plate__media {
@@ -176,12 +181,21 @@
 
     .v-collection-plate__copy {
       padding: 32px;
+      gap: 36px;
     }
   }
 
-  @media (max-width: 809.98px) {
+  @media (min-width: 1200px) {
+    .v-collection-plate {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .v-collection-plate__media {
+      height: 500px;
+    }
+
     .v-collection-plate__copy {
-      padding: 24px 18px;
+      padding: 56px;
     }
   }
 {% endstylesheet %}

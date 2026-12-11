@@ -11,7 +11,7 @@
         {%- if block.type == 'pillar' -%}
           <div class="v-care-pillar" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 60 }}ms;" {{ block.shopify_attributes }}>
             <p class="v-eyebrow" style="font-weight:600;">{{ block.settings.eyebrow }}</p>
-            <h2 class="v-sub-title" style="font-size:28px;">{{ block.settings.title }}</h2>
+            <h2 class="v-sub-title" style="font-size: clamp(1.375rem, 2.2vw, 1.75rem);">{{ block.settings.title }}</h2>
             <p class="v-body">{{ block.settings.description }}</p>
           </div>
         {%- endif -%}
@@ -87,6 +87,7 @@
 </section>
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-care-pillar {
     background-color: var(--v-champagne);
     border: 1px solid var(--v-hairline);
@@ -98,8 +99,8 @@
 
   .v-support-split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
+    grid-template-columns: 1fr;
+    gap: 36px;
     align-items: start;
   }
 
@@ -118,9 +119,10 @@
     gap: 16px;
   }
 
-  @media (max-width: 1023.98px) {
+  @media (min-width: 1200px) {
     .v-support-split {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
     }
   }
 {% endstylesheet %}

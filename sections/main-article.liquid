@@ -10,7 +10,7 @@
           {{ article.metafields.velisse.issue.value | default: article.tags.first | default: 'ESSAY 01 · MATERIAL' }}
         </p>
         <h1 class="v-section-title">{{ article.title | default: 'The Quiet Architecture of Bias-Cut Silk' }}</h1>
-        <p class="v-editorial-italic" style="font-size:20px; color:var(--v-cocoa); margin:0; max-width:900px;">
+        <p class="v-editorial-italic" style="font-size: clamp(1.125rem, 1.5vw, 1.25rem); color: var(--v-cocoa); margin: 0; max-width: 900px;">
           {%- if article.excerpt != blank -%}
             {{ article.excerpt | strip_html }}
           {%- else -%}
@@ -65,21 +65,22 @@
 </article>
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-essay {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: 32px;
   }
 
   .v-essay__header {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 24px;
   }
 
   .v-essay__cover {
     width: 100%;
-    height: 480px;
+    height: 320px;
     overflow: hidden;
   }
 
@@ -98,9 +99,23 @@
     flex-wrap: wrap;
   }
 
-  @media (max-width: 809.98px) {
+  @media (min-width: 810px) {
+    .v-essay {
+      gap: 48px;
+    }
+
+    .v-essay__header {
+      gap: 36px;
+    }
+
     .v-essay__cover {
-      height: 320px;
+      height: 420px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .v-essay__cover {
+      height: 480px;
     }
   }
 {% endstylesheet %}
