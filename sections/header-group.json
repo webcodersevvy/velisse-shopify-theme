@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header group",
@@ -6,7 +15,10 @@
       "type": "announcement-bar",
       "settings": {
         "enabled": true,
-        "color_scheme": "deep-espresso"
+        "color_scheme": "deep-espresso",
+        "text": "COMPLIMENTARY SHIPPING OVER €150  ·  THE INTIMATE EDIT & NUIT DE CALAIS NOW AVAILABLE",
+        "mobile_text": "COMPLIMENTARY SHIPPING OVER €150",
+        "link": ""
       }
     },
     "header": {
@@ -14,6 +26,10 @@
       "settings": {
         "color_scheme": "porcelain",
         "wordmark": "VÉLISSÉ",
+        "menu": "main-menu",
+        "mobile_menu": "main-menu",
+        "account_fallback_url": "",
+        "contact_url": "",
         "sticky_header": true
       }
     }
