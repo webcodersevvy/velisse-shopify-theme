@@ -219,6 +219,12 @@
 
         <p class="v-caption">{{ settings.keepsake_note }}</p>
 
+        {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}
+            <div class="v-app-block" {{ block.shopify_attributes }}>{% render block %}</div>
+          {%- endif -%}
+        {%- endfor -%}
+
         <!-- Product Details Accordions -->
         <div class="v-accordion">
           <details class="v-accordion-item" open>
@@ -431,6 +437,11 @@
       "id": "shipping_returns_note",
       "label": "Shipping & returns accordion copy",
       "default": "Complimentary tracked shipping across Europe and North America on orders over €150. Unworn intimates with original hygiene seals and woven tags may be returned within 21 days."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
     }
   ]
 }

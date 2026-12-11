@@ -81,6 +81,12 @@
         <a href="mailto:{{ settings.contact_email | default: 'hello@velisse.com' }}">{{ settings.contact_email | default: 'hello@velisse.com' }}</a>
       </div>
     </div>
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}
+        <div class="v-app-block" {{ block.shopify_attributes }}>{% render block %}</div>
+      {%- endif -%}
+    {%- endfor -%}
   </div>
 </footer>
 
@@ -317,7 +323,7 @@
 {% schema %}
 {
   "name": "Couture footer",
-  "max_blocks": 3,
+  "max_blocks": 6,
   "settings": [
     {
       "type": "color_scheme",
@@ -395,6 +401,9 @@
           "default": "left"
         }
       ]
+    },
+    {
+      "type": "@app"
     }
   ],
   "presets": [

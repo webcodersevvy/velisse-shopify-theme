@@ -45,10 +45,10 @@
       {%- endif -%}
     </div>
 
-    <div class="v-cart-drawer__foot" data-drawer-footer {% if cart.item_count == 0 %}hidden{% endif %}>
+    <div class="v-cart-drawer__foot" data-drawer-footer {% if cart.item_count == 0 %}hidden aria-hidden="true"{% endif %}>
       <div style="display:flex; justify-content:space-between; align-items:baseline;">
         <span class="v-label">{{ 'cart.general.subtotal' | t }}</span>
-        <span style="font-family: var(--font-display); font-size: 1.625rem;" data-drawer-subtotal>{{ cart.total_price | money_without_trailing_zeros }}</span>
+        <span style="font-family: var(--font-display); font-size: 1.625rem;" data-drawer-subtotal>{% if cart.item_count == 0 %}{{ 0 | money_without_trailing_zeros }}{% else %}{{ cart.total_price | money_without_trailing_zeros }}{% endif %}</span>
       </div>
       <a href="/checkout" class="v-btn v-btn--primary v-btn--full">{{ 'cart.general.checkout' | t }}</a>
       <a href="{{ routes.cart_url }}" class="v-btn v-btn--outline v-btn--full">{{ 'cart.general.view_bag' | t }}</a>

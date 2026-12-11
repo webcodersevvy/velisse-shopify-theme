@@ -31,8 +31,10 @@
 
   if product != blank
     assign card_price = product.price | money_without_trailing_zeros
+    assign card_price_cents = product.price
   else
     assign card_price = fallback_price | default: '€95'
+    assign card_price_cents = card_price | remove: '€' | remove: '$' | remove: '£' | strip | times: 100
   endif
 
   assign dot_1 = product.metafields.velisse.colour_1_hex.value | default: swatch_1 | default: '#E9DFD2'
@@ -45,6 +47,8 @@
   data-product-card
   {% if edition_key != blank %}data-edition="{{ edition_key | escape }}"{% endif %}
   {% if category_key != blank %}data-category="{{ category_key | escape }}"{% endif %}
+  data-price-cents="{{ card_price_cents }}"
+  data-title="{{ card_title | escape }}"
   data-reveal
   style="--reveal-delay: {{ delay_ms }}ms;"
 >

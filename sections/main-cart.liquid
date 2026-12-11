@@ -163,6 +163,12 @@
               </span>
             </div>
 
+            {%- for block in section.blocks -%}
+              {%- if block.type == '@app' -%}
+                <div class="v-app-block" {{ block.shopify_attributes }}>{% render block %}</div>
+              {%- endif -%}
+            {%- endfor -%}
+
             <button type="submit" name="checkout" class="v-btn v-btn--espresso v-btn--full">
               {{ 'cart.general.checkout' | t }}
             </button>
@@ -384,6 +390,11 @@
       "id": "color_scheme",
       "label": "Color scheme",
       "default": "porcelain"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
     }
   ]
 }
