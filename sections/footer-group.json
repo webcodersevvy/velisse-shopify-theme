@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "footer",
   "name": "Footer group",
@@ -9,6 +18,7 @@
           "type": "link_column",
           "settings": {
             "heading": "SHOP",
+            "menu": "",
             "alignment": "left"
           }
         },
@@ -16,6 +26,7 @@
           "type": "link_column",
           "settings": {
             "heading": "HOUSE",
+            "menu": "",
             "alignment": "center"
           }
         },
@@ -23,6 +34,7 @@
           "type": "link_column",
           "settings": {
             "heading": "CLIENT CARE",
+            "menu": "",
             "alignment": "right"
           }
         }
@@ -33,7 +45,14 @@
         "client-care"
       ],
       "settings": {
-        "color_scheme": "deep-espresso"
+        "color_scheme": "deep-espresso",
+        "maison_heading": "THE MAISON",
+        "maison_copy": "Intimacy, elevated. Contemporary luxury lingerie dedicated to the quiet art of feeling beautiful.",
+        "maison_origin": "PARIS · EUROPE & NORTH AMERICA",
+        "wordmark": "VÉLISSÉ",
+        "sub_credit": "A Millé Concept",
+        "sub_credit_url": "https://mille.framer.website/",
+        "copyright_text": "© 2026 VÉLISSÉ — ALL RIGHTS RESERVED"
       }
     }
   },
