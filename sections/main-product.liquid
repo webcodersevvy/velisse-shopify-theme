@@ -72,7 +72,7 @@
           {{ pdp_tagline }}
         </p>
 
-        <div class="v-body">
+        <div class="v-body v-pdp__description">
           {%- if has_live and product.description != blank -%}
             {{ product.description }}
           {%- else -%}
@@ -329,6 +329,11 @@
     font-weight: 500;
     letter-spacing: 0.04em;
     color: var(--color-text);
+  }
+
+  .v-pdp__description,
+  .v-pdp__description p {
+    text-align: justify;
   }
 
   .v-pdp__form {
