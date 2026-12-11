@@ -6,16 +6,17 @@
 const prefersReducedMotion = () =>
   window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const moneyFormat = (cents, currencySymbol = '€') => {
-  const amount = (Number(cents || 0) / 100);
-  return `${currencySymbol}${amount % 1 === 0 ? amount.toFixed(0) : amount.toFixed(2)}`;
+const moneyFormat = (cents, currencySymbol) => {
+  const symbol = currencySymbol || window.VELISSE?.currencySymbol || '€';
+  const amount = Number(cents || 0) / 100;
+  return `${symbol}${amount % 1 === 0 ? amount.toFixed(0) : amount.toFixed(2)}`;
 };
 
 function initRevealObserver(root = document) {
   const targets = root.querySelectorAll('[data-reveal]:not(.is-revealed)');
   if (!targets.length) return;
 
-  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+  if (window.Shopify?.designMode || prefersReducedMotion() || !('IntersectionObserver' in window)) {
     targets.forEach((el) => el.classList.add('is-revealed'));
     return;
   }
@@ -159,50 +160,73 @@ class VelisseCartDrawer extends HTMLElement {
   }
 
   async changeQty(key, qty) {
-    const root = window.Shopify?.routes?.root || '/';
-    const res = await fetch(`${root}cart/change.js`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: key, quantity: Math.max(0, qty) }),
-    });
-    if (res.ok) {
-      const cart = await res.json();
-      this.renderCart(cart);
-      document.dispatchEvent(new CustomEvent('velisse:cart-updated', { detail: cart }));
+    if (this._updating) return;
+    this._updating = true;
+    try {
+      const root = window.Shopify?.routes?.root || '/';
+      const res = await fetch(`${root}cart/change.js`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ id: key, quantity: Math.max(0, Number(qty || 0)) }),
+      });
+      if (res.ok) {
+        const cart = await res.json();
+        this.renderCart(cart);
+        document.dispatchEvent(new CustomEvent('velisse:cart-updated', { detail: cart }));
+        document.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
+      }
+    } catch (_) {
+      // Fail gracefully on transient network hiccups
+    } finally {
+      this._updating = false;
     }
   }
 
   renderCart(cart) {
     if (!this.bodyEl) return;
+    const totalCents = Number(cart?.total_price || 0);
+    const items = Array.isArray(cart?.items) ? cart.items : [];
+    const itemCount = Number(cart?.item_count ?? items.length ?? 0);
+    const isEmpty = items.length === 0 || itemCount === 0;
+
     const thresholdCents = Number(window.VELISSE?.freeShippingThreshold || 150) * 100;
-    const pct = Math.min(100, Math.round((cart.total_price / Math.max(1, thresholdCents)) * 100));
+    const pct = isEmpty ? 0 : Math.min(100, Math.round((totalCents / Math.max(1, thresholdCents)) * 100));
 
     if (this.shippingBarEl) this.shippingBarEl.style.width = `${pct}%`;
     if (this.shippingTextEl) {
-      if (cart.total_price >= thresholdCents) {
+      if (!isEmpty && totalCents >= thresholdCents) {
         this.shippingTextEl.textContent =
           '✓ COMPLIMENTARY EXPRESS SHIPPING UNLOCKED · CHAMPAGNE KEEPSAKE BOX INCLUDED';
       } else {
-        const remaining = moneyFormat(thresholdCents - cart.total_price);
+        const remaining = moneyFormat(Math.max(0, thresholdCents - totalCents));
         this.shippingTextEl.textContent = `ADD ${remaining} FOR COMPLIMENTARY EXPRESS SHIPPING · KEEPSAKE BOX INCLUDED`;
       }
     }
 
-    if (!cart.items || cart.items.length === 0) {
+    if (this.subtotalEl) {
+      this.subtotalEl.textContent = moneyFormat(isEmpty ? 0 : totalCents);
+    }
+
+    if (isEmpty) {
       this.bodyEl.innerHTML = `
         <div style="padding: 40px 0; display: flex; flex-direction: column; gap: 16px;">
           <p class="v-sub-title" style="font-size: 1.5rem;">Your bag is quietly empty.</p>
           <p class="v-body">Explore The Intimate Edit or Nuit de Calais to begin curating your silk wardrobe.</p>
           <a href="${window.Shopify?.routes?.root || '/'}collections/all" class="v-btn v-btn--primary">SHOP ALL SILHOUETTES</a>
         </div>`;
-      if (this.footerEl) this.footerEl.hidden = true;
+      if (this.footerEl) {
+        this.footerEl.hidden = true;
+        this.footerEl.setAttribute('aria-hidden', 'true');
+      }
       return;
     }
 
-    if (this.footerEl) this.footerEl.hidden = false;
-    if (this.subtotalEl) this.subtotalEl.textContent = moneyFormat(cart.total_price);
+    if (this.footerEl) {
+      this.footerEl.hidden = false;
+      this.footerEl.removeAttribute('aria-hidden');
+    }
 
-    this.bodyEl.innerHTML = cart.items
+    this.bodyEl.innerHTML = items
       .map(
         (item) => `
       <div class="v-cart-drawer__item">
@@ -306,7 +330,15 @@ class VelisseProductForm extends HTMLElement {
     );
 
     if (match) {
-      if (this.idInput) this.idInput.value = match.id;
+      if (this.idInput) {
+        this.idInput.value = match.id;
+        this.idInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (window.history?.replaceState && !this.hasAttribute('data-static-demo')) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('variant', match.id);
+        window.history.replaceState({}, '', url.toString());
+      }
       const formatted = moneyFormat(match.price);
       if (this.priceEl) this.priceEl.textContent = formatted;
       if (this.btnPriceEl) this.btnPriceEl.textContent = formatted;
@@ -346,6 +378,7 @@ class VelisseProductForm extends HTMLElement {
       const cartRes = await fetch(`${root}cart.js`);
       const cart = await cartRes.json();
       document.dispatchEvent(new CustomEvent('velisse:cart-updated', { detail: cart }));
+      document.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
 
       if (labelEl) labelEl.textContent = 'ADDED TO BAG';
       const drawer = document.querySelector('velisse-cart-drawer');
@@ -368,20 +401,30 @@ class VelisseProductForm extends HTMLElement {
 }
 
 /* --------------------------------------------------------------------------
-   4. <velisse-catalog-filter> — Dual Edition & Silhouette Filter Tabs
+   4. <velisse-catalog-filter> — Minimal Responsive Edition, Silhouette, Sort & Storefront Filters
    -------------------------------------------------------------------------- */
 class VelisseCatalogFilter extends HTMLElement {
   connectedCallback() {
     this.activeEdition = 'all';
     this.activeCategory = 'all';
+    this.sectionId = this.dataset.sectionId || '';
     this.editionTabs = this.querySelectorAll('[data-filter-edition]');
     this.categoryTabs = this.querySelectorAll('[data-filter-category]');
-    this.cards = this.querySelectorAll('[data-product-card]');
+    this.resetBtns = this.querySelectorAll('[data-filter-reset]');
+    this.sortSelect = this.querySelector('[data-filter-sort]');
+    this.countEl = this.querySelector('[data-filter-count]');
+    this.gridEl = this.querySelector('[data-filter-grid]');
+    this.cards = Array.from(this.querySelectorAll('[data-product-card]'));
     this.emptyState = this.querySelector('[data-filter-empty]');
+    this.storefrontForm = this.querySelector('[data-storefront-filters]');
+
+    this.cards.forEach((card, idx) => {
+      if (!card.dataset.sortOrder) card.dataset.sortOrder = String(idx);
+    });
 
     this.editionTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        this.activeEdition = tab.dataset.filterEdition;
+        this.activeEdition = (tab.dataset.filterEdition || 'all').toLowerCase();
         this.updateTabStates(this.editionTabs, tab);
         this.applyFilters();
       });
@@ -389,11 +432,58 @@ class VelisseCatalogFilter extends HTMLElement {
 
     this.categoryTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        this.activeCategory = tab.dataset.filterCategory;
+        this.activeCategory = (tab.dataset.filterCategory || 'all').toLowerCase();
         this.updateTabStates(this.categoryTabs, tab);
         this.applyFilters();
       });
     });
+
+    this.resetBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        if (this.hasActiveStorefrontFilters()) return;
+        e.preventDefault();
+        this.activeEdition = 'all';
+        this.activeCategory = 'all';
+        this.resetTabGroup(this.editionTabs);
+        this.resetTabGroup(this.categoryTabs);
+        if (this.sortSelect) {
+          this.sortSelect.value = 'manual';
+          this.applySort('manual');
+        }
+        this.applyFilters();
+      });
+    });
+
+    if (this.sortSelect) {
+      this.sortSelect.addEventListener('change', () => {
+        const val = this.sortSelect.value;
+        if (this.storefrontForm && window.location.pathname.includes('/collections/') && this.dataset.hasLiveCollection === 'true') {
+          this.submitStorefrontQuery(val);
+        } else {
+          this.applySort(val);
+        }
+      });
+    }
+
+    if (this.storefrontForm) {
+      this.storefrontForm.addEventListener('change', (e) => {
+        if (e.target.matches('input[type="checkbox"], input[type="number"]')) {
+          this.submitStorefrontQuery(this.sortSelect?.value);
+        }
+      });
+    }
+
+    this.applyFilters();
+  }
+
+  hasActiveStorefrontFilters() {
+    return this.storefrontForm?.dataset.hasActive === 'true';
+  }
+
+  normalizeEdition(val) {
+    const clean = (val || '').toLowerCase().trim();
+    if (clean === 'the-intimate-edit') return 'intimate-edit';
+    return clean;
   }
 
   updateTabStates(list, activeTab) {
@@ -404,17 +494,98 @@ class VelisseCatalogFilter extends HTMLElement {
     });
   }
 
+  resetTabGroup(list) {
+    list.forEach((t, idx) => {
+      const isFirst = idx === 0;
+      t.classList.toggle('is-active', isFirst);
+      t.setAttribute('aria-pressed', isFirst ? 'true' : 'false');
+    });
+  }
+
+  applySort(mode) {
+    if (!this.gridEl || !this.cards.length) return;
+    const sorted = [...this.cards].sort((a, b) => {
+      const pa = Number(a.dataset.priceCents || 0);
+      const pb = Number(b.dataset.priceCents || 0);
+      const oa = Number(a.dataset.sortOrder || 0);
+      const ob = Number(b.dataset.sortOrder || 0);
+      if (mode === 'price-ascending') return pa - pb;
+      if (mode === 'price-descending') return pb - pa;
+      if (mode === 'title-ascending') {
+        return (a.dataset.title || '').localeCompare(b.dataset.title || '');
+      }
+      return oa - ob;
+    });
+    sorted.forEach((card) => this.gridEl.appendChild(card));
+  }
+
+  async submitStorefrontQuery(sortVal) {
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams();
+    if (this.storefrontForm) {
+      const data = new FormData(this.storefrontForm);
+      for (const [k, v] of data.entries()) {
+        if (String(v).trim() !== '') params.append(k, v);
+      }
+    }
+    if (sortVal && sortVal !== 'manual') params.set('sort_by', sortVal);
+    url.search = params.toString();
+
+    if (!this.sectionId) {
+      window.location.assign(url.toString());
+      return;
+    }
+
+    try {
+      const fetchUrl = new URL(url.toString());
+      fetchUrl.searchParams.set('section_id', this.sectionId);
+      const res = await fetch(fetchUrl.toString());
+      if (!res.ok) throw new Error('Filter fetch failed');
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const incoming = doc.querySelector('velisse-catalog-filter');
+      if (incoming) {
+        this.replaceWith(incoming);
+        window.history.replaceState({}, '', url.toString());
+        initRevealObserver(incoming);
+      } else {
+        window.location.assign(url.toString());
+      }
+    } catch (_) {
+      window.location.assign(url.toString());
+    }
+  }
+
   applyFilters() {
+    const targetEd = this.normalizeEdition(this.activeEdition);
     let visibleCount = 0;
+
     this.cards.forEach((card) => {
-      const ed = (card.dataset.edition || '').toLowerCase();
+      const ed = this.normalizeEdition(card.dataset.edition);
       const cat = (card.dataset.category || '').toLowerCase();
-      const matchEd = this.activeEdition === 'all' || ed === this.activeEdition;
+      const matchEd = targetEd === 'all' || ed === targetEd;
       const matchCat = this.activeCategory === 'all' || cat === this.activeCategory;
       const show = matchEd && matchCat;
       card.hidden = !show;
-      if (show) visibleCount += 1;
+      if (show) {
+        card.classList.add('is-revealed');
+        visibleCount += 1;
+      }
     });
+
+    if (this.countEl) {
+      const noun = visibleCount === 1 ? 'silhouette' : 'silhouettes';
+      this.countEl.textContent = `${visibleCount} ${noun}`;
+    }
+
+    const hasActiveClient = targetEd !== 'all' || this.activeCategory !== 'all';
+    const hasResettable = hasActiveClient || this.hasActiveStorefrontFilters();
+    this.resetBtns.forEach((btn) => {
+      if (!btn.closest('[data-filter-empty]')) {
+        btn.hidden = !hasResettable;
+      }
+    });
+
     if (this.emptyState) {
       this.emptyState.hidden = visibleCount > 0;
     }
@@ -473,3 +644,8 @@ register('velisse-cart-page', VelisseCartPage);
 /* Initialize Editorial Reveals */
 document.addEventListener('DOMContentLoaded', () => initRevealObserver());
 document.addEventListener('shopify:section:load', (e) => initRevealObserver(e.target));
+document.addEventListener('shopify:block:select', (e) => {
+  initRevealObserver(e.target);
+  const revealParent = e.target.closest('[data-reveal]');
+  if (revealParent) revealParent.classList.add('is-revealed');
+});

@@ -67,6 +67,7 @@
     <script>
       window.VELISSE = {
         freeShippingThreshold: {{ settings.free_shipping_threshold | default: 150 }},
+        currencySymbol: {{ cart.currency.symbol | default: '€' | json }},
         enableCartDrawer: {{ settings.enable_cart_drawer | json }},
         rootUrl: {{ routes.root_url | json }},
         cartUrl: {{ routes.cart_url | json }}

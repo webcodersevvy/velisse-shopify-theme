@@ -35,9 +35,16 @@
   },
   "collections": {
     "general": {
-      "no_matches": "No silhouettes in this category yet.",
+      "no_matches": "No silhouettes match this filter combination.",
       "view_all": "VIEW ALL PIECES",
-      "explore_collection": "EXPLORE COLLECTION"
+      "explore_collection": "EXPLORE COLLECTION",
+      "all_editions": "All Editions",
+      "all_silhouettes": "All Silhouettes",
+      "reset_filters": "Reset filters",
+      "sort_label": "Sort",
+      "filters_label": "Refine",
+      "apply_filters": "Apply",
+      "clear_all": "Clear all"
     }
   },
   "cart": {

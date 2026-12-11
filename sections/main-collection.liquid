@@ -112,42 +112,163 @@
       </div>
     {%- endif -%}
 
-    <velisse-catalog-filter>
-      {%- unless show_editorial -%}
-        <div class="v-catalog-filters">
-          <div class="v-catalog-filters__row" role="group" aria-label="Filter by collection">
-            <button type="button" class="v-filter-tab is-active" aria-pressed="true" data-filter-edition="all">ALL EDITIONS (10)</button>
-            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-edition="intimate-edit">THE INTIMATE EDIT (6)</button>
-            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-edition="nuit-de-calais">NUIT DE CALAIS (4)</button>
-          </div>
+    {%- liquid
+      assign has_live_col = false
+      if collection != blank and collection.products_count > 0
+        assign has_live_col = true
+      endif
+      assign has_active_sf = false
+      if collection.filters.size > 0
+        for f in collection.filters
+          if f.active_values.size > 0 or f.min_value.value != blank or f.max_value.value != blank
+            assign has_active_sf = true
+          endif
+        endfor
+      endif
+    -%}
+    <velisse-catalog-filter
+      data-section-id="{{ section.id }}"
+      data-has-live-collection="{{ has_live_col }}"
+    >
+      <div class="v-catalog-toolbar">
+        <div class="v-catalog-toolbar__groups">
+          {%- unless show_editorial -%}
+            <div class="v-catalog-filters__row" role="group" aria-label="Filter by collection">
+              <span class="v-catalog-filters__label">COLLECTION</span>
+              <button type="button" class="v-filter-tab is-active" aria-pressed="true" data-filter-edition="all">{{ 'collections.general.all_editions' | t }}</button>
+              <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-edition="intimate-edit">The Intimate Edit</button>
+              <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-edition="nuit-de-calais">Nuit de Calais</button>
+            </div>
+          {%- endunless -%}
+
           <div class="v-catalog-filters__row" role="group" aria-label="Filter by silhouette">
-            <button type="button" class="v-filter-tab is-active" aria-pressed="true" data-filter-category="all">ALL LINGERIE (10)</button>
-            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="bras">BRAS</button>
-            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="briefs">BRIEFS</button>
-            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="sets">SETS</button>
-            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="bodysuits">BODYSUITS</button>
-            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="silk-essentials">SILK ESSENTIALS</button>
+            <span class="v-catalog-filters__label">SILHOUETTE</span>
+            <button type="button" class="v-filter-tab is-active" aria-pressed="true" data-filter-category="all">{{ 'collections.general.all_silhouettes' | t }}</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="bras">Bras</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="briefs">Briefs</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="sets">Sets</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="bodysuits">Bodysuits</button>
+            <button type="button" class="v-filter-tab" aria-pressed="false" data-filter-category="silk-essentials">Silk Essentials</button>
           </div>
+
+          {%- if collection.filters.size > 0 -%}
+            <form class="v-sf-filters" data-storefront-filters data-has-active="{{ has_active_sf }}">
+              {%- for filter in collection.filters -%}
+                <details class="v-sf-filter">
+                  <summary class="v-sf-filter__trigger">
+                    <span>{{ filter.label | upcase }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}</span>
+                    <span aria-hidden="true">+</span>
+                  </summary>
+                  <div class="v-sf-filter__panel">
+                    {%- case filter.type -%}
+                      {%- when 'list' or 'boolean' -%}
+                        <ul class="v-sf-filter__list">
+                          {%- for value in filter.values -%}
+                            <li>
+                              <label class="v-sf-filter__option">
+                                <input
+                                  type="checkbox"
+                                  name="{{ value.param_name }}"
+                                  value="{{ value.value | escape }}"
+                                  {% if value.active %}checked{% endif %}
+                                  {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                                >
+                                <span>{{ value.label }} ({{ value.count }})</span>
+                              </label>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- when 'price_range' -%}
+                        <div class="v-sf-filter__price">
+                          <label class="v-label">
+                            From
+                            <input
+                              type="number"
+                              class="v-input"
+                              name="{{ filter.min_value.param_name }}"
+                              value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"
+                              min="0"
+                              max="{{ filter.range_max | divided_by: 100 }}"
+                              placeholder="0"
+                            >
+                          </label>
+                          <label class="v-label">
+                            To
+                            <input
+                              type="number"
+                              class="v-input"
+                              name="{{ filter.max_value.param_name }}"
+                              value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}"
+                              min="0"
+                              max="{{ filter.range_max | divided_by: 100 }}"
+                              placeholder="{{ filter.range_max | divided_by: 100 }}"
+                            >
+                          </label>
+                        </div>
+                    {%- endcase -%}
+                  </div>
+                </details>
+              {%- endfor -%}
+            </form>
+          {%- endif -%}
         </div>
-      {%- endunless -%}
+
+        <div class="v-catalog-toolbar__meta">
+          <span class="v-caption" data-filter-count>
+            {%- if has_live_col -%}{{ collection.products_count }} silhouettes{%- else -%}10 silhouettes{%- endif -%}
+          </span>
+          <a
+            href="{{ collection.url | default: routes.all_products_collection_url }}"
+            class="v-inline-link"
+            data-filter-reset
+            {% unless has_active_sf %}hidden{% endunless %}
+          >
+            {{ 'collections.general.reset_filters' | t }}
+          </a>
+          <label class="v-catalog-sort">
+            <span class="visually-hidden">{{ 'collections.general.sort_label' | t }}</span>
+            <select class="v-catalog-sort__select" data-filter-sort aria-label="{{ 'collections.general.sort_label' | t }}">
+              {%- if has_live_col and collection.sort_options.size > 0 -%}
+                {%- for option in collection.sort_options -%}
+                  <option value="{{ option.value | escape }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+                    {{ option.name }}
+                  </option>
+                {%- endfor -%}
+              {%- else -%}
+                <option value="manual">Featured</option>
+                <option value="price-ascending">Price, low to high</option>
+                <option value="price-descending">Price, high to low</option>
+                <option value="title-ascending">Alphabetically, A–Z</option>
+              {%- endif -%}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          <div class="v-app-block" {{ block.shopify_attributes }}>{% render block %}</div>
+        {%- endif -%}
+      {%- endfor -%}
 
       {%- paginate collection.products by 24 -%}
-        <div class="v-grid-3">
+        <div class="v-grid-3" data-filter-grid>
           {%- if collection != blank and collection.products_count > 0 -%}
             {%- for product in collection.products -%}
               {%- liquid
+                assign p_tags_down = product.tags | join: ',' | downcase
                 assign p_ed = 'intimate-edit'
-                if product.tags contains 'nuit-de-calais' or product.metafields.velisse.collection_slug.value == 'nuit-de-calais'
+                if p_tags_down contains 'nuit-de-calais' or product.metafields.velisse.collection_slug.value == 'nuit-de-calais'
                   assign p_ed = 'nuit-de-calais'
                 endif
                 assign p_cat = product.type | handleize
-                if p_cat contains 'bra'
+                if p_tags_down contains 'bras' or p_cat contains 'bra'
                   assign p_cat = 'bras'
-                elsif p_cat contains 'brief'
+                elsif p_tags_down contains 'briefs' or p_cat contains 'brief'
                   assign p_cat = 'briefs'
-                elsif p_cat contains 'set' or p_cat contains 'basque'
+                elsif p_tags_down contains 'sets' or p_cat contains 'set' or p_cat contains 'basque'
                   assign p_cat = 'sets'
-                elsif p_cat contains 'bodysuit' or p_cat contains 'corset'
+                elsif p_tags_down contains 'bodysuits' or p_cat contains 'bodysuit' or p_cat contains 'corset'
                   assign p_cat = 'bodysuits'
                 else
                   assign p_cat = 'silk-essentials'
@@ -182,6 +303,11 @@
 
         <div class="v-catalog-empty" data-filter-empty hidden>
           <p class="v-sub-title">{{ 'collections.general.no_matches' | t }}</p>
+          <div style="margin-top: 20px;">
+            <a href="{{ collection.url | default: routes.all_products_collection_url }}" class="v-btn v-btn--espresso" data-filter-reset>
+              {{ 'collections.general.reset_filters' | t }}
+            </a>
+          </div>
         </div>
 
         {%- if paginate.pages > 1 -%}
@@ -243,17 +369,130 @@
     margin-bottom: 24px;
   }
 
-  .v-catalog-filters {
+  .v-catalog-toolbar {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
     margin-bottom: 32px;
+  }
+
+  .v-catalog-toolbar__groups {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .v-catalog-filters__row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .v-catalog-filters__label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-right: 4px;
+    width: 100%;
+  }
+
+  .v-catalog-toolbar__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .v-catalog-sort__select {
+    appearance: none;
+    background-color: transparent;
+    border: 1px solid var(--v-hairline);
+    padding: 8px 28px 8px 12px;
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 14px) 50%, calc(100% - 10px) 50%;
+    background-size: 4px 4px, 4px 4px;
+    background-repeat: no-repeat;
+  }
+
+  .v-sf-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .v-sf-filter {
+    position: relative;
+  }
+
+  .v-sf-filter__trigger {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--v-hairline);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .v-sf-filter__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .v-sf-filter__panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 25;
+    min-width: 220px;
+    padding: 14px;
+    background-color: var(--v-porcelain);
+    border: 1px solid var(--v-hairline);
+    box-shadow: 0 12px 28px rgba(48, 37, 34, 0.08);
+  }
+
+  .v-sf-filter__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.8125rem;
+  }
+
+  .v-sf-filter__option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .v-sf-filter__price {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 
   .v-catalog-empty {
@@ -321,8 +560,18 @@
   }
 
   @media (min-width: 810px) {
-    .v-catalog-filters {
+    .v-catalog-toolbar {
+      padding: 20px 0;
       margin-bottom: 48px;
+    }
+
+    .v-catalog-filters__label {
+      width: auto;
+      min-width: 96px;
+    }
+
+    .v-catalog-toolbar__meta {
+      justify-content: flex-end;
     }
 
     .v-catalog-empty {
@@ -401,6 +650,11 @@
       "type": "image_picker",
       "id": "craft_image",
       "label": "Optional craft note image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
     }
   ]
 }
