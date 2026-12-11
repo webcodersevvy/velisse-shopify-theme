@@ -17,7 +17,7 @@
         {%- if block.type == 'step' -%}
           <div class="v-care-card" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 60 }}ms;" {{ block.shopify_attributes }}>
             <p class="v-eyebrow" style="font-weight:600;">{{ block.settings.step_label }}</p>
-            <h3 class="v-sub-title" style="font-size:26px;">{{ block.settings.title }}</h3>
+            <h3 class="v-sub-title" style="font-size: clamp(1.375rem, 2vw, 1.625rem);">{{ block.settings.title }}</h3>
             <p class="v-eyebrow" style="color:var(--v-espresso); font-weight:600;">{{ block.settings.rule_tag }}</p>
             <p class="v-body">{{ block.settings.description }}</p>
           </div>
@@ -36,7 +36,7 @@
           <div class="v-layering-card" data-reveal {{ block.shopify_attributes }}>
             <p class="v-eyebrow" style="font-weight:600;">{{ block.settings.eyebrow }}</p>
             <h3 class="v-sub-title">{{ block.settings.title }}</h3>
-            <p style="margin:0; font-size:12px; font-weight:600; letter-spacing:0.08em; color:var(--v-espresso);">
+            <p style="margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; color: var(--v-espresso);">
               {{ block.settings.pairing }}
             </p>
             <p class="v-body">{{ block.settings.description }}</p>
@@ -53,10 +53,11 @@
 </section>
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-care-card {
     background-color: var(--v-champagne);
     border: 1px solid var(--v-hairline);
-    padding: 24px 20px;
+    padding: 20px 16px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -65,10 +66,20 @@
   .v-layering-card {
     background-color: var(--v-porcelain);
     border: 1px solid var(--v-hairline);
-    padding: 28px 24px;
+    padding: 24px 18px;
     display: flex;
     flex-direction: column;
     gap: 18px;
+  }
+
+  @media (min-width: 810px) {
+    .v-care-card {
+      padding: 24px 20px;
+    }
+
+    .v-layering-card {
+      padding: 28px 24px;
+    }
   }
 {% endstylesheet %}
 

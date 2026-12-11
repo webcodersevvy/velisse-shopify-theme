@@ -40,6 +40,11 @@ function initRevealObserver(root = document) {
    -------------------------------------------------------------------------- */
 class VelisseHeader extends HTMLElement {
   connectedCallback() {
+    this.sectionWrapper = this.closest('.shopify-section');
+    if (this.sectionWrapper) {
+      this.sectionWrapper.classList.toggle('is-sticky', this.dataset.sticky === 'true');
+    }
+
     this.toggleBtn = this.querySelector('[data-menu-toggle]');
     this.drawer = this.querySelector('[data-mobile-drawer]');
     this.labelEl = this.querySelector('[data-menu-label]');
@@ -186,7 +191,7 @@ class VelisseCartDrawer extends HTMLElement {
     if (!cart.items || cart.items.length === 0) {
       this.bodyEl.innerHTML = `
         <div style="padding: 40px 0; display: flex; flex-direction: column; gap: 16px;">
-          <p class="v-sub-title" style="font-size: 24px;">Your bag is quietly empty.</p>
+          <p class="v-sub-title" style="font-size: 1.5rem;">Your bag is quietly empty.</p>
           <p class="v-body">Explore The Intimate Edit or Nuit de Calais to begin curating your silk wardrobe.</p>
           <a href="${window.Shopify?.routes?.root || '/'}collections/all" class="v-btn v-btn--primary">SHOP ALL SILHOUETTES</a>
         </div>`;
@@ -210,12 +215,12 @@ class VelisseCartDrawer extends HTMLElement {
         </a>
         <div style="display:flex; flex-direction:column; gap:6px; justify-content:space-between;">
           <div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline;">
-            <a href="${item.url}" style="font-family:var(--font-display); font-size:18px; line-height:1.2;">${item.product_title}</a>
-            <span style="font-size:13px; font-weight:500;">${moneyFormat(item.final_line_price)}</span>
+            <a href="${item.url}" style="font-family: var(--font-display); font-size: 1.125rem; line-height: 1.2;">${item.product_title}</a>
+            <span style="font-size: 0.8125rem; font-weight: 500;">${moneyFormat(item.final_line_price)}</span>
           </div>
           ${
             item.variant_title && item.variant_title !== 'Default Title'
-              ? `<span style="font-size:12px; color:var(--v-cocoa);">${item.variant_title}</span>`
+              ? `<span style="font-size: 0.75rem; color: var(--v-cocoa);">${item.variant_title}</span>`
               : ''
           }
           <div style="display:flex; align-items:center; gap:14px; margin-top:4px;">
@@ -224,7 +229,7 @@ class VelisseCartDrawer extends HTMLElement {
               <span class="v-qty__val">${item.quantity}</span>
               <button type="button" class="v-qty__btn" data-qty-plus="${item.key}" data-qty="${item.quantity}" aria-label="Increase quantity">+</button>
             </div>
-            <button type="button" data-qty-remove="${item.key}" style="font-size:10px; font-weight:500; letter-spacing:0.16em; color:var(--v-cocoa); text-transform:uppercase;">REMOVE</button>
+            <button type="button" data-qty-remove="${item.key}" style="font-size: 0.625rem; font-weight: 500; letter-spacing: 0.16em; color: var(--v-cocoa); text-transform: uppercase;">REMOVE</button>
           </div>
         </div>
       </div>`

@@ -113,6 +113,7 @@
 </section>
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-size-step {
     background-color: var(--v-champagne);
     border: 1px solid var(--v-hairline);
@@ -137,15 +138,15 @@
 
   .v-table th,
   .v-table td {
-    padding: 16px 20px;
+    padding: 10px 8px;
     text-align: left;
     border-bottom: 1px solid var(--v-hairline);
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--v-cocoa);
   }
 
   .v-table th {
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -159,6 +160,13 @@
   .v-table strong {
     color: var(--v-espresso);
     font-weight: 500;
+  }
+
+  @media (min-width: 810px) {
+    .v-table th,
+    .v-table td {
+      padding: 16px 20px;
+    }
   }
 {% endstylesheet %}
 

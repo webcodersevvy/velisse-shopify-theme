@@ -39,6 +39,7 @@
 </section>
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-newsletter {
     display: flex;
     justify-content: center;
@@ -66,7 +67,7 @@
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 400;
-    font-size: clamp(24px, 3.4vw, 48px);
+    font-size: clamp(1.5rem, 3.4vw, 3rem);
     line-height: 1.12;
     color: var(--color-text);
   }
@@ -77,6 +78,7 @@
 
   .v-newsletter__row {
     display: flex;
+    flex-direction: column;
     gap: 12px;
     width: 100%;
     padding-top: 8px;
@@ -88,18 +90,19 @@
   }
 
   .v-newsletter__submit {
+    width: 100%;
     height: 50px;
     padding-inline: 28px;
     white-space: nowrap;
   }
 
-  @media (max-width: 809.98px) {
+  @media (min-width: 810px) {
     .v-newsletter__row {
-      flex-direction: column;
+      flex-direction: row;
     }
 
     .v-newsletter__submit {
-      width: 100%;
+      width: auto;
     }
   }
 {% endstylesheet %}

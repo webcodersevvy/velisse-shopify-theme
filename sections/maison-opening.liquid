@@ -110,23 +110,25 @@
 </section>
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-opening__container {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 24px;
   }
 
   .v-opening__rail {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 20px 0;
+    gap: 8px;
+    padding: 16px 0;
     border-bottom: 1px solid var(--color-border);
   }
 
   .v-opening__rail-meta {
-    font-size: 12px;
+    display: none;
+    font-size: 0.625rem;
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -134,7 +136,7 @@
   }
 
   .v-opening__rail-center {
-    font-size: 12px;
+    font-size: 0.625rem;
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -142,7 +144,7 @@
   }
 
   .v-opening__stage {
-    padding: 24px 0 16px;
+    padding: 16px 0 12px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -150,15 +152,16 @@
 
   .v-opening__row1 {
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 48px;
+    gap: 18px;
   }
 
   .v-opening__word-primary {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(58px, 10vw, 144px);
+    font-size: clamp(2.5rem, 14.8vw, 3.625rem);
     font-weight: 400;
     line-height: 0.94;
     letter-spacing: -0.03em;
@@ -166,8 +169,8 @@
   }
 
   .v-opening__descriptor {
-    max-width: 340px;
-    padding-bottom: 14px;
+    max-width: 100%;
+    padding-bottom: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -175,18 +178,20 @@
 
   .v-opening__row2 {
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 40px;
+    gap: 16px;
   }
 
   .v-opening__anchor {
     flex: 1;
-    max-width: 300px;
+    width: 100%;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding-bottom: 16px;
+    padding-bottom: 0;
   }
 
   .v-opening__hairline {
@@ -197,7 +202,7 @@
 
   .v-opening__meta {
     margin: 0;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -209,18 +214,18 @@
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 400;
-    font-size: clamp(52px, 9.4vw, 136px);
+    font-size: clamp(2.25rem, 13.3vw, 3.25rem);
     line-height: 0.98;
     letter-spacing: -0.02em;
     color: var(--color-text);
-    text-align: right;
+    text-align: left;
   }
 
   .v-opening__triptych {
-    padding-top: 28px;
+    padding-top: 24px;
     border-top: 1px solid var(--color-border);
     display: grid;
-    grid-template-columns: 360px 1fr 380px;
+    grid-template-columns: 1fr;
     gap: 24px;
     align-items: stretch;
   }
@@ -228,11 +233,11 @@
   .v-opening__index-card {
     background-color: var(--v-champagne);
     border: 1px solid var(--v-hairline);
-    padding: 32px 20px;
+    padding: 20px 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 48px;
+    gap: 32px;
   }
 
   .v-opening__index-top {
@@ -264,7 +269,7 @@
   }
 
   .v-opening__edition-eyebrow {
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 500;
     letter-spacing: 0.18em;
     color: var(--v-cocoa);
@@ -273,7 +278,7 @@
 
   .v-opening__edition-title {
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 400;
     line-height: 1.15;
     color: var(--v-espresso);
@@ -287,11 +292,12 @@
 
   .v-opening__flagship {
     position: relative;
-    min-height: 693px;
+    order: -1;
+    min-height: 460px;
     overflow: hidden;
     display: flex;
     align-items: flex-end;
-    padding: 32px 20px;
+    padding: 24px 16px;
   }
 
   .v-opening__flagship-img {
@@ -326,14 +332,14 @@
   .v-opening__flagship-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 400;
     color: var(--v-porcelain);
   }
 
   .v-opening__flagship-spec {
     margin: 0;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -350,6 +356,8 @@
 
   .v-opening__plinth-media {
     position: relative;
+    width: 100%;
+    min-height: 300px;
     height: 300px;
     overflow: hidden;
   }
@@ -366,17 +374,17 @@
   }
 
   .v-opening__plinth-body {
-    padding: 32px 20px;
+    padding: 20px 16px;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 32px;
+    gap: 24px;
   }
 
   .v-opening__plinth-eyebrow {
     margin: 0;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -386,44 +394,80 @@
   .v-opening__plinth-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 28px;
+    font-size: 1.75rem;
     font-weight: 400;
     color: var(--v-porcelain);
   }
 
   .v-opening__plinth-copy {
     margin: 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.6;
     color: rgba(250, 248, 245, 0.74);
   }
 
   .v-opening__plinth-cta {
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--v-champagne);
   }
 
-  @media (max-width: 1439.98px) {
-    .v-opening__row1 {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
+  @media (min-width: 810px) {
+    .v-opening__container {
+      gap: 32px;
     }
 
-    .v-opening__descriptor {
-      max-width: 100%;
-      padding-bottom: 0;
+    .v-opening__rail {
+      padding: 20px 0;
+      gap: 16px;
+    }
+
+    .v-opening__rail-meta {
+      font-size: 0.75rem;
+    }
+
+    .v-opening__rail-meta:first-child {
+      display: inline;
+    }
+
+    .v-opening__rail-center {
+      font-size: 0.75rem;
+    }
+
+    .v-opening__stage {
+      padding: 24px 0 16px;
+    }
+
+    .v-opening__word-primary {
+      font-size: clamp(4.5rem, 11.8vw, 6rem);
+    }
+
+    .v-opening__row2 {
+      flex-direction: row;
+      align-items: flex-end;
+      gap: 40px;
     }
 
     .v-opening__anchor {
+      width: auto;
       max-width: 180px;
+      padding-bottom: 16px;
+    }
+
+    .v-opening__word-italic {
+      font-size: clamp(4.25rem, 10.8vw, 5.5rem);
+      text-align: right;
     }
 
     .v-opening__triptych {
-      grid-template-columns: 1fr;
+      padding-top: 28px;
+    }
+
+    .v-opening__index-card {
+      padding: 32px 20px;
+      gap: 40px;
     }
 
     .v-opening__ctas {
@@ -431,7 +475,9 @@
     }
 
     .v-opening__flagship {
+      order: 0;
       min-height: 540px;
+      padding: 32px 20px;
     }
 
     .v-opening__plinth {
@@ -443,41 +489,55 @@
       height: auto;
       min-height: 360px;
     }
+
+    .v-opening__plinth-body {
+      padding: 32px 24px;
+      gap: 32px;
+    }
   }
 
-  @media (max-width: 809.98px) {
-    .v-opening__rail {
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+  @media (min-width: 1200px) {
     .v-opening__rail-meta {
-      font-size: 10px;
+      display: inline;
     }
 
-    .v-opening__row2 {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
+    .v-opening__row1 {
+      flex-direction: row;
+      align-items: flex-end;
+      gap: 48px;
+    }
+
+    .v-opening__word-primary {
+      font-size: clamp(6rem, 10vw, 9rem);
+    }
+
+    .v-opening__descriptor {
+      max-width: 340px;
+      padding-bottom: 14px;
     }
 
     .v-opening__anchor {
-      max-width: 100%;
-      width: 100%;
-      padding-bottom: 0;
+      max-width: 300px;
     }
 
     .v-opening__word-italic {
-      text-align: left;
+      font-size: clamp(5.5rem, 9.4vw, 8.5rem);
     }
 
-    .v-opening__flagship {
-      order: -1;
-      min-height: 460px;
+    .v-opening__triptych {
+      grid-template-columns: 360px 1fr 380px;
+    }
+
+    .v-opening__index-card {
+      gap: 48px;
     }
 
     .v-opening__ctas {
       flex-direction: column;
+    }
+
+    .v-opening__flagship {
+      min-height: 693px;
     }
 
     .v-opening__plinth {
@@ -486,7 +546,12 @@
 
     .v-opening__plinth-media {
       width: 100%;
-      min-height: 300px;
+      height: 300px;
+      min-height: 0;
+    }
+
+    .v-opening__plinth-body {
+      padding: 32px 20px;
     }
   }
 {% endstylesheet %}

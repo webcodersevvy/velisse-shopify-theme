@@ -28,7 +28,7 @@
             {%- endif -%}
           </p>
           <h1 class="v-page-title">{{ collection.title | default: 'The Intimate Edit' }}</h1>
-          <p class="v-editorial-italic" style="font-size:20px; color:var(--color-muted); margin:0;">
+          <p class="v-editorial-italic" style="font-size: clamp(1.125rem, 1.5vw, 1.25rem); color: var(--color-muted); margin: 0;">
             {%- if collection.metafields.velisse.subtitle != blank -%}
               {{ collection.metafields.velisse.subtitle.value }}
             {%- elsif is_nuit -%}
@@ -214,7 +214,7 @@
       <div class="v-col-detail-craft__copy" data-reveal style="--reveal-delay: 100ms;">
         <div style="display:flex; flex-direction:column; gap:20px;">
           <p class="v-eyebrow">ATELIER SAVOIR-FAIRE NOTE</p>
-          <blockquote class="v-editorial-italic" style="font-size: clamp(24px, 2.4vw, 32px); line-height:1.25; margin:0; color:var(--v-espresso);">
+          <blockquote class="v-editorial-italic" style="font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.25; margin: 0; color: var(--v-espresso);">
             {%- if collection.metafields.velisse.atelier_note != blank -%}
               {{ collection.metafields.velisse.atelier_note.value }}
             {%- elsif is_nuit -%}
@@ -233,6 +233,7 @@
 {%- endif -%}
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-catalog-head {
     display: flex;
     flex-direction: column;
@@ -246,7 +247,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    margin-bottom: 48px;
+    margin-bottom: 32px;
   }
 
   .v-catalog-filters__row {
@@ -257,22 +258,22 @@
 
   .v-catalog-empty {
     background-color: var(--v-champagne);
-    padding: 64px 32px;
+    padding: 48px 20px;
     text-align: center;
     margin-top: 24px;
   }
 
   .v-col-detail-hero {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
+    grid-template-columns: 1fr;
+    gap: 36px;
     align-items: center;
   }
 
   .v-col-detail-hero__copy {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 28px;
   }
 
   .v-col-detail-hero__specs {
@@ -285,7 +286,7 @@
   }
 
   .v-col-detail-hero__media {
-    height: 500px;
+    height: 380px;
     overflow: hidden;
   }
 
@@ -297,13 +298,13 @@
 
   .v-col-detail-craft {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
+    grid-template-columns: 1fr;
+    gap: 36px;
     align-items: center;
   }
 
   .v-col-detail-craft__media {
-    height: 440px;
+    height: 360px;
     overflow: hidden;
   }
 
@@ -316,18 +317,48 @@
   .v-col-detail-craft__copy {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 32px;
   }
 
-  @media (max-width: 1023.98px) {
-    .v-col-detail-hero,
-    .v-col-detail-craft {
-      grid-template-columns: 1fr;
+  @media (min-width: 810px) {
+    .v-catalog-filters {
+      margin-bottom: 48px;
     }
 
-    .v-col-detail-hero__media,
+    .v-catalog-empty {
+      padding: 64px 32px;
+    }
+
+    .v-col-detail-hero__media {
+      height: 440px;
+    }
+
     .v-col-detail-craft__media {
-      height: 380px;
+      height: 400px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .v-col-detail-hero,
+    .v-col-detail-craft {
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .v-col-detail-hero__copy {
+      gap: 36px;
+    }
+
+    .v-col-detail-hero__media {
+      height: 500px;
+    }
+
+    .v-col-detail-craft__media {
+      height: 440px;
+    }
+
+    .v-col-detail-craft__copy {
+      gap: 40px;
     }
   }
 {% endstylesheet %}

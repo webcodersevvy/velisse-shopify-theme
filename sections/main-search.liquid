@@ -32,7 +32,7 @@
               {%- else -%}
                 <article style="border:1px solid var(--v-hairline); padding:24px; display:flex; flex-direction:column; gap:12px;">
                   <p class="v-eyebrow">{{ item.object_type | upcase }}</p>
-                  <a href="{{ item.url }}" class="v-sub-title" style="font-size:24px;">{{ item.title }}</a>
+                  <a href="{{ item.url }}" class="v-sub-title" style="font-size: clamp(1.25rem, 2vw, 1.5rem);">{{ item.title }}</a>
                   <p class="v-body">{{ item.content | strip_html | truncate: 140 }}</p>
                 </article>
               {%- endif -%}

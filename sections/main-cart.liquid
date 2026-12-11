@@ -124,13 +124,13 @@
                       {{ item.image | image_url: width: 96 | image_tag: width: 48, height: 56, style: 'object-fit:cover;', alt: item.title }}
                     {%- endif -%}
                     <div>
-                      <p style="margin:0; font-family:var(--font-display); font-size:16px;">{{ item.product.title }}</p>
+                      <p style="margin: 0; font-family: var(--font-display); font-size: 1rem;">{{ item.product.title }}</p>
                       <p class="v-caption">
                         {%- unless item.product.has_only_default_variant -%}{{ item.variant.title }} · {% endunless %}Qty {{ item.quantity }}
                       </p>
                     </div>
                   </div>
-                  <span style="font-size:13px;">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+                  <span style="font-size: 0.8125rem;">{{ item.final_line_price | money_without_trailing_zeros }}</span>
                 </div>
               {%- endfor -%}
             </div>
@@ -158,7 +158,7 @@
 
             <div class="v-cart-summary__total-row">
               <span class="v-label">{{ 'cart.general.total' | t }}</span>
-              <span style="font-family:var(--font-display); font-size:32px; line-height:1;">
+              <span style="font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1;">
                 {{ cart.total_price | money_without_trailing_zeros }}
               </span>
             </div>
@@ -184,10 +184,11 @@
 </section>
 
 {% stylesheet %}
+  /* Mobile-first 390px default */
   .v-cart-page {
     display: flex;
     flex-direction: column;
-    gap: 44px;
+    gap: 32px;
   }
 
   .v-cart-page__heading {
@@ -199,7 +200,7 @@
   .v-cart-page__progress {
     background-color: var(--v-blush);
     border: 1px solid var(--v-hairline);
-    padding: 20px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -207,7 +208,7 @@
 
   .v-cart-page__progress-text {
     margin: 0;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -215,8 +216,8 @@
 
   .v-cart-page__split {
     display: grid;
-    grid-template-columns: 1fr 0.72fr;
-    gap: 48px;
+    grid-template-columns: 1fr;
+    gap: 32px;
     align-items: start;
   }
 
@@ -226,15 +227,15 @@
 
   .v-cart-line {
     display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 20px;
-    padding: 22px 0;
+    grid-template-columns: 88px 1fr;
+    gap: 16px;
+    padding: 20px 0;
     border-bottom: 1px solid var(--v-hairline);
   }
 
   .v-cart-line__media {
-    width: 110px;
-    height: 132px;
+    width: 88px;
+    height: 110px;
     overflow: hidden;
     background-color: #ffffff;
   }
@@ -261,12 +262,12 @@
   .v-cart-line__title {
     display: block;
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
     margin-top: 4px;
   }
 
   .v-cart-line__price {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 500;
   }
 
@@ -286,7 +287,7 @@
   .v-cart-summary {
     background-color: var(--v-champagne);
     border: 1px solid var(--v-hairline);
-    padding: 24px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -318,7 +319,7 @@
   .v-cart-summary__row {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 
   .v-cart-summary__total-row {
@@ -330,16 +331,46 @@
   .v-cart-empty {
     background-color: var(--v-champagne);
     border: 1px solid var(--v-hairline);
-    padding: 64px 32px;
+    padding: 40px 20px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
   }
 
-  @media (max-width: 1023.98px) {
+  @media (min-width: 810px) {
+    .v-cart-page {
+      gap: 44px;
+    }
+
+    .v-cart-page__progress {
+      padding: 20px;
+    }
+
+    .v-cart-line {
+      grid-template-columns: 110px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+    }
+
+    .v-cart-line__media {
+      width: 110px;
+      height: 132px;
+    }
+
+    .v-cart-summary {
+      padding: 24px;
+    }
+
+    .v-cart-empty {
+      padding: 64px 32px;
+    }
+  }
+
+  @media (min-width: 1200px) {
     .v-cart-page__split {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 0.72fr;
+      gap: 48px;
     }
   }
 {% endstylesheet %}
