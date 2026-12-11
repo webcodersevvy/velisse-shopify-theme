@@ -485,6 +485,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   transition:
     opacity 0.35s var(--ease-atelier),
     transform 0.65s var(--ease-atelier);
@@ -937,7 +938,9 @@ button {
 .v-cart-drawer__thumb {
   width: 76px;
   height: 92px;
+  aspect-ratio: 76 / 92;
   object-fit: cover;
+  object-position: top center;
   background-color: #ffffff;
 }
 
@@ -983,7 +986,9 @@ button {
 
 .v-col-intro__media {
   position: relative;
-  height: 380px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 358px;
   overflow: hidden;
 }
 
@@ -991,11 +996,12 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
 }
 
 @media (min-width: 810px) {
   .v-col-intro__media {
-    height: 420px;
+    min-height: 460px;
   }
 }
 
@@ -1006,7 +1012,8 @@ button {
   }
 
   .v-col-intro__media {
-    height: 580px;
+    min-height: 500px;
+    max-height: 500px;
   }
 }
 

@@ -20,7 +20,7 @@
           {% render 'velisse-product-card',
             product: product,
             index: forloop.index,
-            tall: true,
+                        tall: false,
             reveal_delay: delay
           %}
         {%- endfor -%}
@@ -34,7 +34,7 @@
           fallback_url: routes.all_products_collection_url,
           swatch_1: '#E9DFD2',
           swatch_2: '#302522',
-          tall: true,
+                      tall: false,
           reveal_delay: 0
         %}
         {% render 'velisse-product-card',
@@ -46,7 +46,7 @@
           fallback_url: routes.all_products_collection_url,
           swatch_1: '#E9DFD2',
           swatch_2: '#302522',
-          tall: true,
+                      tall: false,
           reveal_delay: 70
         %}
         {% render 'velisse-product-card',
@@ -58,7 +58,7 @@
           fallback_url: routes.all_products_collection_url,
           swatch_1: '#E9DFD2',
           swatch_2: '#C9A6A1',
-          tall: true,
+                      tall: false,
           reveal_delay: 140
         %}
         {% render 'velisse-product-card',
@@ -70,7 +70,7 @@
           fallback_url: routes.all_products_collection_url,
           swatch_1: '#E9DFD2',
           swatch_2: '#C9A6A1',
-          tall: true,
+                      tall: false,
           reveal_delay: 210
         %}
       {%- endif -%}
