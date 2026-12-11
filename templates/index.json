@@ -1,28 +1,107 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "maison-opening": {
       "type": "maison-opening",
       "settings": {
-        "color_scheme": "porcelain"
+        "color_scheme": "porcelain",
+        "rail_left": "MAISON VÉLISSÉ  ·  PARIS",
+        "rail_center": "AUTUMN / WINTER 2026",
+        "rail_right": "22-MOMME MULBERRY SILK  ·  CALAIS LACE",
+        "headline_primary": "ELEGANCE",
+        "headline_italic": "begins beneath.",
+        "descriptor_eyebrow": "THE ART OF INTIMATE DRESSING",
+        "descriptor_copy": "Intimacy, elevated. Sculptural lingerie cut on the true bias—tailored to disappear beneath clothing and linger softly against bare skin.",
+        "anchor_meta": "SILHOUETTES  ·  30B–36DD & XS–XL",
+        "index_label": "CURRENT EDITIONS",
+        "edition_1_meta": "01  ·  DAYLIGHT SILK  ·  06 PIECES",
+        "edition_1_title": "The Intimate Edit",
+        "edition_1_link": "shopify://collections/the-intimate-edit",
+        "edition_2_meta": "02  ·  NOCTURNAL LACE  ·  04 PIECES",
+        "edition_2_title": "Nuit de Calais",
+        "edition_2_link": "shopify://collections/nuit-de-calais",
+        "service_note": "Complimentary express shipping over €150 & bespoke Champagne keepsake packaging.",
+        "cta_1_label": "SHOP ALL SILHOUETTES",
+        "cta_1_link": "shopify://collections/all",
+        "cta_2_label": "OUR PHILOSOPHY",
+        "cta_2_link": "",
+        "flagship_product": "the-seraphine-slip",
+        "flagship_image": "shopify://shop_images/promo-05b-the-seraphine-slip.png",
+        "flagship_title": "The Séraphine Slip",
+        "flagship_spec": "22-MOMME MULBERRY SILK  ·  CHAMPAGNE  ·  €185",
+        "capsule_image": "shopify://shop_images/luxurious-lace-editorial-in-an-ornate-room.png",
+        "capsule_eyebrow": "NEW CAPSULE",
+        "capsule_title": "Nuit de Calais",
+        "capsule_copy": "Antique French Leavers lace & silk organza corsetry crafted in numbered runs of fifty.",
+        "capsule_cta": "DISCOVER CAPSULE",
+        "capsule_link": "shopify://collections/nuit-de-calais"
       }
     },
     "collection-intro": {
       "type": "collection-intro",
       "blocks": {
-        "swatch-1": { "type": "swatch", "settings": { "name": "CHAMPAGNE", "color": "#E9DFD2" } },
-        "swatch-2": { "type": "swatch", "settings": { "name": "IVORY", "color": "#FAF8F5" } },
-        "swatch-3": { "type": "swatch", "settings": { "name": "MUTED ROSE", "color": "#C9A6A1" } },
-        "swatch-4": { "type": "swatch", "settings": { "name": "NOIR", "color": "#302522" } }
+        "swatch-1": {
+          "type": "swatch",
+          "settings": {
+            "name": "CHAMPAGNE",
+            "color": "#e9dfd2"
+          }
+        },
+        "swatch-2": {
+          "type": "swatch",
+          "settings": {
+            "name": "IVORY",
+            "color": "#faf8f5"
+          }
+        },
+        "swatch-3": {
+          "type": "swatch",
+          "settings": {
+            "name": "MUTED ROSE",
+            "color": "#c9a6a1"
+          }
+        },
+        "swatch-4": {
+          "type": "swatch",
+          "settings": {
+            "name": "NOIR",
+            "color": "#302522"
+          }
+        }
       },
-      "block_order": ["swatch-1", "swatch-2", "swatch-3", "swatch-4"],
+      "block_order": [
+        "swatch-1",
+        "swatch-2",
+        "swatch-3",
+        "swatch-4"
+      ],
       "settings": {
-        "color_scheme": "champagne"
+        "color_scheme": "champagne",
+        "collection": "",
+        "eyebrow": "INAUGURAL EDITION",
+        "heading": "The Intimate <em>Edit</em>",
+        "description": "An expression of softness, sensuality, and everyday elegance. Rather than overwhelming with excess, our inaugural wardrobe concentrates on six coordinated silhouettes—each cut to layer effortlessly from morning light through dusk.",
+        "button_label": "EXPLORE THE INTIMATE EDIT",
+        "button_link": ""
       }
     },
     "featured-products": {
       "type": "featured-products",
       "settings": {
         "color_scheme": "porcelain",
+        "eyebrow": "CURATED SILHOUETTES",
+        "heading": "Featured <em>Essentials</em>",
+        "view_all_label": "VIEW ALL PIECES",
+        "view_all_link": "",
+        "collection": "",
         "products_to_show": 4
       }
     },
@@ -54,15 +133,28 @@
           }
         }
       },
-      "block_order": ["pillar-1", "pillar-2", "pillar-3"],
+      "block_order": [
+        "pillar-1",
+        "pillar-2",
+        "pillar-3"
+      ],
       "settings": {
-        "color_scheme": "deep-espresso"
+        "color_scheme": "deep-espresso",
+        "eyebrow": "OUR PHILOSOPHY",
+        "quote": "“Intimacy is not performance.\nIt is quiet elegance worn for yourself.”",
+        "button_label": "READ OUR PHILOSOPHY",
+        "button_link": ""
       }
     },
     "editorial-campaign": {
       "type": "editorial-campaign",
       "settings": {
-        "color_scheme": "soft-blush"
+        "color_scheme": "soft-blush",
+        "eyebrow": "AUTUMN / WINTER CAMPAIGN  ·  PARIS",
+        "heading": "Morning <em>Stillness</em>",
+        "copy": "Photographed in soft Parisian daylight, our inaugural campaign studies the interplay of champagne silk, open Chantilly lace, and unhurried movement. Luxury communicated solely through texture, shadow, and calm composition.",
+        "button_label": "EXPLORE THE JOURNAL",
+        "button_link": ""
       }
     },
     "craftsmanship-highlights": {
@@ -90,28 +182,50 @@
           }
         }
       },
-      "block_order": ["craft-1", "craft-2", "craft-3"],
+      "block_order": [
+        "craft-1",
+        "craft-2",
+        "craft-3"
+      ],
       "settings": {
-        "color_scheme": "porcelain"
+        "color_scheme": "porcelain",
+        "eyebrow": "SAVOIR-FAIRE  ·  MATERIALS & CONSTRUCTION",
+        "heading": "Beauty in <em>every unseen seam.</em>"
       }
     },
     "nocturnal-capsule": {
       "type": "nocturnal-capsule",
       "settings": {
-        "color_scheme": "deep-espresso"
+        "color_scheme": "deep-espresso",
+        "collection": "",
+        "eyebrow": "NEW NOCTURNAL CAPSULE",
+        "heading": "Nuit de <em>Calais</em>",
+        "description": "Sculptural antique Leavers lace, translucent silk organza, and silk-wrapped spiral boning—crafted in numbered runs of fifty. Featuring The Céleste Corset (€295), The Margaux Basque (€265), The Isolde Chemise (€240), and The Aurelia Peignoir (€340).",
+        "button_label": "EXPLORE NUIT DE CALAIS",
+        "button_link": ""
       }
     },
     "collection-archive-grid": {
       "type": "collection-archive-grid",
       "settings": {
         "color_scheme": "porcelain",
+        "eyebrow": "COMPLETE ARCHIVE",
+        "heading": "Shop <em>The Intimate Edit</em>",
+        "link_label": "Dedicated Bra Size Guide",
+        "link_url": "",
+        "collection": "",
         "products_to_show": 6
       }
     },
     "atelier-newsletter": {
       "type": "atelier-newsletter",
       "settings": {
-        "color_scheme": "champagne"
+        "color_scheme": "champagne",
+        "eyebrow": "ATELIER DISPATCH · PRIVATE ACCESS",
+        "headline": "Private invitations & quiet releases.",
+        "description": "Receive early access to Collection 02 — Nuit de Calais, numbered editions, and silk care notes from Paris.",
+        "placeholder": "Enter your email address",
+        "button_label": "JOIN LIST"
       }
     }
   },
