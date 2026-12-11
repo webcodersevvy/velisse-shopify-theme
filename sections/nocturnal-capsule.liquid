@@ -64,7 +64,9 @@
 
   .v-nocturnal__frame {
     position: relative;
-    height: 400px;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    min-height: 400px;
     overflow: hidden;
   }
 
@@ -72,15 +74,12 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
   }
 
   @media (min-width: 810px) {
     .v-nocturnal__diptych {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .v-nocturnal__frame {
-      height: 440px;
     }
   }
 

@@ -143,7 +143,9 @@
   }
 
   .v-collection-plate__media {
-    height: 340px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-height: 340px;
     overflow: hidden;
   }
 
@@ -151,6 +153,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
     transition: transform 0.75s var(--ease-atelier);
   }
 
@@ -176,7 +179,7 @@
     }
 
     .v-collection-plate__media {
-      height: 380px;
+      min-height: 420px;
     }
 
     .v-collection-plate__copy {
@@ -191,7 +194,7 @@
     }
 
     .v-collection-plate__media {
-      height: 500px;
+      min-height: 500px;
     }
 
     .v-collection-plate__copy {
