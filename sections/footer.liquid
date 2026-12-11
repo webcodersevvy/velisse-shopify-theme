@@ -33,7 +33,7 @@
                 <li><a href="/pages/philosophy" class="v-footer__link{% if page.handle == 'philosophy' %} is-active{% endif %}">Our Philosophy</a></li>
                 <li><a href="{{ blogs['journal'].url | default: '/blogs/journal' }}" class="v-footer__link{% if request.page_type == 'blog' or request.page_type == 'article' %} is-active{% endif %}">The Journal</a></li>
                 <li><a href="/pages/care-guide" class="v-footer__link{% if page.handle == 'care-guide' %} is-active{% endif %}">Care &amp; Ritual Guide</a></li>
-                <li><a href="{% if customer %}{{ routes.account_url }}{% else %}/pages/account{% endif %}" class="v-footer__link">Client Account</a></li>
+                <li><a href="/pages/account" class="v-footer__link{% if page.handle == 'account' %} is-active{% endif %}">Client Account</a></li>
                 <li><a href="/pages/orders" class="v-footer__link{% if page.handle == 'orders' %} is-active{% endif %}">Order History</a></li>
               {%- else -%}
                 <li><a href="/pages/contact" class="v-footer__link{% if page.handle == 'contact' %} is-active{% endif %}">Contact Atelier</a></li>
