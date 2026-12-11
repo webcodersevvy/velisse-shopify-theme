@@ -10,7 +10,7 @@
 {% enddoc %}
 {%- liquid
   assign current_tab = active_tab | default: 'overview'
-  assign url_overview = overview_url | default: routes.account_url
+  assign url_overview = overview_url | default: '/pages/account'
   assign url_orders = orders_url | default: '/pages/orders'
   assign url_size = size_guide_url | default: '/pages/size-guide'
   assign url_care = care_url | default: '/pages/contact'
