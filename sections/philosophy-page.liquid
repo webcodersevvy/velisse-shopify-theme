@@ -25,7 +25,7 @@
       <div style="display:flex; flex-direction:column; gap:20px;">
         <p class="v-eyebrow">{{ section.settings.narrative_eyebrow }}</p>
         <h2 class="v-section-title">{{ section.settings.narrative_heading }}</h2>
-        <div class="v-body" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="v-body v-philosophy-mission" style="display:flex; flex-direction:column; gap:16px;">
           {{ section.settings.narrative_copy }}
         </div>
       </div>
@@ -57,8 +57,14 @@
 
 {% stylesheet %}
   /* Mobile-first 390px default */
-  .v-philosophy-hero .v-lead {
+  .v-philosophy-hero .v-lead,
+  .v-philosophy-mission,
+  .v-philosophy-mission p {
     text-align: justify;
+  }
+
+  .v-philosophy-mission p {
+    margin: 0;
   }
 
   .v-pillars-table {
