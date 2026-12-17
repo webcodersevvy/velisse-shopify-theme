@@ -19,7 +19,6 @@
           {%- assign delay = forloop.index0 | modulo: 3 | times: 70 -%}
           {% render 'velisse-product-card',
             product: product,
-            index: forloop.index,
             reveal_delay: delay
           %}
         {%- endfor -%}
