@@ -10,7 +10,7 @@
       </a>
     </div>
 
-    {%- assign source_collection = section.settings.collection |  sort_by: 'created-accending' -%}
+    {%- assign source_collection = section.settings.collection | sort_by: 'created-ascending' -%}
     {%- assign limit = section.settings.products_to_show | default: 6 -%}
 
     <div class="v-grid-3">
@@ -71,7 +71,7 @@
     {
       "type": "collection",
       "id": "collection",
-      "label": "Collection"
+      "label": "Collection",
     },
     {
       "type": "range",
